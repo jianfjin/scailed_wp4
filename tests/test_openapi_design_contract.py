@@ -149,3 +149,120 @@ def test_pending_target_and_unadopted_maturity_reject_invented_scores():
     maturity["values"]["data"] = 3
     with pytest.raises(ValidationError):
         validate_model("MaturityPosition", maturity)
+
+
+def walk(value):
+    yield value
+    if isinstance(value, dict):
+        for child in value.values():
+            yield from walk(child)
+    elif isinstance(value, list):
+        for child in value:
+            yield from walk(child)
+
+
+def check_example_links(examples):
+    records = { (r['value']['case_id'], r['value']['kind'], r['value']['record_id'], r['value']['revision']): r['value']
+                for r in examples['records'] if 'case_id' in r['value'] }
+    versions = {('catalogue', load('catalogue.json')['catalogue']['catalogue_version']),
+                ('profile_set', load('catalogue.json')['profile_set']['profile_set_version'])}
+    policy = load('catalogue.json')['catalogue']['decision_policy']
+    catalogue_reviews = {(r['value']['catalogue_version'], r['value']['review_id'])
+                         for r in examples['records'] if r['model'] == 'MethodologyV3CatalogueReviewRecord'}
+    for value in walk(examples):
+        if not isinstance(value, dict):
+            continue
+        if {'kind', 'record_id', 'case_id', 'revision'} <= value.keys() and 'data' not in value:
+            target = records[(value['case_id'], value['kind'], value['record_id'], value['revision'])]
+            if 'result_id' in value:
+                assert value['result_id'] == target['data']['result_id']
+                assert value['profile_id'] == target['data']['profile_id']
+        if value.get('kind') in {'catalogue', 'profile_set'} and 'version' in value:
+            assert (value['kind'], value['version']) in versions
+        if {'policy_id', 'version', 'content_hash', 'catalogue_version'} <= value.keys():
+            assert (value['policy_id'], value['version'], value['content_hash']) == (policy['policy_id'], policy['version'], policy['content_hash'])
+        if set(value) == {'catalogue_version', 'review_id'}:
+            assert (value['catalogue_version'], value['review_id']) in catalogue_reviews
+    for record in examples['records']:
+        owner = record['value'].get('case_id')
+        if owner:
+            assert all(ref['case_id'] == owner for ref in walk(record['value']['data'])
+                       if isinstance(ref, dict) and {'kind','record_id','revision','case_id'} <= ref.keys())
+
+
+def test_examples_cover_every_body_and_json_success_with_valid_instances():
+    from jsonschema import FormatChecker
+    examples = load('examples.json')
+    spec = fragment_spec()
+    def validate(schema, value):
+        Draft202012Validator({**schema, 'components': spec['components']}, format_checker=FormatChecker()).validate(value)
+    for item in examples['records'] + list(examples['scenarios'].values()):
+        validate({'$ref': '#/components/schemas/' + item['model']}, item['value'])
+    for path, methods in load('overlay.json')['paths'].items():
+        for method, operation in methods.items():
+            example = examples['operations'][method.upper() + ' ' + path]
+            if 'requestBody' in operation:
+                validate(operation['requestBody']['content']['application/json']['schema'], example['request']['value'])
+            for status, response in operation['responses'].items():
+                if status.startswith('2'):
+                    validate(response['content']['application/json']['schema'], example['responses'][status]['value'])
+    check_example_links(examples)
+
+
+@pytest.mark.parametrize('field,value', [('kind','action'), ('revision',99), ('case_id','another-case')])
+def test_internal_example_references_cannot_be_pending_or_cross_case(field, value):
+    examples = load('examples.json')
+    examples['scenarios']['execution_evidence_pending']['value']['data']['input_refs']['scope'][field] = value
+    with pytest.raises((KeyError, AssertionError)):
+        check_example_links(examples)
+
+
+def test_constructed_examples_keep_decisions_measurements_and_execution_separate():
+    examples = load('examples.json')
+    scenarios = examples['scenarios']
+    def data(name):
+        return scenarios[name]['value']['data']
+    assert data('execution_evidence_pending')['criterion_results'][0]['verdict'] == 'UNKNOWN'
+    assert data('independent_failure_with_unknown')['criterion_results'][0]['verdict'] == 'NOT_MET'
+    assert data('same_condition_conflict')['criterion_results'][0]['verdict'] == 'UNKNOWN'
+    assert data('unreviewed_exclusion')['criterion_results'][0]['verdict'] == 'UNKNOWN'
+    assert data('reviewed_exclusion')['criterion_results'][0]['verdict'] == 'NOT_APPLICABLE'
+    assert data('all_conditions_not_required')['criterion_results'][0]['verdict'] == 'UNKNOWN'
+    assert data('met_result')['criterion_results'][0]['verdict'] == 'MET'
+    assert data('deployment_hold')['state'] == 'HOLD'
+    assert data('ticket_done_without_verified_completion')['state'] == 'SELECTED'
+    assert data('ticket_done_without_verified_completion')['completion_review_ref'] is None
+    assert data('observed_zero')['measurement']['value'] == 0
+    assert data('missing_observation')['measurement']['value'] is None
+    assert data('zero_denominator')['measurement']['status'] == 'not_computable'
+    assert data('non_comparable_definition')['difference']['value'] is None
+    assert data('annex_d_comparison')['difference']['value'] == -10
+    assert data('annex_d_comparison')['difference']['unit'] == 'percentage_point'
+    assert data('ai_summary_pending_review')['human_review_ref'] is None
+    for item in examples['records']:
+        if item['model'] == 'MethodologyV3AssessmentRecord':
+            assert item['value']['data']['execution']['status'] == 'not_executed'
+            assert item['value']['data']['execution']['software_build'] is None
+            assert all(v is None for v in item['value']['data']['maturity']['values'].values())
+
+
+def test_legacy_result_cannot_be_submitted_as_a_methodology_baseline():
+    examples = load('examples.json')
+    request = copy.deepcopy(next(item['request']['value'] for key, item in examples['operations'].items()
+                                 if key.startswith('POST ') and key.endswith('/reassessments')))
+    request['previous_result']['profile_id'] = 'legacy-v1'
+    with pytest.raises(ValidationError):
+        validate_model('ReassessmentSubmission', request)
+
+
+def test_example_snapshots_do_not_disagree_about_the_same_record_revision():
+    examples = load('examples.json')
+    records = {(v['case_id'],v['kind'],v['record_id'],v['revision']): v
+               for item in examples['records'] if 'case_id' in (v := item['value'])}
+    for value in walk(examples):
+        if isinstance(value, dict) and {'case_id','kind','record_id','revision','data'} <= value.keys():
+            assert value == records[(value['case_id'],value['kind'],value['record_id'],value['revision'])]
+    sources = load('source-index.json')['entries']
+    for value in walk(examples):
+        if isinstance(value, str) and value.startswith('ms41-v03-p'):
+            assert value in sources
