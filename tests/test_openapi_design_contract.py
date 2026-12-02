@@ -185,8 +185,23 @@ def check_example_links(examples):
             assert (value['policy_id'], value['version'], value['content_hash']) == (policy['policy_id'], policy['version'], policy['content_hash'])
         if set(value) == {'catalogue_version', 'review_id'}:
             assert (value['catalogue_version'], value['review_id']) in catalogue_reviews
+    for operation in examples['operations'].values():
+        owner = operation.get('parameters', {}).get('case_id')
+        if owner is not None:
+            payloads = [entry['value'] for entry in operation['responses'].values()]
+            if 'request' in operation:
+                payloads.append(operation['request']['value'])
+            assert all(value['case_id'] == owner for payload in payloads for value in walk(payload)
+                       if isinstance(value, dict) and 'case_id' in value)
     for record in examples['records']:
         owner = record['value'].get('case_id')
+        if record['model'] == 'MethodologyV3ReviewRecord':
+            data = record['value']['data']
+            if data['review_kind'] in {'assignment_acceptance','action_acceptance'} and data['review_status'] == 'completed':
+                target = data['target']
+                subject = records[(target['case_id'],target['kind'],target['record_id'],target['revision'])]['data']
+                recipient = 'person_id' if data['review_kind'] == 'assignment_acceptance' else 'proposed_owner'
+                assert data['performed_by'] == subject[recipient]
         if owner and record['model'] == 'MethodologyV3ObservationRecord':
             data = record['value']['data']
             link = data['indicator_ref']
@@ -421,3 +436,132 @@ def test_invalid_schema_array_pointer_indexes_are_rejected(index):
     runtime['components']['schemas']['PointerAlias'] = {'$ref':f'#/components/schemas/PointerContainer/allOf/{index}'}
     with pytest.raises(ValueError, match='Unresolved reference'):
         compose(runtime)
+
+
+@pytest.mark.parametrize('denominator', [0, -1])
+def test_invalid_denominator_cannot_be_recorded_as_an_observed_ratio(denominator):
+    value = copy.deepcopy(load('examples.json')['scenarios']['observed_zero']['value']['data']['measurement'])
+    value['denominator'] = denominator
+    with pytest.raises(ValidationError):
+        validate_model('ObservationValue', value)
+
+
+@pytest.mark.parametrize('prerequisite_state', ['pending', 'failed'])
+def test_unresolved_necessary_prerequisite_also_holds_a_proposed_action(prerequisite_state):
+    value = copy.deepcopy(load('examples.json')['scenarios']['deployment_hold']['value']['data'])
+    value['state'] = 'PROPOSED'
+    value['prerequisites'][0]['state'] = prerequisite_state
+    with pytest.raises(ValidationError):
+        validate_model('ActionData', value)
+
+
+def test_catalogue_and_reassessment_retain_required_decision_metadata():
+    for card in load('catalogue.json')['catalogue']['criteria']:
+        assert card['stage_scope']['confirmation_status'] == 'pending'
+        assert card['stage_scope']['stages'] is None
+        assert card['thresholds_status'] == 'pending' and card['local_thresholds'] == []
+        assert card['criterion_rules_status'] == 'pending'
+        assert card['criterion_rule_sources'][0]['status'] == 'pending'
+        assert card['decision_policy_ref']['content_hash'] == load('catalogue.json')['catalogue']['decision_policy']['content_hash']
+        assert card['external_requirements'][0]['status'] == 'pending'
+        assert card['maintenance']['responsible_person'] is None
+        assert card['maintenance']['confirmation_status'] == 'pending'
+    examples = load('examples.json')
+    for item in examples['records']:
+        if item['model'] == 'MethodologyV3ReassessmentRecord':
+            assert item['value']['data']['affected_criterion_ids'] == ['M51-C014']
+    hold = examples['scenarios']['deployment_hold']['value']['data']
+    assert hold['hold_release_requirements']
+    hold['hold_release_requirements'] = []
+    with pytest.raises(ValidationError):
+        validate_model('ActionData', hold)
+
+
+def test_ticket_completion_does_not_invent_owner_acceptance_and_pointer_presence_is_not_coverage():
+    examples = load('examples.json')
+    ticket = examples['scenarios']['ticket_done_without_verified_completion']['value']['data']
+    assert ticket['owner_acceptance_ref'] is None
+    assert ticket['completion_review_ref'] is None
+    ticket_record = examples['scenarios']['ticket_done_without_verified_completion']['value']
+    assert any(item['model'] == 'MethodologyV3ReviewRecord'
+               and item['value']['data']['review_kind'] == 'action_decision'
+               and item['value']['data']['target']['record_id'] == ticket_record['record_id']
+               for item in examples['records'])
+    indicator = next(item['value']['data'] for item in examples['records']
+                     if item['model'] == 'MethodologyV3IndicatorRecord' and item['value']['data']['indicator_id'] == 'M05-I03')
+    assert indicator['formula'] == '100 * applicable_criteria_with_checked_scope_matching_evidence_pointer / applicable_criteria'
+
+
+def test_operation_case_parameter_binds_all_case_owned_example_references():
+    examples = load('examples.json')
+    second_case = 'a-different-case'
+    for item in list(examples['records']):
+        if 'case_id' in item['value']:
+            cloned = copy.deepcopy(item)
+            for value in walk(cloned):
+                if isinstance(value, dict):
+                    if 'case_id' in value:
+                        value['case_id'] = second_case
+                    if value.get('kind') == 'case' and 'record_id' in value:
+                        value['record_id'] = second_case
+            examples['records'].append(cloned)
+    check_example_links(examples)
+    operation = next(item for key, item in examples['operations'].items()
+                     if key.startswith('POST ') and key.endswith('/assessments'))
+    operation['parameters']['case_id'] = 'a-different-case'
+    with pytest.raises(AssertionError):
+        check_example_links(examples)
+
+
+@pytest.mark.parametrize('kind,value,wrong', [('quantitative', 0, 'zero'), ('qualitative', 'ready', 0)])
+def test_observed_value_type_matches_the_declared_measurement_kind(kind, value, wrong):
+    measurement = {'status':'observed','value_kind':kind,'value':value,'missing_reason':None,
+                   'not_computable_reason':None,'numerator':None,'denominator':None}
+    validate_model('ObservationValue', measurement)
+    with pytest.raises(ValidationError):
+        validate_model('ObservationValue', {**measurement,'value':wrong})
+
+
+def test_example_acceptance_is_recorded_by_the_actual_recipient():
+    examples = load('examples.json')
+    acceptance = next(item['value']['data'] for item in examples['records']
+                      if item['model'] == 'MethodologyV3ReviewRecord'
+                      and item['value']['data']['review_kind'] == 'action_acceptance')
+    acceptance['performed_by'] = 'another-reviewer'
+    with pytest.raises(AssertionError):
+        check_example_links(examples)
+
+
+def test_wp2_confirmation_requires_actual_confirmation_provenance():
+    profiles = load('catalogue.json')['profile_set']
+    assert profiles['wp2_confirmation_source']['status'] == 'pending'
+    assert all(item['confirmation_source']['status'] == 'pending' for item in profiles['crosswalk'])
+    claimed = copy.deepcopy(profiles)
+    claimed['wp2_confirmation_status'] = 'confirmed'
+    with pytest.raises(ValidationError):
+        validate_model('ProfileSetRecord', claimed)
+    edge = copy.deepcopy(profiles['crosswalk'][0])
+    edge['confirmation_status'] = 'confirmed'
+    with pytest.raises(ValidationError):
+        validate_model('ProfileCrosswalk', edge)
+
+
+def test_all_not_required_example_keeps_the_criterion_applicable():
+    examples = load('examples.json')
+    result = examples['scenarios']['all_conditions_not_required']['value']['data']['criterion_results'][0]
+    applicability = result['applicability_ref']
+    record = next(item['value'] for item in examples['records']
+                  if item['model'] == 'MethodologyV3ApplicabilityRecord'
+                  and item['value']['record_id'] == applicability['record_id']
+                  and item['value']['revision'] == applicability['revision'])
+    assert record['data']['state'] == 'applicable'
+    assert result['exclusion_review_ref'] is None
+
+
+def test_uncomputable_measurement_preserves_a_known_zero_or_an_unknown_denominator():
+    value = load('examples.json')['scenarios']['zero_denominator']['value']['data']['measurement']
+    assert value['denominator'] == 0
+    validate_model('ObservationValue', value)
+    missing_denominator = {**value,'denominator':None,
+                           'not_computable_reason':'The original source did not supply a denominator.'}
+    validate_model('ObservationValue', missing_denominator)

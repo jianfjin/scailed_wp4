@@ -166,7 +166,58 @@
         "acceptance_criteria": null,
         "permitted_exceptions": [],
         "adoption_status": "candidate",
-        "upstream_reconciliation_status": "pending"
+        "upstream_reconciliation_status": "pending",
+        "stage_scope": {
+          "confirmation_status": "pending",
+          "stages": null,
+          "scope_guidance": null,
+          "source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific stage and scope guidance requires A1 and Operating Guide reconciliation."
+          },
+          "confirmation_ref": null
+        },
+        "thresholds_status": "pending",
+        "local_thresholds": [],
+        "external_requirements": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific external requirements need reconciliation with the original sources and relevant WP owners."
+          }
+        ],
+        "maintenance": {
+          "confirmation_status": "pending",
+          "responsible_person": null,
+          "authority_source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Actual method maintainer has not been confirmed."
+          }
+        },
+        "decision_policy_ref": {
+          "catalogue_version": "ms41-v0.3-draft",
+          "policy_id": "ms41-four-state-candidate",
+          "version": "ms41-v0.3-candidate",
+          "content_hash": "0fe94d00bf4c94361188e1a34306c448957802d0a80ce313536522bd171888a9"
+        },
+        "criterion_rules_status": "pending",
+        "criterion_rule_sources": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific A1 rules remain unreconciled; the referenced policy records draft candidate judgement rules only."
+          }
+        ]
       },
       {
         "criterion_id": "M51-C002",
@@ -180,7 +231,58 @@
         "acceptance_criteria": null,
         "permitted_exceptions": [],
         "adoption_status": "candidate",
-        "upstream_reconciliation_status": "pending"
+        "upstream_reconciliation_status": "pending",
+        "stage_scope": {
+          "confirmation_status": "pending",
+          "stages": null,
+          "scope_guidance": null,
+          "source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific stage and scope guidance requires A1 and Operating Guide reconciliation."
+          },
+          "confirmation_ref": null
+        },
+        "thresholds_status": "pending",
+        "local_thresholds": [],
+        "external_requirements": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific external requirements need reconciliation with the original sources and relevant WP owners."
+          }
+        ],
+        "maintenance": {
+          "confirmation_status": "pending",
+          "responsible_person": null,
+          "authority_source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Actual method maintainer has not been confirmed."
+          }
+        },
+        "decision_policy_ref": {
+          "catalogue_version": "ms41-v0.3-draft",
+          "policy_id": "ms41-four-state-candidate",
+          "version": "ms41-v0.3-candidate",
+          "content_hash": "0fe94d00bf4c94361188e1a34306c448957802d0a80ce313536522bd171888a9"
+        },
+        "criterion_rules_status": "pending",
+        "criterion_rule_sources": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific A1 rules remain unreconciled; the referenced policy records draft candidate judgement rules only."
+          }
+        ]
       },
       {
         "criterion_id": "M51-C003",
@@ -194,7 +296,58 @@
         "acceptance_criteria": null,
         "permitted_exceptions": [],
         "adoption_status": "candidate",
-        "upstream_reconciliation_status": "pending"
+        "upstream_reconciliation_status": "pending",
+        "stage_scope": {
+          "confirmation_status": "pending",
+          "stages": null,
+          "scope_guidance": null,
+          "source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific stage and scope guidance requires A1 and Operating Guide reconciliation."
+          },
+          "confirmation_ref": null
+        },
+        "thresholds_status": "pending",
+        "local_thresholds": [],
+        "external_requirements": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific external requirements need reconciliation with the original sources and relevant WP owners."
+          }
+        ],
+        "maintenance": {
+          "confirmation_status": "pending",
+          "responsible_person": null,
+          "authority_source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Actual method maintainer has not been confirmed."
+          }
+        },
+        "decision_policy_ref": {
+          "catalogue_version": "ms41-v0.3-draft",
+          "policy_id": "ms41-four-state-candidate",
+          "version": "ms41-v0.3-candidate",
+          "content_hash": "0fe94d00bf4c94361188e1a34306c448957802d0a80ce313536522bd171888a9"
+        },
+        "criterion_rules_status": "pending",
+        "criterion_rule_sources": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific A1 rules remain unreconciled; the referenced policy records draft candidate judgement rules only."
+          }
+        ]
       },
       {
         "criterion_id": "M51-C004",
@@ -208,7 +361,58 @@
         "acceptance_criteria": null,
         "permitted_exceptions": [],
         "adoption_status": "candidate",
-        "upstream_reconciliation_status": "pending"
+        "upstream_reconciliation_status": "pending",
+        "stage_scope": {
+          "confirmation_status": "pending",
+          "stages": null,
+          "scope_guidance": null,
+          "source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific stage and scope guidance requires A1 and Operating Guide reconciliation."
+          },
+          "confirmation_ref": null
+        },
+        "thresholds_status": "pending",
+        "local_thresholds": [],
+        "external_requirements": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific external requirements need reconciliation with the original sources and relevant WP owners."
+          }
+        ],
+        "maintenance": {
+          "confirmation_status": "pending",
+          "responsible_person": null,
+          "authority_source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Actual method maintainer has not been confirmed."
+          }
+        },
+        "decision_policy_ref": {
+          "catalogue_version": "ms41-v0.3-draft",
+          "policy_id": "ms41-four-state-candidate",
+          "version": "ms41-v0.3-candidate",
+          "content_hash": "0fe94d00bf4c94361188e1a34306c448957802d0a80ce313536522bd171888a9"
+        },
+        "criterion_rules_status": "pending",
+        "criterion_rule_sources": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific A1 rules remain unreconciled; the referenced policy records draft candidate judgement rules only."
+          }
+        ]
       },
       {
         "criterion_id": "M51-C005",
@@ -222,7 +426,58 @@
         "acceptance_criteria": null,
         "permitted_exceptions": [],
         "adoption_status": "candidate",
-        "upstream_reconciliation_status": "pending"
+        "upstream_reconciliation_status": "pending",
+        "stage_scope": {
+          "confirmation_status": "pending",
+          "stages": null,
+          "scope_guidance": null,
+          "source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific stage and scope guidance requires A1 and Operating Guide reconciliation."
+          },
+          "confirmation_ref": null
+        },
+        "thresholds_status": "pending",
+        "local_thresholds": [],
+        "external_requirements": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific external requirements need reconciliation with the original sources and relevant WP owners."
+          }
+        ],
+        "maintenance": {
+          "confirmation_status": "pending",
+          "responsible_person": null,
+          "authority_source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Actual method maintainer has not been confirmed."
+          }
+        },
+        "decision_policy_ref": {
+          "catalogue_version": "ms41-v0.3-draft",
+          "policy_id": "ms41-four-state-candidate",
+          "version": "ms41-v0.3-candidate",
+          "content_hash": "0fe94d00bf4c94361188e1a34306c448957802d0a80ce313536522bd171888a9"
+        },
+        "criterion_rules_status": "pending",
+        "criterion_rule_sources": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific A1 rules remain unreconciled; the referenced policy records draft candidate judgement rules only."
+          }
+        ]
       },
       {
         "criterion_id": "M51-C006",
@@ -236,7 +491,58 @@
         "acceptance_criteria": null,
         "permitted_exceptions": [],
         "adoption_status": "candidate",
-        "upstream_reconciliation_status": "pending"
+        "upstream_reconciliation_status": "pending",
+        "stage_scope": {
+          "confirmation_status": "pending",
+          "stages": null,
+          "scope_guidance": null,
+          "source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific stage and scope guidance requires A1 and Operating Guide reconciliation."
+          },
+          "confirmation_ref": null
+        },
+        "thresholds_status": "pending",
+        "local_thresholds": [],
+        "external_requirements": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific external requirements need reconciliation with the original sources and relevant WP owners."
+          }
+        ],
+        "maintenance": {
+          "confirmation_status": "pending",
+          "responsible_person": null,
+          "authority_source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Actual method maintainer has not been confirmed."
+          }
+        },
+        "decision_policy_ref": {
+          "catalogue_version": "ms41-v0.3-draft",
+          "policy_id": "ms41-four-state-candidate",
+          "version": "ms41-v0.3-candidate",
+          "content_hash": "0fe94d00bf4c94361188e1a34306c448957802d0a80ce313536522bd171888a9"
+        },
+        "criterion_rules_status": "pending",
+        "criterion_rule_sources": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific A1 rules remain unreconciled; the referenced policy records draft candidate judgement rules only."
+          }
+        ]
       },
       {
         "criterion_id": "M51-C007",
@@ -250,7 +556,58 @@
         "acceptance_criteria": null,
         "permitted_exceptions": [],
         "adoption_status": "candidate",
-        "upstream_reconciliation_status": "pending"
+        "upstream_reconciliation_status": "pending",
+        "stage_scope": {
+          "confirmation_status": "pending",
+          "stages": null,
+          "scope_guidance": null,
+          "source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific stage and scope guidance requires A1 and Operating Guide reconciliation."
+          },
+          "confirmation_ref": null
+        },
+        "thresholds_status": "pending",
+        "local_thresholds": [],
+        "external_requirements": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific external requirements need reconciliation with the original sources and relevant WP owners."
+          }
+        ],
+        "maintenance": {
+          "confirmation_status": "pending",
+          "responsible_person": null,
+          "authority_source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Actual method maintainer has not been confirmed."
+          }
+        },
+        "decision_policy_ref": {
+          "catalogue_version": "ms41-v0.3-draft",
+          "policy_id": "ms41-four-state-candidate",
+          "version": "ms41-v0.3-candidate",
+          "content_hash": "0fe94d00bf4c94361188e1a34306c448957802d0a80ce313536522bd171888a9"
+        },
+        "criterion_rules_status": "pending",
+        "criterion_rule_sources": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific A1 rules remain unreconciled; the referenced policy records draft candidate judgement rules only."
+          }
+        ]
       },
       {
         "criterion_id": "M51-C008",
@@ -264,7 +621,58 @@
         "acceptance_criteria": null,
         "permitted_exceptions": [],
         "adoption_status": "candidate",
-        "upstream_reconciliation_status": "pending"
+        "upstream_reconciliation_status": "pending",
+        "stage_scope": {
+          "confirmation_status": "pending",
+          "stages": null,
+          "scope_guidance": null,
+          "source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific stage and scope guidance requires A1 and Operating Guide reconciliation."
+          },
+          "confirmation_ref": null
+        },
+        "thresholds_status": "pending",
+        "local_thresholds": [],
+        "external_requirements": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific external requirements need reconciliation with the original sources and relevant WP owners."
+          }
+        ],
+        "maintenance": {
+          "confirmation_status": "pending",
+          "responsible_person": null,
+          "authority_source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Actual method maintainer has not been confirmed."
+          }
+        },
+        "decision_policy_ref": {
+          "catalogue_version": "ms41-v0.3-draft",
+          "policy_id": "ms41-four-state-candidate",
+          "version": "ms41-v0.3-candidate",
+          "content_hash": "0fe94d00bf4c94361188e1a34306c448957802d0a80ce313536522bd171888a9"
+        },
+        "criterion_rules_status": "pending",
+        "criterion_rule_sources": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific A1 rules remain unreconciled; the referenced policy records draft candidate judgement rules only."
+          }
+        ]
       },
       {
         "criterion_id": "M51-C009",
@@ -278,7 +686,58 @@
         "acceptance_criteria": null,
         "permitted_exceptions": [],
         "adoption_status": "candidate",
-        "upstream_reconciliation_status": "pending"
+        "upstream_reconciliation_status": "pending",
+        "stage_scope": {
+          "confirmation_status": "pending",
+          "stages": null,
+          "scope_guidance": null,
+          "source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific stage and scope guidance requires A1 and Operating Guide reconciliation."
+          },
+          "confirmation_ref": null
+        },
+        "thresholds_status": "pending",
+        "local_thresholds": [],
+        "external_requirements": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific external requirements need reconciliation with the original sources and relevant WP owners."
+          }
+        ],
+        "maintenance": {
+          "confirmation_status": "pending",
+          "responsible_person": null,
+          "authority_source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Actual method maintainer has not been confirmed."
+          }
+        },
+        "decision_policy_ref": {
+          "catalogue_version": "ms41-v0.3-draft",
+          "policy_id": "ms41-four-state-candidate",
+          "version": "ms41-v0.3-candidate",
+          "content_hash": "0fe94d00bf4c94361188e1a34306c448957802d0a80ce313536522bd171888a9"
+        },
+        "criterion_rules_status": "pending",
+        "criterion_rule_sources": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific A1 rules remain unreconciled; the referenced policy records draft candidate judgement rules only."
+          }
+        ]
       },
       {
         "criterion_id": "M51-C010",
@@ -292,7 +751,58 @@
         "acceptance_criteria": null,
         "permitted_exceptions": [],
         "adoption_status": "candidate",
-        "upstream_reconciliation_status": "pending"
+        "upstream_reconciliation_status": "pending",
+        "stage_scope": {
+          "confirmation_status": "pending",
+          "stages": null,
+          "scope_guidance": null,
+          "source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific stage and scope guidance requires A1 and Operating Guide reconciliation."
+          },
+          "confirmation_ref": null
+        },
+        "thresholds_status": "pending",
+        "local_thresholds": [],
+        "external_requirements": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific external requirements need reconciliation with the original sources and relevant WP owners."
+          }
+        ],
+        "maintenance": {
+          "confirmation_status": "pending",
+          "responsible_person": null,
+          "authority_source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Actual method maintainer has not been confirmed."
+          }
+        },
+        "decision_policy_ref": {
+          "catalogue_version": "ms41-v0.3-draft",
+          "policy_id": "ms41-four-state-candidate",
+          "version": "ms41-v0.3-candidate",
+          "content_hash": "0fe94d00bf4c94361188e1a34306c448957802d0a80ce313536522bd171888a9"
+        },
+        "criterion_rules_status": "pending",
+        "criterion_rule_sources": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific A1 rules remain unreconciled; the referenced policy records draft candidate judgement rules only."
+          }
+        ]
       },
       {
         "criterion_id": "M51-C011",
@@ -306,7 +816,58 @@
         "acceptance_criteria": null,
         "permitted_exceptions": [],
         "adoption_status": "candidate",
-        "upstream_reconciliation_status": "pending"
+        "upstream_reconciliation_status": "pending",
+        "stage_scope": {
+          "confirmation_status": "pending",
+          "stages": null,
+          "scope_guidance": null,
+          "source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific stage and scope guidance requires A1 and Operating Guide reconciliation."
+          },
+          "confirmation_ref": null
+        },
+        "thresholds_status": "pending",
+        "local_thresholds": [],
+        "external_requirements": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific external requirements need reconciliation with the original sources and relevant WP owners."
+          }
+        ],
+        "maintenance": {
+          "confirmation_status": "pending",
+          "responsible_person": null,
+          "authority_source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Actual method maintainer has not been confirmed."
+          }
+        },
+        "decision_policy_ref": {
+          "catalogue_version": "ms41-v0.3-draft",
+          "policy_id": "ms41-four-state-candidate",
+          "version": "ms41-v0.3-candidate",
+          "content_hash": "0fe94d00bf4c94361188e1a34306c448957802d0a80ce313536522bd171888a9"
+        },
+        "criterion_rules_status": "pending",
+        "criterion_rule_sources": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific A1 rules remain unreconciled; the referenced policy records draft candidate judgement rules only."
+          }
+        ]
       },
       {
         "criterion_id": "M51-C012",
@@ -320,7 +881,58 @@
         "acceptance_criteria": null,
         "permitted_exceptions": [],
         "adoption_status": "candidate",
-        "upstream_reconciliation_status": "pending"
+        "upstream_reconciliation_status": "pending",
+        "stage_scope": {
+          "confirmation_status": "pending",
+          "stages": null,
+          "scope_guidance": null,
+          "source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific stage and scope guidance requires A1 and Operating Guide reconciliation."
+          },
+          "confirmation_ref": null
+        },
+        "thresholds_status": "pending",
+        "local_thresholds": [],
+        "external_requirements": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific external requirements need reconciliation with the original sources and relevant WP owners."
+          }
+        ],
+        "maintenance": {
+          "confirmation_status": "pending",
+          "responsible_person": null,
+          "authority_source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Actual method maintainer has not been confirmed."
+          }
+        },
+        "decision_policy_ref": {
+          "catalogue_version": "ms41-v0.3-draft",
+          "policy_id": "ms41-four-state-candidate",
+          "version": "ms41-v0.3-candidate",
+          "content_hash": "0fe94d00bf4c94361188e1a34306c448957802d0a80ce313536522bd171888a9"
+        },
+        "criterion_rules_status": "pending",
+        "criterion_rule_sources": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific A1 rules remain unreconciled; the referenced policy records draft candidate judgement rules only."
+          }
+        ]
       },
       {
         "criterion_id": "M51-C013",
@@ -334,7 +946,58 @@
         "acceptance_criteria": null,
         "permitted_exceptions": [],
         "adoption_status": "candidate",
-        "upstream_reconciliation_status": "pending"
+        "upstream_reconciliation_status": "pending",
+        "stage_scope": {
+          "confirmation_status": "pending",
+          "stages": null,
+          "scope_guidance": null,
+          "source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific stage and scope guidance requires A1 and Operating Guide reconciliation."
+          },
+          "confirmation_ref": null
+        },
+        "thresholds_status": "pending",
+        "local_thresholds": [],
+        "external_requirements": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific external requirements need reconciliation with the original sources and relevant WP owners."
+          }
+        ],
+        "maintenance": {
+          "confirmation_status": "pending",
+          "responsible_person": null,
+          "authority_source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Actual method maintainer has not been confirmed."
+          }
+        },
+        "decision_policy_ref": {
+          "catalogue_version": "ms41-v0.3-draft",
+          "policy_id": "ms41-four-state-candidate",
+          "version": "ms41-v0.3-candidate",
+          "content_hash": "0fe94d00bf4c94361188e1a34306c448957802d0a80ce313536522bd171888a9"
+        },
+        "criterion_rules_status": "pending",
+        "criterion_rule_sources": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific A1 rules remain unreconciled; the referenced policy records draft candidate judgement rules only."
+          }
+        ]
       },
       {
         "criterion_id": "M51-C014",
@@ -367,7 +1030,58 @@
         "acceptance_criteria": null,
         "permitted_exceptions": [],
         "adoption_status": "candidate",
-        "upstream_reconciliation_status": "pending"
+        "upstream_reconciliation_status": "pending",
+        "stage_scope": {
+          "confirmation_status": "pending",
+          "stages": null,
+          "scope_guidance": null,
+          "source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific stage and scope guidance requires A1 and Operating Guide reconciliation."
+          },
+          "confirmation_ref": null
+        },
+        "thresholds_status": "pending",
+        "local_thresholds": [],
+        "external_requirements": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific external requirements need reconciliation with the original sources and relevant WP owners."
+          }
+        ],
+        "maintenance": {
+          "confirmation_status": "pending",
+          "responsible_person": null,
+          "authority_source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Actual method maintainer has not been confirmed."
+          }
+        },
+        "decision_policy_ref": {
+          "catalogue_version": "ms41-v0.3-draft",
+          "policy_id": "ms41-four-state-candidate",
+          "version": "ms41-v0.3-candidate",
+          "content_hash": "0fe94d00bf4c94361188e1a34306c448957802d0a80ce313536522bd171888a9"
+        },
+        "criterion_rules_status": "pending",
+        "criterion_rule_sources": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific A1 rules remain unreconciled; the referenced policy records draft candidate judgement rules only."
+          }
+        ]
       },
       {
         "criterion_id": "M51-C015",
@@ -381,7 +1095,58 @@
         "acceptance_criteria": null,
         "permitted_exceptions": [],
         "adoption_status": "candidate",
-        "upstream_reconciliation_status": "pending"
+        "upstream_reconciliation_status": "pending",
+        "stage_scope": {
+          "confirmation_status": "pending",
+          "stages": null,
+          "scope_guidance": null,
+          "source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific stage and scope guidance requires A1 and Operating Guide reconciliation."
+          },
+          "confirmation_ref": null
+        },
+        "thresholds_status": "pending",
+        "local_thresholds": [],
+        "external_requirements": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific external requirements need reconciliation with the original sources and relevant WP owners."
+          }
+        ],
+        "maintenance": {
+          "confirmation_status": "pending",
+          "responsible_person": null,
+          "authority_source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Actual method maintainer has not been confirmed."
+          }
+        },
+        "decision_policy_ref": {
+          "catalogue_version": "ms41-v0.3-draft",
+          "policy_id": "ms41-four-state-candidate",
+          "version": "ms41-v0.3-candidate",
+          "content_hash": "0fe94d00bf4c94361188e1a34306c448957802d0a80ce313536522bd171888a9"
+        },
+        "criterion_rules_status": "pending",
+        "criterion_rule_sources": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific A1 rules remain unreconciled; the referenced policy records draft candidate judgement rules only."
+          }
+        ]
       },
       {
         "criterion_id": "M51-C016",
@@ -395,7 +1160,58 @@
         "acceptance_criteria": null,
         "permitted_exceptions": [],
         "adoption_status": "candidate",
-        "upstream_reconciliation_status": "pending"
+        "upstream_reconciliation_status": "pending",
+        "stage_scope": {
+          "confirmation_status": "pending",
+          "stages": null,
+          "scope_guidance": null,
+          "source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific stage and scope guidance requires A1 and Operating Guide reconciliation."
+          },
+          "confirmation_ref": null
+        },
+        "thresholds_status": "pending",
+        "local_thresholds": [],
+        "external_requirements": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific external requirements need reconciliation with the original sources and relevant WP owners."
+          }
+        ],
+        "maintenance": {
+          "confirmation_status": "pending",
+          "responsible_person": null,
+          "authority_source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Actual method maintainer has not been confirmed."
+          }
+        },
+        "decision_policy_ref": {
+          "catalogue_version": "ms41-v0.3-draft",
+          "policy_id": "ms41-four-state-candidate",
+          "version": "ms41-v0.3-candidate",
+          "content_hash": "0fe94d00bf4c94361188e1a34306c448957802d0a80ce313536522bd171888a9"
+        },
+        "criterion_rules_status": "pending",
+        "criterion_rule_sources": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific A1 rules remain unreconciled; the referenced policy records draft candidate judgement rules only."
+          }
+        ]
       },
       {
         "criterion_id": "M51-C017",
@@ -409,7 +1225,58 @@
         "acceptance_criteria": null,
         "permitted_exceptions": [],
         "adoption_status": "candidate",
-        "upstream_reconciliation_status": "pending"
+        "upstream_reconciliation_status": "pending",
+        "stage_scope": {
+          "confirmation_status": "pending",
+          "stages": null,
+          "scope_guidance": null,
+          "source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific stage and scope guidance requires A1 and Operating Guide reconciliation."
+          },
+          "confirmation_ref": null
+        },
+        "thresholds_status": "pending",
+        "local_thresholds": [],
+        "external_requirements": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific external requirements need reconciliation with the original sources and relevant WP owners."
+          }
+        ],
+        "maintenance": {
+          "confirmation_status": "pending",
+          "responsible_person": null,
+          "authority_source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Actual method maintainer has not been confirmed."
+          }
+        },
+        "decision_policy_ref": {
+          "catalogue_version": "ms41-v0.3-draft",
+          "policy_id": "ms41-four-state-candidate",
+          "version": "ms41-v0.3-candidate",
+          "content_hash": "0fe94d00bf4c94361188e1a34306c448957802d0a80ce313536522bd171888a9"
+        },
+        "criterion_rules_status": "pending",
+        "criterion_rule_sources": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific A1 rules remain unreconciled; the referenced policy records draft candidate judgement rules only."
+          }
+        ]
       },
       {
         "criterion_id": "M51-C018",
@@ -423,7 +1290,58 @@
         "acceptance_criteria": null,
         "permitted_exceptions": [],
         "adoption_status": "candidate",
-        "upstream_reconciliation_status": "pending"
+        "upstream_reconciliation_status": "pending",
+        "stage_scope": {
+          "confirmation_status": "pending",
+          "stages": null,
+          "scope_guidance": null,
+          "source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific stage and scope guidance requires A1 and Operating Guide reconciliation."
+          },
+          "confirmation_ref": null
+        },
+        "thresholds_status": "pending",
+        "local_thresholds": [],
+        "external_requirements": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific external requirements need reconciliation with the original sources and relevant WP owners."
+          }
+        ],
+        "maintenance": {
+          "confirmation_status": "pending",
+          "responsible_person": null,
+          "authority_source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Actual method maintainer has not been confirmed."
+          }
+        },
+        "decision_policy_ref": {
+          "catalogue_version": "ms41-v0.3-draft",
+          "policy_id": "ms41-four-state-candidate",
+          "version": "ms41-v0.3-candidate",
+          "content_hash": "0fe94d00bf4c94361188e1a34306c448957802d0a80ce313536522bd171888a9"
+        },
+        "criterion_rules_status": "pending",
+        "criterion_rule_sources": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific A1 rules remain unreconciled; the referenced policy records draft candidate judgement rules only."
+          }
+        ]
       },
       {
         "criterion_id": "M51-C019",
@@ -437,7 +1355,58 @@
         "acceptance_criteria": null,
         "permitted_exceptions": [],
         "adoption_status": "candidate",
-        "upstream_reconciliation_status": "pending"
+        "upstream_reconciliation_status": "pending",
+        "stage_scope": {
+          "confirmation_status": "pending",
+          "stages": null,
+          "scope_guidance": null,
+          "source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific stage and scope guidance requires A1 and Operating Guide reconciliation."
+          },
+          "confirmation_ref": null
+        },
+        "thresholds_status": "pending",
+        "local_thresholds": [],
+        "external_requirements": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific external requirements need reconciliation with the original sources and relevant WP owners."
+          }
+        ],
+        "maintenance": {
+          "confirmation_status": "pending",
+          "responsible_person": null,
+          "authority_source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Actual method maintainer has not been confirmed."
+          }
+        },
+        "decision_policy_ref": {
+          "catalogue_version": "ms41-v0.3-draft",
+          "policy_id": "ms41-four-state-candidate",
+          "version": "ms41-v0.3-candidate",
+          "content_hash": "0fe94d00bf4c94361188e1a34306c448957802d0a80ce313536522bd171888a9"
+        },
+        "criterion_rules_status": "pending",
+        "criterion_rule_sources": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific A1 rules remain unreconciled; the referenced policy records draft candidate judgement rules only."
+          }
+        ]
       },
       {
         "criterion_id": "M51-C020",
@@ -451,7 +1420,58 @@
         "acceptance_criteria": null,
         "permitted_exceptions": [],
         "adoption_status": "candidate",
-        "upstream_reconciliation_status": "pending"
+        "upstream_reconciliation_status": "pending",
+        "stage_scope": {
+          "confirmation_status": "pending",
+          "stages": null,
+          "scope_guidance": null,
+          "source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific stage and scope guidance requires A1 and Operating Guide reconciliation."
+          },
+          "confirmation_ref": null
+        },
+        "thresholds_status": "pending",
+        "local_thresholds": [],
+        "external_requirements": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific external requirements need reconciliation with the original sources and relevant WP owners."
+          }
+        ],
+        "maintenance": {
+          "confirmation_status": "pending",
+          "responsible_person": null,
+          "authority_source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Actual method maintainer has not been confirmed."
+          }
+        },
+        "decision_policy_ref": {
+          "catalogue_version": "ms41-v0.3-draft",
+          "policy_id": "ms41-four-state-candidate",
+          "version": "ms41-v0.3-candidate",
+          "content_hash": "0fe94d00bf4c94361188e1a34306c448957802d0a80ce313536522bd171888a9"
+        },
+        "criterion_rules_status": "pending",
+        "criterion_rule_sources": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific A1 rules remain unreconciled; the referenced policy records draft candidate judgement rules only."
+          }
+        ]
       },
       {
         "criterion_id": "M51-C021",
@@ -465,7 +1485,58 @@
         "acceptance_criteria": null,
         "permitted_exceptions": [],
         "adoption_status": "candidate",
-        "upstream_reconciliation_status": "pending"
+        "upstream_reconciliation_status": "pending",
+        "stage_scope": {
+          "confirmation_status": "pending",
+          "stages": null,
+          "scope_guidance": null,
+          "source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific stage and scope guidance requires A1 and Operating Guide reconciliation."
+          },
+          "confirmation_ref": null
+        },
+        "thresholds_status": "pending",
+        "local_thresholds": [],
+        "external_requirements": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific external requirements need reconciliation with the original sources and relevant WP owners."
+          }
+        ],
+        "maintenance": {
+          "confirmation_status": "pending",
+          "responsible_person": null,
+          "authority_source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Actual method maintainer has not been confirmed."
+          }
+        },
+        "decision_policy_ref": {
+          "catalogue_version": "ms41-v0.3-draft",
+          "policy_id": "ms41-four-state-candidate",
+          "version": "ms41-v0.3-candidate",
+          "content_hash": "0fe94d00bf4c94361188e1a34306c448957802d0a80ce313536522bd171888a9"
+        },
+        "criterion_rules_status": "pending",
+        "criterion_rule_sources": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific A1 rules remain unreconciled; the referenced policy records draft candidate judgement rules only."
+          }
+        ]
       },
       {
         "criterion_id": "M51-C022",
@@ -479,7 +1550,58 @@
         "acceptance_criteria": null,
         "permitted_exceptions": [],
         "adoption_status": "candidate",
-        "upstream_reconciliation_status": "pending"
+        "upstream_reconciliation_status": "pending",
+        "stage_scope": {
+          "confirmation_status": "pending",
+          "stages": null,
+          "scope_guidance": null,
+          "source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific stage and scope guidance requires A1 and Operating Guide reconciliation."
+          },
+          "confirmation_ref": null
+        },
+        "thresholds_status": "pending",
+        "local_thresholds": [],
+        "external_requirements": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific external requirements need reconciliation with the original sources and relevant WP owners."
+          }
+        ],
+        "maintenance": {
+          "confirmation_status": "pending",
+          "responsible_person": null,
+          "authority_source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Actual method maintainer has not been confirmed."
+          }
+        },
+        "decision_policy_ref": {
+          "catalogue_version": "ms41-v0.3-draft",
+          "policy_id": "ms41-four-state-candidate",
+          "version": "ms41-v0.3-candidate",
+          "content_hash": "0fe94d00bf4c94361188e1a34306c448957802d0a80ce313536522bd171888a9"
+        },
+        "criterion_rules_status": "pending",
+        "criterion_rule_sources": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific A1 rules remain unreconciled; the referenced policy records draft candidate judgement rules only."
+          }
+        ]
       },
       {
         "criterion_id": "M51-C023",
@@ -493,7 +1615,58 @@
         "acceptance_criteria": null,
         "permitted_exceptions": [],
         "adoption_status": "candidate",
-        "upstream_reconciliation_status": "pending"
+        "upstream_reconciliation_status": "pending",
+        "stage_scope": {
+          "confirmation_status": "pending",
+          "stages": null,
+          "scope_guidance": null,
+          "source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific stage and scope guidance requires A1 and Operating Guide reconciliation."
+          },
+          "confirmation_ref": null
+        },
+        "thresholds_status": "pending",
+        "local_thresholds": [],
+        "external_requirements": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific external requirements need reconciliation with the original sources and relevant WP owners."
+          }
+        ],
+        "maintenance": {
+          "confirmation_status": "pending",
+          "responsible_person": null,
+          "authority_source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Actual method maintainer has not been confirmed."
+          }
+        },
+        "decision_policy_ref": {
+          "catalogue_version": "ms41-v0.3-draft",
+          "policy_id": "ms41-four-state-candidate",
+          "version": "ms41-v0.3-candidate",
+          "content_hash": "0fe94d00bf4c94361188e1a34306c448957802d0a80ce313536522bd171888a9"
+        },
+        "criterion_rules_status": "pending",
+        "criterion_rule_sources": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific A1 rules remain unreconciled; the referenced policy records draft candidate judgement rules only."
+          }
+        ]
       },
       {
         "criterion_id": "M51-C024",
@@ -507,7 +1680,58 @@
         "acceptance_criteria": null,
         "permitted_exceptions": [],
         "adoption_status": "candidate",
-        "upstream_reconciliation_status": "pending"
+        "upstream_reconciliation_status": "pending",
+        "stage_scope": {
+          "confirmation_status": "pending",
+          "stages": null,
+          "scope_guidance": null,
+          "source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific stage and scope guidance requires A1 and Operating Guide reconciliation."
+          },
+          "confirmation_ref": null
+        },
+        "thresholds_status": "pending",
+        "local_thresholds": [],
+        "external_requirements": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific external requirements need reconciliation with the original sources and relevant WP owners."
+          }
+        ],
+        "maintenance": {
+          "confirmation_status": "pending",
+          "responsible_person": null,
+          "authority_source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Actual method maintainer has not been confirmed."
+          }
+        },
+        "decision_policy_ref": {
+          "catalogue_version": "ms41-v0.3-draft",
+          "policy_id": "ms41-four-state-candidate",
+          "version": "ms41-v0.3-candidate",
+          "content_hash": "0fe94d00bf4c94361188e1a34306c448957802d0a80ce313536522bd171888a9"
+        },
+        "criterion_rules_status": "pending",
+        "criterion_rule_sources": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific A1 rules remain unreconciled; the referenced policy records draft candidate judgement rules only."
+          }
+        ]
       },
       {
         "criterion_id": "M51-C025",
@@ -521,7 +1745,58 @@
         "acceptance_criteria": null,
         "permitted_exceptions": [],
         "adoption_status": "candidate",
-        "upstream_reconciliation_status": "pending"
+        "upstream_reconciliation_status": "pending",
+        "stage_scope": {
+          "confirmation_status": "pending",
+          "stages": null,
+          "scope_guidance": null,
+          "source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific stage and scope guidance requires A1 and Operating Guide reconciliation."
+          },
+          "confirmation_ref": null
+        },
+        "thresholds_status": "pending",
+        "local_thresholds": [],
+        "external_requirements": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific external requirements need reconciliation with the original sources and relevant WP owners."
+          }
+        ],
+        "maintenance": {
+          "confirmation_status": "pending",
+          "responsible_person": null,
+          "authority_source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Actual method maintainer has not been confirmed."
+          }
+        },
+        "decision_policy_ref": {
+          "catalogue_version": "ms41-v0.3-draft",
+          "policy_id": "ms41-four-state-candidate",
+          "version": "ms41-v0.3-candidate",
+          "content_hash": "0fe94d00bf4c94361188e1a34306c448957802d0a80ce313536522bd171888a9"
+        },
+        "criterion_rules_status": "pending",
+        "criterion_rule_sources": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific A1 rules remain unreconciled; the referenced policy records draft candidate judgement rules only."
+          }
+        ]
       },
       {
         "criterion_id": "M51-C026",
@@ -535,7 +1810,58 @@
         "acceptance_criteria": null,
         "permitted_exceptions": [],
         "adoption_status": "candidate",
-        "upstream_reconciliation_status": "pending"
+        "upstream_reconciliation_status": "pending",
+        "stage_scope": {
+          "confirmation_status": "pending",
+          "stages": null,
+          "scope_guidance": null,
+          "source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific stage and scope guidance requires A1 and Operating Guide reconciliation."
+          },
+          "confirmation_ref": null
+        },
+        "thresholds_status": "pending",
+        "local_thresholds": [],
+        "external_requirements": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific external requirements need reconciliation with the original sources and relevant WP owners."
+          }
+        ],
+        "maintenance": {
+          "confirmation_status": "pending",
+          "responsible_person": null,
+          "authority_source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Actual method maintainer has not been confirmed."
+          }
+        },
+        "decision_policy_ref": {
+          "catalogue_version": "ms41-v0.3-draft",
+          "policy_id": "ms41-four-state-candidate",
+          "version": "ms41-v0.3-candidate",
+          "content_hash": "0fe94d00bf4c94361188e1a34306c448957802d0a80ce313536522bd171888a9"
+        },
+        "criterion_rules_status": "pending",
+        "criterion_rule_sources": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific A1 rules remain unreconciled; the referenced policy records draft candidate judgement rules only."
+          }
+        ]
       },
       {
         "criterion_id": "M51-C027",
@@ -549,7 +1875,58 @@
         "acceptance_criteria": null,
         "permitted_exceptions": [],
         "adoption_status": "candidate",
-        "upstream_reconciliation_status": "pending"
+        "upstream_reconciliation_status": "pending",
+        "stage_scope": {
+          "confirmation_status": "pending",
+          "stages": null,
+          "scope_guidance": null,
+          "source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific stage and scope guidance requires A1 and Operating Guide reconciliation."
+          },
+          "confirmation_ref": null
+        },
+        "thresholds_status": "pending",
+        "local_thresholds": [],
+        "external_requirements": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific external requirements need reconciliation with the original sources and relevant WP owners."
+          }
+        ],
+        "maintenance": {
+          "confirmation_status": "pending",
+          "responsible_person": null,
+          "authority_source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Actual method maintainer has not been confirmed."
+          }
+        },
+        "decision_policy_ref": {
+          "catalogue_version": "ms41-v0.3-draft",
+          "policy_id": "ms41-four-state-candidate",
+          "version": "ms41-v0.3-candidate",
+          "content_hash": "0fe94d00bf4c94361188e1a34306c448957802d0a80ce313536522bd171888a9"
+        },
+        "criterion_rules_status": "pending",
+        "criterion_rule_sources": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific A1 rules remain unreconciled; the referenced policy records draft candidate judgement rules only."
+          }
+        ]
       },
       {
         "criterion_id": "M51-C028",
@@ -563,7 +1940,58 @@
         "acceptance_criteria": null,
         "permitted_exceptions": [],
         "adoption_status": "candidate",
-        "upstream_reconciliation_status": "pending"
+        "upstream_reconciliation_status": "pending",
+        "stage_scope": {
+          "confirmation_status": "pending",
+          "stages": null,
+          "scope_guidance": null,
+          "source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific stage and scope guidance requires A1 and Operating Guide reconciliation."
+          },
+          "confirmation_ref": null
+        },
+        "thresholds_status": "pending",
+        "local_thresholds": [],
+        "external_requirements": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific external requirements need reconciliation with the original sources and relevant WP owners."
+          }
+        ],
+        "maintenance": {
+          "confirmation_status": "pending",
+          "responsible_person": null,
+          "authority_source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Actual method maintainer has not been confirmed."
+          }
+        },
+        "decision_policy_ref": {
+          "catalogue_version": "ms41-v0.3-draft",
+          "policy_id": "ms41-four-state-candidate",
+          "version": "ms41-v0.3-candidate",
+          "content_hash": "0fe94d00bf4c94361188e1a34306c448957802d0a80ce313536522bd171888a9"
+        },
+        "criterion_rules_status": "pending",
+        "criterion_rule_sources": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific A1 rules remain unreconciled; the referenced policy records draft candidate judgement rules only."
+          }
+        ]
       },
       {
         "criterion_id": "M51-C029",
@@ -577,7 +2005,58 @@
         "acceptance_criteria": null,
         "permitted_exceptions": [],
         "adoption_status": "candidate",
-        "upstream_reconciliation_status": "pending"
+        "upstream_reconciliation_status": "pending",
+        "stage_scope": {
+          "confirmation_status": "pending",
+          "stages": null,
+          "scope_guidance": null,
+          "source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific stage and scope guidance requires A1 and Operating Guide reconciliation."
+          },
+          "confirmation_ref": null
+        },
+        "thresholds_status": "pending",
+        "local_thresholds": [],
+        "external_requirements": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific external requirements need reconciliation with the original sources and relevant WP owners."
+          }
+        ],
+        "maintenance": {
+          "confirmation_status": "pending",
+          "responsible_person": null,
+          "authority_source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Actual method maintainer has not been confirmed."
+          }
+        },
+        "decision_policy_ref": {
+          "catalogue_version": "ms41-v0.3-draft",
+          "policy_id": "ms41-four-state-candidate",
+          "version": "ms41-v0.3-candidate",
+          "content_hash": "0fe94d00bf4c94361188e1a34306c448957802d0a80ce313536522bd171888a9"
+        },
+        "criterion_rules_status": "pending",
+        "criterion_rule_sources": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific A1 rules remain unreconciled; the referenced policy records draft candidate judgement rules only."
+          }
+        ]
       },
       {
         "criterion_id": "M51-C030",
@@ -591,7 +2070,58 @@
         "acceptance_criteria": null,
         "permitted_exceptions": [],
         "adoption_status": "candidate",
-        "upstream_reconciliation_status": "pending"
+        "upstream_reconciliation_status": "pending",
+        "stage_scope": {
+          "confirmation_status": "pending",
+          "stages": null,
+          "scope_guidance": null,
+          "source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific stage and scope guidance requires A1 and Operating Guide reconciliation."
+          },
+          "confirmation_ref": null
+        },
+        "thresholds_status": "pending",
+        "local_thresholds": [],
+        "external_requirements": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific external requirements need reconciliation with the original sources and relevant WP owners."
+          }
+        ],
+        "maintenance": {
+          "confirmation_status": "pending",
+          "responsible_person": null,
+          "authority_source": {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Actual method maintainer has not been confirmed."
+          }
+        },
+        "decision_policy_ref": {
+          "catalogue_version": "ms41-v0.3-draft",
+          "policy_id": "ms41-four-state-candidate",
+          "version": "ms41-v0.3-candidate",
+          "content_hash": "0fe94d00bf4c94361188e1a34306c448957802d0a80ce313536522bd171888a9"
+        },
+        "criterion_rules_status": "pending",
+        "criterion_rule_sources": [
+          {
+            "source_id": null,
+            "source_version": null,
+            "locator": null,
+            "status": "pending",
+            "reason": "Criterion-specific A1 rules remain unreconciled; the referenced policy records draft candidate judgement rules only."
+          }
+        ]
       }
     ],
     "decision_policy": {
@@ -785,7 +2315,14 @@
         "notes": "Closest match for data stewardship and provenance. Confirm any separate authority to release material.",
         "source_ref": "ms41-v03-p160",
         "notes_source_ref": "ms41-v03-p161",
-        "confirmation_status": "pending"
+        "confirmation_status": "pending",
+        "confirmation_source": {
+          "source_id": null,
+          "source_version": null,
+          "locator": null,
+          "status": "pending",
+          "reason": "This proposed crosswalk is located in the draft; actual WP2 confirmation is not available."
+        }
       },
       {
         "functional_profile_id": "WP4-SP-002",
@@ -797,7 +2334,14 @@
         "notes": "Distinguish application, authorised use and development by activity. A data access application and a request for a statistical result are different routes.",
         "source_ref": "ms41-v03-p163",
         "notes_source_ref": "ms41-v03-p164",
-        "confirmation_status": "pending"
+        "confirmation_status": "pending",
+        "confirmation_source": {
+          "source_id": null,
+          "source_version": null,
+          "locator": null,
+          "status": "pending",
+          "reason": "This proposed crosswalk is located in the draft; actual WP2 confirmation is not available."
+        }
       },
       {
         "functional_profile_id": "WP4-SP-003",
@@ -807,7 +2351,14 @@
         "notes": "Development and validation overlap. Check deployment, service use and operating oversight separately.",
         "source_ref": "ms41-v03-p166",
         "notes_source_ref": "ms41-v03-p167",
-        "confirmation_status": "pending"
+        "confirmation_status": "pending",
+        "confirmation_source": {
+          "source_id": null,
+          "source_version": null,
+          "locator": null,
+          "status": "pending",
+          "reason": "This proposed crosswalk is located in the draft; actual WP2 confirmation is not available."
+        }
       },
       {
         "functional_profile_id": "WP4-SP-004",
@@ -818,7 +2369,14 @@
         "notes": "Distinguish the reviewer’s mandate from operational execution. Confirm who decides conditions and escalation.",
         "source_ref": "ms41-v03-p169",
         "notes_source_ref": "ms41-v03-p170",
-        "confirmation_status": "pending"
+        "confirmation_status": "pending",
+        "confirmation_source": {
+          "source_id": null,
+          "source_version": null,
+          "locator": null,
+          "status": "pending",
+          "reason": "This proposed crosswalk is located in the draft; actual WP2 confirmation is not available."
+        }
       },
       {
         "functional_profile_id": "WP4-SP-005",
@@ -828,7 +2386,14 @@
         "notes": "Closest match for interoperability and platform operation. Confirm the interface scope and evidence owner.",
         "source_ref": "ms41-v03-p172",
         "notes_source_ref": "ms41-v03-p173",
-        "confirmation_status": "pending"
+        "confirmation_status": "pending",
+        "confirmation_source": {
+          "source_id": null,
+          "source_version": null,
+          "locator": null,
+          "status": "pending",
+          "reason": "This proposed crosswalk is located in the draft; actual WP2 confirmation is not available."
+        }
       },
       {
         "functional_profile_id": "WP4-SP-006",
@@ -839,7 +2404,14 @@
         "notes": "Separate infrastructure provision, secure environment operation and authorised analysis. Verify permission for the activity.",
         "source_ref": "ms41-v03-p175",
         "notes_source_ref": "ms41-v03-p176",
-        "confirmation_status": "pending"
+        "confirmation_status": "pending",
+        "confirmation_source": {
+          "source_id": null,
+          "source_version": null,
+          "locator": null,
+          "status": "pending",
+          "reason": "This proposed crosswalk is located in the draft; actual WP2 confirmation is not available."
+        }
       },
       {
         "functional_profile_id": "WP4-SP-007",
@@ -849,7 +2421,14 @@
         "notes": "Policy review overlaps. The prototype has no dedicated funding and coordination profile. Retain the original route for WP2 review.",
         "source_ref": "ms41-v03-p178",
         "notes_source_ref": "ms41-v03-p179",
-        "confirmation_status": "pending"
+        "confirmation_status": "pending",
+        "confirmation_source": {
+          "source_id": null,
+          "source_version": null,
+          "locator": null,
+          "status": "pending",
+          "reason": "This proposed crosswalk is located in the draft; actual WP2 confirmation is not available."
+        }
       },
       {
         "functional_profile_id": "WP4-SP-008",
@@ -859,11 +2438,25 @@
         "notes": "Closest match for engagement and affected-group perspectives. Confirm scope and accessibility needs.",
         "source_ref": "ms41-v03-p181",
         "notes_source_ref": "ms41-v03-p182",
-        "confirmation_status": "pending"
+        "confirmation_status": "pending",
+        "confirmation_source": {
+          "source_id": null,
+          "source_version": null,
+          "locator": null,
+          "status": "pending",
+          "reason": "This proposed crosswalk is located in the draft; actual WP2 confirmation is not available."
+        }
       }
     ],
     "wp2_confirmation_status": "pending",
     "adoption_status": "candidate",
-    "source_ref": "ms41-v03-p126"
+    "source_ref": "ms41-v03-p126",
+    "wp2_confirmation_source": {
+      "source_id": null,
+      "source_version": null,
+      "locator": null,
+      "status": "pending",
+      "reason": "WP2 source-owner confirmation of the proposed profile sets and crosswalk has not been supplied."
+    }
   }
 }

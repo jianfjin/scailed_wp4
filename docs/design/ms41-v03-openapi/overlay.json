@@ -7815,6 +7815,47 @@
               "pending",
               "confirmed"
             ]
+          },
+          "stage_scope": {
+            "$ref": "#/components/schemas/MethodologyV3CriterionStageScope"
+          },
+          "thresholds_status": {
+            "enum": [
+              "pending",
+              "defined"
+            ],
+            "type": "string"
+          },
+          "local_thresholds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MethodologyV3CriterionThreshold"
+            }
+          },
+          "external_requirements": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MethodologyV3SourceRef"
+            }
+          },
+          "maintenance": {
+            "$ref": "#/components/schemas/MethodologyV3CriterionMaintenance"
+          },
+          "decision_policy_ref": {
+            "$ref": "#/components/schemas/MethodologyV3PolicyRef"
+          },
+          "criterion_rules_status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "reconciled"
+            ]
+          },
+          "criterion_rule_sources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MethodologyV3SourceRef"
+            }
           }
         },
         "required": [
@@ -7829,10 +7870,39 @@
           "acceptance_criteria",
           "permitted_exceptions",
           "adoption_status",
-          "upstream_reconciliation_status"
+          "upstream_reconciliation_status",
+          "stage_scope",
+          "thresholds_status",
+          "local_thresholds",
+          "external_requirements",
+          "maintenance",
+          "decision_policy_ref",
+          "criterion_rules_status",
+          "criterion_rule_sources"
         ],
         "additionalProperties": false,
-        "description": "The question and minimum evidence match draft v0.3. Unlocated A1 conditions and thresholds remain pending."
+        "description": "The question and minimum evidence match draft v0.3. Unlocated A1 conditions and thresholds remain pending.",
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "thresholds_status": {
+                  "const": "pending"
+                }
+              },
+              "required": [
+                "thresholds_status"
+              ]
+            },
+            "then": {
+              "properties": {
+                "local_thresholds": {
+                  "maxItems": 0
+                }
+              }
+            }
+          }
+        ]
       },
       "MethodologyV3DecisionPolicy": {
         "title": "MethodologyV3DecisionPolicy",
@@ -8193,6 +8263,9 @@
               "pending",
               "confirmed"
             ]
+          },
+          "confirmation_source": {
+            "$ref": "#/components/schemas/MethodologyV3SourceRef"
           }
         },
         "required": [
@@ -8201,9 +8274,35 @@
           "notes",
           "source_ref",
           "notes_source_ref",
-          "confirmation_status"
+          "confirmation_status",
+          "confirmation_source"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "confirmation_status": {
+                  "const": "confirmed"
+                }
+              },
+              "required": [
+                "confirmation_status"
+              ]
+            },
+            "then": {
+              "properties": {
+                "confirmation_source": {
+                  "properties": {
+                    "status": {
+                      "const": "confirmed"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
       },
       "MethodologyV3ProfileSetRecord": {
         "title": "MethodologyV3ProfileSetRecord",
@@ -8247,6 +8346,9 @@
           },
           "source_ref": {
             "$ref": "#/components/schemas/MethodologyV3DraftSourcePointer"
+          },
+          "wp2_confirmation_source": {
+            "$ref": "#/components/schemas/MethodologyV3SourceRef"
           }
         },
         "required": [
@@ -8256,9 +8358,44 @@
           "crosswalk",
           "wp2_confirmation_status",
           "adoption_status",
-          "source_ref"
+          "source_ref",
+          "wp2_confirmation_source"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "wp2_confirmation_status": {
+                  "const": "confirmed"
+                }
+              },
+              "required": [
+                "wp2_confirmation_status"
+              ]
+            },
+            "then": {
+              "properties": {
+                "wp2_confirmation_source": {
+                  "properties": {
+                    "status": {
+                      "const": "confirmed"
+                    }
+                  }
+                },
+                "crosswalk": {
+                  "items": {
+                    "properties": {
+                      "confirmation_status": {
+                        "const": "confirmed"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
       },
       "MethodologyV3ProfileSetSubmission": {
         "title": "MethodologyV3ProfileSetSubmission",
@@ -9297,6 +9434,26 @@
                 }
               }
             }
+          },
+          {
+            "if": {
+              "properties": {
+                "denominator": {
+                  "type": "number",
+                  "maximum": 0
+                }
+              },
+              "required": [
+                "denominator"
+              ]
+            },
+            "then": {
+              "properties": {
+                "status": {
+                  "const": "not_computable"
+                }
+              }
+            }
           }
         ],
         "description": "Zero is an observed numeric value; missing and invalid/zero-denominator ratios keep null plus a reason."
@@ -9577,6 +9734,13 @@
               "type": "string",
               "minLength": 1
             }
+          },
+          "hold_release_requirements": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
           }
         },
         "required": [
@@ -9599,7 +9763,8 @@
           "completion_criteria",
           "required_completion_evidence",
           "completion_review_ref",
-          "reassessment_triggers"
+          "reassessment_triggers",
+          "hold_release_requirements"
         ],
         "additionalProperties": false,
         "allOf": [
@@ -9681,6 +9846,56 @@
                 },
                 "completion_review_ref": {
                   "$ref": "#/components/schemas/MethodologyV3RecordRef"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "state": {
+                  "const": "HOLD"
+                }
+              },
+              "required": [
+                "state"
+              ]
+            },
+            "then": {
+              "properties": {
+                "hold_release_requirements": {
+                  "minItems": 1
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "prerequisites": {
+                  "contains": {
+                    "properties": {
+                      "state": {
+                        "enum": [
+                          "pending",
+                          "failed"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "state"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "prerequisites"
+              ]
+            },
+            "then": {
+              "properties": {
+                "state": {
+                  "const": "HOLD"
                 }
               }
             }
@@ -13480,6 +13695,14 @@
                 "undetermined"
               ]
             }
+          },
+          "affected_criterion_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
           }
         },
         "required": [
@@ -13488,7 +13711,8 @@
           "comparison_ref",
           "trigger",
           "changed_inputs",
-          "change_causes"
+          "change_causes",
+          "affected_criterion_ids"
         ],
         "additionalProperties": false
       },
@@ -14559,6 +14783,309 @@
           "items"
         ],
         "additionalProperties": false
+      },
+      "MethodologyV3CriterionStageScope": {
+        "type": "object",
+        "properties": {
+          "confirmation_status": {
+            "enum": [
+              "pending",
+              "confirmed"
+            ],
+            "type": "string"
+          },
+          "stages": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "planning",
+                    "validation",
+                    "operation"
+                  ],
+                  "type": "string"
+                },
+                "minItems": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "scope_guidance": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source": {
+            "$ref": "#/components/schemas/MethodologyV3SourceRef"
+          },
+          "confirmation_ref": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MethodologyV3CatalogueReviewRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "confirmation_status",
+          "stages",
+          "scope_guidance",
+          "source",
+          "confirmation_ref"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "confirmation_status": {
+                  "const": "pending"
+                }
+              },
+              "required": [
+                "confirmation_status"
+              ]
+            },
+            "then": {
+              "properties": {
+                "stages": {
+                  "type": "null"
+                },
+                "scope_guidance": {
+                  "type": "null"
+                },
+                "confirmation_ref": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "confirmation_status": {
+                  "const": "confirmed"
+                }
+              },
+              "required": [
+                "confirmation_status"
+              ]
+            },
+            "then": {
+              "properties": {
+                "stages": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "planning",
+                      "validation",
+                      "operation"
+                    ],
+                    "type": "string"
+                  },
+                  "minItems": 1
+                },
+                "scope_guidance": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "confirmation_ref": {
+                  "$ref": "#/components/schemas/MethodologyV3CatalogueReviewRef"
+                },
+                "source": {
+                  "properties": {
+                    "status": {
+                      "const": "confirmed"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "title": "MethodologyV3CriterionStageScope"
+      },
+      "MethodologyV3CriterionThreshold": {
+        "type": "object",
+        "properties": {
+          "threshold_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "condition_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "value": {
+            "type": [
+              "number",
+              "string"
+            ]
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source": {
+            "$ref": "#/components/schemas/MethodologyV3SourceRef"
+          },
+          "adoption_status": {
+            "enum": [
+              "proposed",
+              "adopted"
+            ],
+            "type": "string"
+          },
+          "adoption_review_ref": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MethodologyV3CatalogueReviewRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "threshold_id",
+          "condition_id",
+          "value",
+          "unit",
+          "source",
+          "adoption_status",
+          "adoption_review_ref"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "adoption_status": {
+                  "const": "adopted"
+                }
+              },
+              "required": [
+                "adoption_status"
+              ]
+            },
+            "then": {
+              "properties": {
+                "adoption_review_ref": {
+                  "$ref": "#/components/schemas/MethodologyV3CatalogueReviewRef"
+                }
+              }
+            }
+          }
+        ],
+        "title": "MethodologyV3CriterionThreshold"
+      },
+      "MethodologyV3CriterionMaintenance": {
+        "type": "object",
+        "properties": {
+          "confirmation_status": {
+            "enum": [
+              "pending",
+              "confirmed"
+            ],
+            "type": "string"
+          },
+          "responsible_person": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "authority_source": {
+            "$ref": "#/components/schemas/MethodologyV3SourceRef"
+          }
+        },
+        "required": [
+          "confirmation_status",
+          "responsible_person",
+          "authority_source"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "confirmation_status": {
+                  "const": "pending"
+                }
+              },
+              "required": [
+                "confirmation_status"
+              ]
+            },
+            "then": {
+              "properties": {
+                "responsible_person": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "confirmation_status": {
+                  "const": "confirmed"
+                }
+              },
+              "required": [
+                "confirmation_status"
+              ]
+            },
+            "then": {
+              "properties": {
+                "responsible_person": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "authority_source": {
+                  "properties": {
+                    "status": {
+                      "const": "confirmed"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "title": "MethodologyV3CriterionMaintenance"
       }
     }
   },
