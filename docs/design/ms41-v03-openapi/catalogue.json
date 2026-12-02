@@ -1,0 +1,869 @@
+{
+  "catalogue": {
+    "catalogue_version": "ms41-v0.3-draft",
+    "source_document_version": "0.3",
+    "adoption_status": "candidate",
+    "domains": [
+      {
+        "domain_id": "M51-D01",
+        "label": "Objectives and scope",
+        "criterion_ids": [
+          "M51-C001",
+          "M51-C002",
+          "M51-C003"
+        ],
+        "candidate_maturity_links": [
+          "governance"
+        ],
+        "source_ref": "ms41-v03-p481",
+        "adoption_status": "candidate"
+      },
+      {
+        "domain_id": "M51-D02",
+        "label": "People and responsibility",
+        "criterion_ids": [
+          "M51-C004",
+          "M51-C005",
+          "M51-C006"
+        ],
+        "candidate_maturity_links": [
+          "governance",
+          "capability"
+        ],
+        "source_ref": "ms41-v03-p485",
+        "adoption_status": "candidate"
+      },
+      {
+        "domain_id": "M51-D03",
+        "label": "Governance and review",
+        "criterion_ids": [
+          "M51-C007",
+          "M51-C008",
+          "M51-C009"
+        ],
+        "candidate_maturity_links": [
+          "governance",
+          "compliance"
+        ],
+        "source_ref": "ms41-v03-p489",
+        "adoption_status": "candidate"
+      },
+      {
+        "domain_id": "M51-D04",
+        "label": "Data quality and fit",
+        "criterion_ids": [
+          "M51-C010",
+          "M51-C011",
+          "M51-C012"
+        ],
+        "candidate_maturity_links": [
+          "data"
+        ],
+        "source_ref": "ms41-v03-p493",
+        "adoption_status": "candidate"
+      },
+      {
+        "domain_id": "M51-D05",
+        "label": "Interoperability and operating environment",
+        "criterion_ids": [
+          "M51-C013",
+          "M51-C014",
+          "M51-C015"
+        ],
+        "candidate_maturity_links": [
+          "infrastructure",
+          "data"
+        ],
+        "source_ref": "ms41-v03-p497",
+        "adoption_status": "candidate"
+      },
+      {
+        "domain_id": "M51-D06",
+        "label": "AI scope and validation",
+        "criterion_ids": [
+          "M51-C016",
+          "M51-C017",
+          "M51-C018"
+        ],
+        "candidate_maturity_links": [
+          "capability",
+          "data"
+        ],
+        "source_ref": "ms41-v03-p501",
+        "adoption_status": "candidate"
+      },
+      {
+        "domain_id": "M51-D07",
+        "label": "User workflow and impacts",
+        "criterion_ids": [
+          "M51-C019",
+          "M51-C020",
+          "M51-C021"
+        ],
+        "candidate_maturity_links": [
+          "capability",
+          "governance"
+        ],
+        "source_ref": "ms41-v03-p505",
+        "adoption_status": "candidate"
+      },
+      {
+        "domain_id": "M51-D08",
+        "label": "Action feasibility",
+        "criterion_ids": [
+          "M51-C022",
+          "M51-C023",
+          "M51-C024"
+        ],
+        "candidate_maturity_links": [
+          "governance",
+          "capability"
+        ],
+        "source_ref": "ms41-v03-p509",
+        "adoption_status": "candidate"
+      },
+      {
+        "domain_id": "M51-D09",
+        "label": "Monitoring and outcome interpretation",
+        "criterion_ids": [
+          "M51-C025",
+          "M51-C026",
+          "M51-C027"
+        ],
+        "candidate_maturity_links": [
+          "data",
+          "governance"
+        ],
+        "source_ref": "ms41-v03-p513",
+        "adoption_status": "candidate"
+      },
+      {
+        "domain_id": "M51-D10",
+        "label": "Knowledge and revision",
+        "criterion_ids": [
+          "M51-C028",
+          "M51-C029",
+          "M51-C030"
+        ],
+        "candidate_maturity_links": [
+          "capability",
+          "governance"
+        ],
+        "source_ref": "ms41-v03-p517",
+        "adoption_status": "candidate"
+      }
+    ],
+    "criteria": [
+      {
+        "criterion_id": "M51-C001",
+        "domain_id": "M51-D01",
+        "question": "What problem is this assessment intended to address?",
+        "question_source_ref": "ms41-v03-p525",
+        "minimum_evidence": "Versioned use-case description; objectives, purpose, users, affected groups, stage, boundaries and exclusions",
+        "evidence_source_ref": "ms41-v03-p526",
+        "conditions_status": "pending",
+        "conditions": [],
+        "acceptance_criteria": null,
+        "permitted_exceptions": [],
+        "adoption_status": "candidate",
+        "upstream_reconciliation_status": "pending"
+      },
+      {
+        "criterion_id": "M51-C002",
+        "domain_id": "M51-D01",
+        "question": "Which WP3 objective does the assessment goal correspond to?",
+        "question_source_ref": "ms41-v03-p528",
+        "minimum_evidence": "Local objective; authoritative WP3 source ID or passage, version; rationale for the link",
+        "evidence_source_ref": "ms41-v03-p529",
+        "conditions_status": "pending",
+        "conditions": [],
+        "acceptance_criteria": null,
+        "permitted_exceptions": [],
+        "adoption_status": "candidate",
+        "upstream_reconciliation_status": "pending"
+      },
+      {
+        "criterion_id": "M51-C003",
+        "domain_id": "M51-D01",
+        "question": "Which organisations and observation periods are in scope for this assessment?",
+        "question_source_ref": "ms41-v03-p531",
+        "minimum_evidence": "assessment_id, scope_version, organisational unit, country/region, stage, period and scope change log",
+        "evidence_source_ref": "ms41-v03-p532",
+        "conditions_status": "pending",
+        "conditions": [],
+        "acceptance_criteria": null,
+        "permitted_exceptions": [],
+        "adoption_status": "candidate",
+        "upstream_reconciliation_status": "pending"
+      },
+      {
+        "criterion_id": "M51-C004",
+        "domain_id": "M51-D02",
+        "question": "Who will use the system, and who may be affected?",
+        "question_source_ref": "ms41-v03-p534",
+        "minimum_evidence": "Stakeholder register; roles, participation methods, representativeness limitations, exclusion rationales and WP2 reconciliation status",
+        "evidence_source_ref": "ms41-v03-p535",
+        "conditions_status": "pending",
+        "conditions": [],
+        "acceptance_criteria": null,
+        "permitted_exceptions": [],
+        "adoption_status": "candidate",
+        "upstream_reconciliation_status": "pending"
+      },
+      {
+        "criterion_id": "M51-C005",
+        "domain_id": "M51-D02",
+        "question": "Who is responsible for supplying evidence and making decisions?",
+        "question_source_ref": "ms41-v03-p537",
+        "minimum_evidence": "Responsibility matrix, authority source, contactable roles, substitutes or escalation paths",
+        "evidence_source_ref": "ms41-v03-p538",
+        "conditions_status": "pending",
+        "conditions": [],
+        "acceptance_criteria": null,
+        "permitted_exceptions": [],
+        "adoption_status": "candidate",
+        "upstream_reconciliation_status": "pending"
+      },
+      {
+        "criterion_id": "M51-C006",
+        "domain_id": "M51-D02",
+        "question": "Can the assigned personnel perform the required tasks?",
+        "question_source_ref": "ms41-v03-p540",
+        "minimum_evidence": "Competency list, training/experience or support arrangements; actual participation records during operation",
+        "evidence_source_ref": "ms41-v03-p541",
+        "conditions_status": "pending",
+        "conditions": [],
+        "acceptance_criteria": null,
+        "permitted_exceptions": [],
+        "adoption_status": "candidate",
+        "upstream_reconciliation_status": "pending"
+      },
+      {
+        "criterion_id": "M51-C007",
+        "domain_id": "M51-D03",
+        "question": "Which issues require specialist review?",
+        "question_source_ref": "ms41-v03-p543",
+        "minimum_evidence": "Screening record, purpose and workflow versions, triggered issues, review recipient and resolution status",
+        "evidence_source_ref": "ms41-v03-p544",
+        "conditions_status": "pending",
+        "conditions": [],
+        "acceptance_criteria": null,
+        "permitted_exceptions": [],
+        "adoption_status": "candidate",
+        "upstream_reconciliation_status": "pending"
+      },
+      {
+        "criterion_id": "M51-C008",
+        "domain_id": "M51-D03",
+        "question": "Have the decisions required at this stage actually been obtained?",
+        "question_source_ref": "ms41-v03-p546",
+        "minimum_evidence": "Decision by the competent party, version/date, scope, conditions and fulfilment evidence",
+        "evidence_source_ref": "ms41-v03-p547",
+        "conditions_status": "pending",
+        "conditions": [],
+        "acceptance_criteria": null,
+        "permitted_exceptions": [],
+        "adoption_status": "candidate",
+        "upstream_reconciliation_status": "pending"
+      },
+      {
+        "criterion_id": "M51-C009",
+        "domain_id": "M51-D03",
+        "question": "Who is authorised to access, use and retain the materials?",
+        "question_source_ref": "ms41-v03-p549",
+        "minimum_evidence": "Necessary fields, access roles, use and storage/reference arrangements, retention/deletion responsibilities",
+        "evidence_source_ref": "ms41-v03-p550",
+        "conditions_status": "pending",
+        "conditions": [],
+        "acceptance_criteria": null,
+        "permitted_exceptions": [],
+        "adoption_status": "candidate",
+        "upstream_reconciliation_status": "pending"
+      },
+      {
+        "criterion_id": "M51-C010",
+        "domain_id": "M51-D04",
+        "question": "Can the data sources and transformations be traced?",
+        "question_source_ref": "ms41-v03-p552",
+        "minimum_evidence": "Catalogue/data description, version, variable dictionary, period, transformation records and responsible party",
+        "evidence_source_ref": "ms41-v03-p553",
+        "conditions_status": "pending",
+        "conditions": [],
+        "acceptance_criteria": null,
+        "permitted_exceptions": [],
+        "adoption_status": "candidate",
+        "upstream_reconciliation_status": "pending"
+      },
+      {
+        "criterion_id": "M51-C011",
+        "domain_id": "M51-D04",
+        "question": "Has data quality been assessed for the intended purpose?",
+        "question_source_ref": "ms41-v03-p555",
+        "minimum_evidence": "Quality plan, indicator definitions and criteria; validation/operational results, period and issue resolution",
+        "evidence_source_ref": "ms41-v03-p556",
+        "conditions_status": "pending",
+        "conditions": [],
+        "acceptance_criteria": null,
+        "permitted_exceptions": [],
+        "adoption_status": "candidate",
+        "upstream_reconciliation_status": "pending"
+      },
+      {
+        "criterion_id": "M51-C012",
+        "domain_id": "M51-D04",
+        "question": "Does the sample support the target population and intended environment?",
+        "question_source_ref": "ms41-v03-p558",
+        "minimum_evidence": "Target versus sample/scenario comparison; coverage limitations, impacts and mitigation",
+        "evidence_source_ref": "ms41-v03-p559",
+        "conditions_status": "pending",
+        "conditions": [],
+        "acceptance_criteria": null,
+        "permitted_exceptions": [],
+        "adoption_status": "candidate",
+        "upstream_reconciliation_status": "pending"
+      },
+      {
+        "criterion_id": "M51-C013",
+        "domain_id": "M51-D05",
+        "question": "How are interfaces mapped to the capabilities of the designated blueprint?",
+        "question_source_ref": "ms41-v03-p561",
+        "minimum_evidence": "Interface inventory, workflow, inputs/outputs, version, responsibilities and dependencies; formal blueprint name, version, capability references and mapping",
+        "evidence_source_ref": "ms41-v03-p562",
+        "conditions_status": "pending",
+        "conditions": [],
+        "acceptance_criteria": null,
+        "permitted_exceptions": [],
+        "adoption_status": "candidate",
+        "upstream_reconciliation_status": "pending"
+      },
+      {
+        "criterion_id": "M51-C014",
+        "domain_id": "M51-D05",
+        "question": "Are data formats and meanings preserved after exchange?",
+        "question_source_ref": "ms41-v03-p564",
+        "minimum_evidence": "Exchange specifications and field/semantic mappings; transmission and content verification records in validation/operation",
+        "evidence_source_ref": "ms41-v03-p565",
+        "conditions_status": "partial",
+        "conditions": [
+          {
+            "condition_id": "M51-C014-A01",
+            "label": "defined criteria",
+            "source_ref": "ms41-v03-p641",
+            "adoption_status": "candidate"
+          },
+          {
+            "condition_id": "M51-C014-A02",
+            "label": "testable mapping",
+            "source_ref": "ms41-v03-p641",
+            "adoption_status": "candidate"
+          },
+          {
+            "condition_id": "M51-C014-A03",
+            "label": "verified execution or retest",
+            "source_ref": "ms41-v03-p641",
+            "adoption_status": "candidate"
+          }
+        ],
+        "acceptance_criteria": null,
+        "permitted_exceptions": [],
+        "adoption_status": "candidate",
+        "upstream_reconciliation_status": "pending"
+      },
+      {
+        "criterion_id": "M51-C015",
+        "domain_id": "M51-D05",
+        "question": "Is there evidence of access controls and recovery arrangements?",
+        "question_source_ref": "ms41-v03-p567",
+        "minimum_evidence": "Permission matrix, operational responsibilities, failure recovery plan; execution or drill records during operation",
+        "evidence_source_ref": "ms41-v03-p568",
+        "conditions_status": "pending",
+        "conditions": [],
+        "acceptance_criteria": null,
+        "permitted_exceptions": [],
+        "adoption_status": "candidate",
+        "upstream_reconciliation_status": "pending"
+      },
+      {
+        "criterion_id": "M51-C016",
+        "domain_id": "M51-D06",
+        "question": "What does the model do, and what are its intended-use boundaries?",
+        "question_source_ref": "ms41-v03-p570",
+        "minimum_evidence": "Model/system description, version, task, inputs/outputs, intended users and limitations",
+        "evidence_source_ref": "ms41-v03-p571",
+        "conditions_status": "pending",
+        "conditions": [],
+        "acceptance_criteria": null,
+        "permitted_exceptions": [],
+        "adoption_status": "candidate",
+        "upstream_reconciliation_status": "pending"
+      },
+      {
+        "criterion_id": "M51-C017",
+        "domain_id": "M51-D06",
+        "question": "Has the model been validated for its intended purpose and target environment?",
+        "question_source_ref": "ms41-v03-p573",
+        "minimum_evidence": "Validation protocol and criteria; post-validation results, sample, environment, version, uncertainty and relevant group analysis",
+        "evidence_source_ref": "ms41-v03-p574",
+        "conditions_status": "pending",
+        "conditions": [],
+        "acceptance_criteria": null,
+        "permitted_exceptions": [],
+        "adoption_status": "candidate",
+        "upstream_reconciliation_status": "pending"
+      },
+      {
+        "criterion_id": "M51-C018",
+        "domain_id": "M51-D06",
+        "question": "Who monitors, reassesses and handles rollback after changes?",
+        "question_source_ref": "ms41-v03-p576",
+        "minimum_evidence": "Monitoring indicators, change triggers, responsibilities, frequency, rollback/suspension plan; operational records",
+        "evidence_source_ref": "ms41-v03-p577",
+        "conditions_status": "pending",
+        "conditions": [],
+        "acceptance_criteria": null,
+        "permitted_exceptions": [],
+        "adoption_status": "candidate",
+        "upstream_reconciliation_status": "pending"
+      },
+      {
+        "criterion_id": "M51-C019",
+        "domain_id": "M51-D07",
+        "question": "How do users operate, review, correct and escalate?",
+        "question_source_ref": "ms41-v03-p579",
+        "minimum_evidence": "Role journey/workflow diagram, operating instructions, inputs/outputs, human decisions and exception handoff",
+        "evidence_source_ref": "ms41-v03-p580",
+        "conditions_status": "pending",
+        "conditions": [],
+        "acceptance_criteria": null,
+        "permitted_exceptions": [],
+        "adoption_status": "candidate",
+        "upstream_reconciliation_status": "pending"
+      },
+      {
+        "criterion_id": "M51-C020",
+        "domain_id": "M51-D07",
+        "question": "Can users understand and complete the required tasks?",
+        "question_source_ref": "ms41-v03-p582",
+        "minimum_evidence": "Task instructions, output examples and explanations; post-validation user task observations, failures and revisions",
+        "evidence_source_ref": "ms41-v03-p583",
+        "conditions_status": "pending",
+        "conditions": [],
+        "acceptance_criteria": null,
+        "permitted_exceptions": [],
+        "adoption_status": "candidate",
+        "upstream_reconciliation_status": "pending"
+      },
+      {
+        "criterion_id": "M51-C021",
+        "domain_id": "M51-D07",
+        "question": "How are barriers to use and adverse impacts addressed?",
+        "question_source_ref": "ms41-v03-p585",
+        "minimum_evidence": "Group and barrier inventory, feedback mechanisms, actual feedback or plan, responsibilities and resolution",
+        "evidence_source_ref": "ms41-v03-p586",
+        "conditions_status": "pending",
+        "conditions": [],
+        "acceptance_criteria": null,
+        "permitted_exceptions": [],
+        "adoption_status": "candidate",
+        "upstream_reconciliation_status": "pending"
+      },
+      {
+        "criterion_id": "M51-C022",
+        "domain_id": "M51-D08",
+        "question": "What is the next action for each identified issue?",
+        "question_source_ref": "ms41-v03-p588",
+        "minimum_evidence": "Mapping of gaps/unknowns to actions or justified deferrals; criterion ID, evidence, source, prerequisites and expected result",
+        "evidence_source_ref": "ms41-v03-p589",
+        "conditions_status": "pending",
+        "conditions": [],
+        "acceptance_criteria": null,
+        "permitted_exceptions": [],
+        "adoption_status": "candidate",
+        "upstream_reconciliation_status": "pending"
+      },
+      {
+        "criterion_id": "M51-C023",
+        "domain_id": "M51-D08",
+        "question": "Have action owners, dependencies and resources been confirmed?",
+        "question_source_ref": "ms41-v03-p591",
+        "minimum_evidence": "Action record, responsibilities, dependencies, resources, commitment status and review date",
+        "evidence_source_ref": "ms41-v03-p592",
+        "conditions_status": "pending",
+        "conditions": [],
+        "acceptance_criteria": null,
+        "permitted_exceptions": [],
+        "adoption_status": "candidate",
+        "upstream_reconciliation_status": "pending"
+      },
+      {
+        "criterion_id": "M51-C024",
+        "domain_id": "M51-D08",
+        "question": "How is completion of each action demonstrated?",
+        "question_source_ref": "ms41-v03-p594",
+        "minimum_evidence": "Completion criteria, required proof of completion, acceptance role, review method and criterion backlink",
+        "evidence_source_ref": "ms41-v03-p595",
+        "conditions_status": "pending",
+        "conditions": [],
+        "acceptance_criteria": null,
+        "permitted_exceptions": [],
+        "adoption_status": "candidate",
+        "upstream_reconciliation_status": "pending"
+      },
+      {
+        "criterion_id": "M51-C025",
+        "domain_id": "M51-D09",
+        "question": "Are the indicators and basis for comparison clearly defined?",
+        "question_source_ref": "ms41-v03-p597",
+        "minimum_evidence": "Indicator dictionary, calculation rules, units/denominator, scope/period, baseline, target and confirmation status",
+        "evidence_source_ref": "ms41-v03-p598",
+        "conditions_status": "pending",
+        "conditions": [],
+        "acceptance_criteria": null,
+        "permitted_exceptions": [],
+        "adoption_status": "candidate",
+        "upstream_reconciliation_status": "pending"
+      },
+      {
+        "criterion_id": "M51-C026",
+        "domain_id": "M51-D09",
+        "question": "Have actual results been collected as planned?",
+        "question_source_ref": "ms41-v03-p600",
+        "minimum_evidence": "Monitoring plan, sources, time window; actual summary, missingness/quality/deviation explanation",
+        "evidence_source_ref": "ms41-v03-p601",
+        "conditions_status": "pending",
+        "conditions": [],
+        "acceptance_criteria": null,
+        "permitted_exceptions": [],
+        "adoption_status": "candidate",
+        "upstream_reconciliation_status": "pending"
+      },
+      {
+        "criterion_id": "M51-C027",
+        "domain_id": "M51-D09",
+        "question": "Do reported conclusions stay within the available evidence?",
+        "question_source_ref": "ms41-v03-p603",
+        "minimum_evidence": "Stage evaluation, scope changes, alternative explanations/confounding, methodological limitations and next actions",
+        "evidence_source_ref": "ms41-v03-p604",
+        "conditions_status": "pending",
+        "conditions": [],
+        "acceptance_criteria": null,
+        "permitted_exceptions": [],
+        "adoption_status": "candidate",
+        "upstream_reconciliation_status": "pending"
+      },
+      {
+        "criterion_id": "M51-C028",
+        "domain_id": "M51-D10",
+        "question": "Can knowledge compiled by AI be traced to its original source?",
+        "question_source_ref": "ms41-v03-p606",
+        "minimum_evidence": "Knowledge fields, capture workflow; post-validation source-to-summary mapping, responsibility, date, prerequisites, limitations and human verification",
+        "evidence_source_ref": "ms41-v03-p607",
+        "conditions_status": "pending",
+        "conditions": [],
+        "acceptance_criteria": null,
+        "permitted_exceptions": [],
+        "adoption_status": "candidate",
+        "upstream_reconciliation_status": "pending"
+      },
+      {
+        "criterion_id": "M51-C029",
+        "domain_id": "M51-D10",
+        "question": "Is knowledge reused with appropriate permissions and accurate citations?",
+        "question_source_ref": "ms41-v03-p609",
+        "minimum_evidence": "Dissemination permissions, reuse workflow, version update/retirement rules; actual representative outputs and human review",
+        "evidence_source_ref": "ms41-v03-p610",
+        "conditions_status": "pending",
+        "conditions": [],
+        "acceptance_criteria": null,
+        "permitted_exceptions": [],
+        "adoption_status": "candidate",
+        "upstream_reconciliation_status": "pending"
+      },
+      {
+        "criterion_id": "M51-C030",
+        "domain_id": "M51-D10",
+        "question": "After a rule change, have its impacts been examined and required retests performed?",
+        "question_source_ref": "ms41-v03-p612",
+        "minimum_evidence": "Feedback, deviation attribution, old/new versions, affected criteria/REQ/DEV/tests, approval and reassessment/retest records",
+        "evidence_source_ref": "ms41-v03-p613",
+        "conditions_status": "pending",
+        "conditions": [],
+        "acceptance_criteria": null,
+        "permitted_exceptions": [],
+        "adoption_status": "candidate",
+        "upstream_reconciliation_status": "pending"
+      }
+    ],
+    "decision_policy": {
+      "policy_id": "ms41-four-state-candidate",
+      "version": "ms41-v0.3-candidate",
+      "adoption_status": "candidate",
+      "policy_kind": "documented_candidate_rules",
+      "condition_outcomes": [
+        "PASS",
+        "FAIL",
+        "UNKNOWN",
+        "NOT_REQUIRED"
+      ],
+      "criterion_verdicts": [
+        "MET",
+        "NOT_MET",
+        "UNKNOWN",
+        "NOT_APPLICABLE"
+      ],
+      "rules": [
+        {
+          "case": "reviewed case-specific criterion exclusion",
+          "verdict": "NOT_APPLICABLE",
+          "source_ref": "ms41-v03-p235"
+        },
+        {
+          "case": "applicable and checked independent necessary failure",
+          "verdict": "NOT_MET",
+          "source_ref": "ms41-v03-p238"
+        },
+        {
+          "case": "unresolved applicability or necessary support without independent checked failure",
+          "verdict": "UNKNOWN",
+          "source_ref": "ms41-v03-p241"
+        },
+        {
+          "case": "at least one checked pass; others PASS or reviewed NOT_REQUIRED; prerequisites confirmed",
+          "verdict": "MET",
+          "source_ref": "ms41-v03-p244"
+        },
+        {
+          "case": "same-condition conflict, or all conditions NOT_REQUIRED with no checked pass",
+          "verdict": "UNKNOWN",
+          "source_ref": "ms41-v03-p246"
+        }
+      ],
+      "source_refs": [
+        "ms41-v03-p227",
+        "ms41-v03-p230",
+        "ms41-v03-p235",
+        "ms41-v03-p238",
+        "ms41-v03-p241",
+        "ms41-v03-p244",
+        "ms41-v03-p246",
+        "ms41-v03-p247"
+      ],
+      "confirmation_gates": [
+        {
+          "criterion_id": "M51-C002",
+          "required_confirmation": "WP3 objective mapping",
+          "confirmation_status": "pending",
+          "source_ref": "ms41-v03-p247"
+        },
+        {
+          "criterion_id": "M51-C013",
+          "required_confirmation": "controlling blueprint",
+          "confirmation_status": "pending",
+          "source_ref": "ms41-v03-p247"
+        },
+        {
+          "criterion_id": "M51-C008",
+          "required_confirmation": "scope-specific permission when applicable",
+          "confirmation_status": "pending",
+          "source_ref": "ms41-v03-p247"
+        }
+      ],
+      "content_hash": "0fe94d00bf4c94361188e1a34306c448957802d0a80ce313536522bd171888a9"
+    },
+    "maturity_policy": {
+      "adoption_status": "pending",
+      "scale": null,
+      "aggregation": null
+    },
+    "source_ref": "ms41-v03-p475",
+    "maturity_source_ref": "ms41-v03-p520",
+    "controlled_identifiers_source_ref": "ms41-v03-p213"
+  },
+  "profile_set": {
+    "profile_set_version": "ms41-v0.3-draft",
+    "functional_profiles": [
+      {
+        "profile_id": "WP4-SP-001",
+        "label": "Data holder and custodian",
+        "decision_need": "What can be made available for the agreed use",
+        "guidance_route": "Inventory, metadata, access procedure and responsibility evidence",
+        "source_ref": "ms41-v03-p130"
+      },
+      {
+        "profile_id": "WP4-SP-002",
+        "label": "Data user researcher and AI developer",
+        "decision_need": "What is required for a defined analysis or development objective",
+        "guidance_route": "Use case, access conditions, data requirements and reproducibility",
+        "source_ref": "ms41-v03-p133"
+      },
+      {
+        "profile_id": "WP4-SP-003",
+        "label": "AI deployer and service user",
+        "decision_need": "What is needed to introduce an AI supported process",
+        "guidance_route": "Workflow, oversight, operating responsibility and outcome observations",
+        "source_ref": "ms41-v03-p136"
+      },
+      {
+        "profile_id": "WP4-SP-004",
+        "label": "Access and governance coordinator",
+        "decision_need": "How a decision and its conditions are recorded",
+        "guidance_route": "Access workflow, accountability and escalation",
+        "source_ref": "ms41-v03-p139"
+      },
+      {
+        "profile_id": "WP4-SP-005",
+        "label": "Infrastructure and interoperability operator",
+        "decision_need": "How discovery or exchange can be made reliable",
+        "guidance_route": "Interface scope, metadata, mapping, testing and change records",
+        "source_ref": "ms41-v03-p142"
+      },
+      {
+        "profile_id": "WP4-SP-006",
+        "label": "Processing compute and AI service provider",
+        "decision_need": "How a defined workload is supported in a controlled environment",
+        "guidance_route": "Environment, access, operations and incident evidence",
+        "source_ref": "ms41-v03-p145"
+      },
+      {
+        "profile_id": "WP4-SP-007",
+        "label": "Policy funding and coordination actor",
+        "decision_need": "Which gaps and dependencies require support",
+        "guidance_route": "Interpretable aggregate findings and decision context",
+        "source_ref": "ms41-v03-p148"
+      },
+      {
+        "profile_id": "WP4-SP-008",
+        "label": "Patient public and engagement actor",
+        "decision_need": "How guidance affects relevance burden and trust",
+        "guidance_route": "Accessible explanation, consultation and response record",
+        "source_ref": "ms41-v03-p151"
+      }
+    ],
+    "activity_profiles": [
+      {
+        "profile_id": "WP4-P01",
+        "label": "data custody",
+        "source_ref": "ms41-v03-p155"
+      },
+      {
+        "profile_id": "WP4-P02",
+        "label": "prospective research or application",
+        "source_ref": "ms41-v03-p155"
+      },
+      {
+        "profile_id": "WP4-P03",
+        "label": "conditional authorised use or secure processing operation",
+        "source_ref": "ms41-v03-p155"
+      },
+      {
+        "profile_id": "WP4-P04",
+        "label": "solution development",
+        "source_ref": "ms41-v03-p155"
+      },
+      {
+        "profile_id": "WP4-P05",
+        "label": "governance review",
+        "source_ref": "ms41-v03-p155"
+      },
+      {
+        "profile_id": "WP4-P06",
+        "label": "public and civil-society representation",
+        "source_ref": "ms41-v03-p155"
+      },
+      {
+        "profile_id": "WP4-P07",
+        "label": "infrastructure or AI Factory operation",
+        "source_ref": "ms41-v03-p155"
+      }
+    ],
+    "crosswalk": [
+      {
+        "functional_profile_id": "WP4-SP-001",
+        "activity_profile_ids": [
+          "WP4-P01"
+        ],
+        "notes": "Closest match for data stewardship and provenance. Confirm any separate authority to release material.",
+        "source_ref": "ms41-v03-p160",
+        "notes_source_ref": "ms41-v03-p161",
+        "confirmation_status": "pending"
+      },
+      {
+        "functional_profile_id": "WP4-SP-002",
+        "activity_profile_ids": [
+          "WP4-P02",
+          "WP4-P03",
+          "WP4-P04"
+        ],
+        "notes": "Distinguish application, authorised use and development by activity. A data access application and a request for a statistical result are different routes.",
+        "source_ref": "ms41-v03-p163",
+        "notes_source_ref": "ms41-v03-p164",
+        "confirmation_status": "pending"
+      },
+      {
+        "functional_profile_id": "WP4-SP-003",
+        "activity_profile_ids": [
+          "WP4-P04"
+        ],
+        "notes": "Development and validation overlap. Check deployment, service use and operating oversight separately.",
+        "source_ref": "ms41-v03-p166",
+        "notes_source_ref": "ms41-v03-p167",
+        "confirmation_status": "pending"
+      },
+      {
+        "functional_profile_id": "WP4-SP-004",
+        "activity_profile_ids": [
+          "WP4-P05",
+          "WP4-P07"
+        ],
+        "notes": "Distinguish the reviewer’s mandate from operational execution. Confirm who decides conditions and escalation.",
+        "source_ref": "ms41-v03-p169",
+        "notes_source_ref": "ms41-v03-p170",
+        "confirmation_status": "pending"
+      },
+      {
+        "functional_profile_id": "WP4-SP-005",
+        "activity_profile_ids": [
+          "WP4-P07"
+        ],
+        "notes": "Closest match for interoperability and platform operation. Confirm the interface scope and evidence owner.",
+        "source_ref": "ms41-v03-p172",
+        "notes_source_ref": "ms41-v03-p173",
+        "confirmation_status": "pending"
+      },
+      {
+        "functional_profile_id": "WP4-SP-006",
+        "activity_profile_ids": [
+          "WP4-P07",
+          "WP4-P03"
+        ],
+        "notes": "Separate infrastructure provision, secure environment operation and authorised analysis. Verify permission for the activity.",
+        "source_ref": "ms41-v03-p175",
+        "notes_source_ref": "ms41-v03-p176",
+        "confirmation_status": "pending"
+      },
+      {
+        "functional_profile_id": "WP4-SP-007",
+        "activity_profile_ids": [
+          "WP4-P05"
+        ],
+        "notes": "Policy review overlaps. The prototype has no dedicated funding and coordination profile. Retain the original route for WP2 review.",
+        "source_ref": "ms41-v03-p178",
+        "notes_source_ref": "ms41-v03-p179",
+        "confirmation_status": "pending"
+      },
+      {
+        "functional_profile_id": "WP4-SP-008",
+        "activity_profile_ids": [
+          "WP4-P06"
+        ],
+        "notes": "Closest match for engagement and affected-group perspectives. Confirm scope and accessibility needs.",
+        "source_ref": "ms41-v03-p181",
+        "notes_source_ref": "ms41-v03-p182",
+        "confirmation_status": "pending"
+      }
+    ],
+    "wp2_confirmation_status": "pending",
+    "adoption_status": "candidate",
+    "source_ref": "ms41-v03-p126"
+  }
+}
