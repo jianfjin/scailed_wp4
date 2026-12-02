@@ -9626,6 +9626,64 @@
                 }
               }
             }
+          },
+          {
+            "if": {
+              "properties": {
+                "state": {
+                  "const": "SELECTED"
+                }
+              },
+              "required": [
+                "state"
+              ]
+            },
+            "then": {
+              "properties": {
+                "prerequisites": {
+                  "type": "array",
+                  "items": {
+                    "properties": {
+                      "state": {
+                        "const": "confirmed"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "state": {
+                  "const": "CLOSED"
+                }
+              },
+              "required": [
+                "state"
+              ]
+            },
+            "then": {
+              "properties": {
+                "prerequisites": {
+                  "type": "array",
+                  "items": {
+                    "properties": {
+                      "state": {
+                        "const": "confirmed"
+                      }
+                    }
+                  }
+                },
+                "owner_acceptance_ref": {
+                  "$ref": "#/components/schemas/MethodologyV3RecordRef"
+                },
+                "completion_review_ref": {
+                  "$ref": "#/components/schemas/MethodologyV3RecordRef"
+                }
+              }
+            }
           }
         ],
         "description": "A necessary failed or unresolved prerequisite yields HOLD, independently of the criterion verdict. Owner nomination is not acceptance; ticket completion does not rewrite a result."
@@ -10801,6 +10859,26 @@
                 }
               }
             }
+          },
+          {
+            "if": {
+              "properties": {
+                "actual_result": {
+                  "const": null
+                }
+              },
+              "required": [
+                "actual_result"
+              ]
+            },
+            "then": {
+              "properties": {
+                "actual_missing_reason": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
           }
         ]
       },
@@ -11119,6 +11197,32 @@
                   "properties": {
                     "status": {
                       "const": "confirmed"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "decision": {
+                  "const": "selected"
+                }
+              },
+              "required": [
+                "decision"
+              ]
+            },
+            "then": {
+              "properties": {
+                "prerequisite_checks": {
+                  "type": "array",
+                  "items": {
+                    "properties": {
+                      "state": {
+                        "const": "confirmed"
+                      }
                     }
                   }
                 }

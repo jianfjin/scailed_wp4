@@ -30,8 +30,15 @@ def _check_references(spec: dict) -> None:
                 target = spec
                 try:
                     for part in pointer[2:].split('/'):
-                        target = target[part.replace('~1', '/').replace('~0', '~')]
-                except (KeyError, TypeError) as exc:
+                        token = part.replace('~1', '/').replace('~0', '~')
+                        if isinstance(target, list):
+                            index = int(token)
+                            if index < 0 or str(index) != token:
+                                raise ValueError('Invalid array index')
+                            target = target[index]
+                        else:
+                            target = target[token]
+                except (KeyError, IndexError, TypeError, ValueError) as exc:
                     raise ValueError(f'Unresolved reference: {pointer}') from exc
             for child in value.values():
                 walk(child)
@@ -39,6 +46,16 @@ def _check_references(spec: dict) -> None:
             for child in value:
                 walk(child)
     walk(spec)
+
+
+def _add_boundary_examples(media: dict, scenarios: dict) -> None:
+    model = media['schema']['$ref'].rsplit('/', 1)[1]
+    for name, scenario in scenarios.items():
+        if scenario['model'] == model:
+            media['examples'][name] = {
+                'summary': name.replace('_', ' '),
+                'description': scenario['description'], 'value': scenario['value'],
+                'x-example-kind': scenario['example_kind'], 'x-source-refs': scenario['source_refs']}
 
 
 def compose(runtime: dict) -> dict:
@@ -59,8 +76,8 @@ def compose(runtime: dict) -> dict:
         raise ValueError(f'Design component collision: {sorted(overlap)}')
     for _, _, operation in _operations(design):
         operation['x-implementation-status'] = 'implemented'
-    design['paths'].update(copy.deepcopy(fragment['paths']))
-    schemas.update(copy.deepcopy(fragment['components']['schemas']))
+    design['paths'].update(fragment['paths'])
+    schemas.update(fragment['components']['schemas'])
     identifiers = set()
     for _, _, operation in _operations(design):
         identifier = operation['operationId']
@@ -75,18 +92,12 @@ def compose(runtime: dict) -> dict:
         if 'requestBody' in target:
             target['requestBody']['content']['application/json']['examples'] = {'constructed': entry['request']}
         for status, response in target['responses'].items():
-            if status.startswith('2') and 'application/json' in response.get('content', {}):
-                media = response['content']['application/json']
-                media['examples'] = {'constructed': copy.deepcopy(entry['responses'][status])}
-                # Publish boundary examples once on each record-creation operation.
-                if method == 'post' or path.endswith('/comparisons/{comparison_id}'):
-                    model = media['schema']['$ref'].rsplit('/', 1)[1]
-                    for name, scenario in examples['scenarios'].items():
-                        if scenario['model'] == model:
-                            media['examples'][name] = {
-                                'summary': name.replace('_', ' '),
-                                'description': scenario['description'], 'value': scenario['value'],
-                                'x-example-kind': scenario['example_kind'], 'x-source-refs': scenario['source_refs']}
+            if not status.startswith('2') or 'application/json' not in response.get('content', {}):
+                continue
+            media = response['content']['application/json']
+            media['examples'] = {'constructed': entry['responses'][status]}
+            if method == 'post' or path.endswith('/comparisons/{comparison_id}'):
+                _add_boundary_examples(media, examples['scenarios'])
         for parameter in target.get('parameters', []):
             parameter['example'] = entry['parameters'][parameter['name']]
     expected_records = {'MethodologyV3CatalogueRecord': catalogue['catalogue'],
@@ -101,7 +112,7 @@ def compose(runtime: dict) -> dict:
     tags = design.setdefault('tags', [])
     if {t['name'] for t in tags} & {t['name'] for t in fragment['tags']}:
         raise ValueError('Design tag collision')
-    tags.extend(copy.deepcopy(fragment['tags']))
+    tags.extend(fragment['tags'])
     design['x-methodology'] = {**fragment['x-methodology'],
         'catalogue_version': catalogue['catalogue']['catalogue_version'],
         'profile_set_version': catalogue['profile_set']['profile_set_version'],

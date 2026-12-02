@@ -1,7 +1,7 @@
 name: openapi-contract
 
-# Guards docs/18_pathfinder_openapi.{json,yaml} against drift from the
-# FastAPI code. Regenerate locally with:  python3 scripts/build_openapi.py
+# Guards the complete offline design and preserves the runtime-only contract.
+# Regenerate with build_openapi.py followed by build_swagger_ui.py.
 
 on:
   push:
@@ -10,10 +10,13 @@ on:
       - "contracts/**"
       - "pathfinder/core/rules/schema.json"
       - "scripts/build_openapi.py"
+      - "scripts/openapi_design.py"
       - "scripts/build_swagger_ui.py"
       - "docs/18_pathfinder_openapi.*"
       - "docs/18_pathfinder_swagger.html"
+      - "docs/design/ms41-v03-openapi/**"
       - "tests/test_openapi_contract.py"
+      - "tests/test_openapi_design_contract.py"
       - "tests/test_api_contract_behavior.py"
       - ".github/workflows/openapi-contract.yml"
   pull_request:
@@ -22,6 +25,11 @@ on:
 jobs:
   contract:
     runs-on: ubuntu-24.04
+    env:
+      ENVIRONMENT: development
+      PATHFINDER_DEMO_TOKEN: demo-token
+      PATHFINDER_ADMIN_TOKEN: admin-token
+      BOUNDARY_STORAGE: memory
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -33,12 +41,9 @@ jobs:
           pip install openapi-spec-validator pyyaml
       - name: Committed spec matches code (drift gate)
         run: python3 scripts/build_openapi.py --check
+      - name: Offline Swagger matches design (no cache or network)
+        run: python3 scripts/build_swagger_ui.py --check
       - name: Spec is valid OpenAPI 3.1
         run: python3 -m openapi_spec_validator docs/18_pathfinder_openapi.json
       - name: Contract tests
-        env:
-          ENVIRONMENT: development
-          PATHFINDER_DEMO_TOKEN: demo-token
-          PATHFINDER_ADMIN_TOKEN: admin-token
-          BOUNDARY_STORAGE: memory
-        run: python3 -m pytest tests/test_openapi_contract.py tests/test_api_contract_behavior.py -v
+        run: python3 -m pytest tests/test_openapi_contract.py tests/test_openapi_design_contract.py tests/test_api_contract_behavior.py -v

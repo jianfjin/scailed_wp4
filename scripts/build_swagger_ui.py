@@ -56,7 +56,10 @@ body{{margin:0;background:#fafafa}}
 .design-notice{{background:#163b67;color:#fff;padding:18px 24px;font:15px/1.6 system-ui}}
 .design-notice h1{{font-size:21px;margin:0 0 8px}}
 .design-notice p{{margin:5px 0;max-width:1100px}}
+.design-notice code{{overflow-wrap:anywhere}}
 .design-notice a{{color:#d5e8ff}}
+.swagger-ui .info a[href="https://offline.invalid/18_pathfinder_openapi.json"]{{display:none}}
+.swagger-ui .opblock{{overflow-x:auto}}
 .swagger-ui .opblock-summary-path{{overflow-wrap:anywhere;word-break:break-word}}
 @media(max-width:600px){{.design-notice{{padding:14px}}.swagger-ui .opblock-summary{{flex-wrap:wrap}}}}
 </style></head>
@@ -83,6 +86,8 @@ window.ui = SwaggerUIBundle({{ spec: SPEC, dom_id: "#swagger-ui", deepLinking: t
  presets: SwaggerUIBundle.presets.apis, layout: "BaseLayout", filter: true, docExpansion: "list",
  onComplete: () => {{
    if (window.location.protocol === "file:") {{
+     // Swagger's OAS 3.1 resolver needs an HTTP base for inline file documents; this only sets identity, without fetching.
+     window.ui.specActions.updateUrl("https://offline.invalid/18_pathfinder_openapi.json");
      window.ui.oas3Actions.setSelectedServer("http://localhost:8000");
    }}
  }} }});

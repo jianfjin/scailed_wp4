@@ -283,6 +283,9 @@ def test_design_composer_preserves_the_runtime_and_only_appends_planned_contract
     routes = list(app.routes)
     runtime = build()
     snapshot = copy.deepcopy(runtime)
+    from scripts.openapi_design import compose
+    assert compose(runtime) == build_design()
+    assert runtime == snapshot
     design = build_design()
     assert app.openapi() == cached
     assert app.routes == routes
@@ -368,3 +371,53 @@ def test_swagger_check_reuses_opaque_vendors_without_assets_or_network(tmp_path,
     output.unlink()
     with pytest.raises(SystemExit):
         swagger.main(check=True)
+
+
+@pytest.mark.parametrize('scenario,change', [
+    ('all_conditions_not_required', 'met'),
+    ('same_condition_conflict', 'met'),
+    ('reviewed_exclusion', 'no_review'),
+    ('independent_failure_with_unknown', 'unchecked_failure'),
+])
+def test_invalid_criterion_state_combinations_are_rejected(scenario, change):
+    result = copy.deepcopy(load('examples.json')['scenarios'][scenario]['value']['data']['criterion_results'][0])
+    if change == 'met':
+        result['verdict'] = 'MET'
+    elif change == 'no_review':
+        result['exclusion_review_ref'] = None
+    else:
+        result['conditions'][2]['checked'] = False
+    with pytest.raises(ValidationError):
+        validate_model('CriterionResult', result)
+
+
+def test_action_selection_and_closure_require_resolved_prerequisites_and_evidence():
+    scenarios = load('examples.json')['scenarios']
+    action = copy.deepcopy(scenarios['deployment_hold']['value']['data'])
+    action['state'] = 'SELECTED'
+    with pytest.raises(ValidationError):
+        validate_model('ActionData', action)
+    selected = copy.deepcopy(scenarios['ticket_done_without_verified_completion']['value']['data'])
+    selected['state'] = 'CLOSED'
+    with pytest.raises(ValidationError):
+        validate_model('ActionData', selected)
+
+
+def test_internal_json_pointers_can_address_schema_array_members():
+    from scripts.build_openapi import build
+    from scripts.openapi_design import compose
+    runtime = build()
+    runtime['components']['schemas']['PointerContainer'] = {'allOf': [{'type':'string'}]}
+    runtime['components']['schemas']['PointerAlias'] = {'$ref':'#/components/schemas/PointerContainer/allOf/0'}
+    assert compose(runtime)['components']['schemas']['PointerAlias'] == runtime['components']['schemas']['PointerAlias']
+
+
+@pytest.mark.parametrize('index', ['-1','01','999'])
+def test_invalid_schema_array_pointer_indexes_are_rejected(index):
+    from scripts.build_openapi import build
+    from scripts.openapi_design import compose
+    runtime = build()
+    runtime['components']['schemas']['PointerContainer'] = {'allOf': [{'type':'string'}]}
+    runtime['components']['schemas']['PointerAlias'] = {'$ref':f'#/components/schemas/PointerContainer/allOf/{index}'}
+    with pytest.raises(ValueError, match='Unresolved reference'):
+        compose(runtime)
