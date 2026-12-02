@@ -1,56 +1,85 @@
 #!/usr/bin/env python3
-"""Build docs/18_pathfinder_swagger.html: a single-file Swagger UI over
-docs/18_pathfinder_openapi.json (swagger-ui assets inlined, works offline).
-Run after scripts/build_openapi.py:
-  python scripts/build_swagger_ui.py [path-to-swagger-ui-bundle.js path-to-swagger-ui.css]
+"""Build/check a self-contained, read-only Swagger UI for the complete design.
+
+python scripts/build_swagger_ui.py [swagger-ui-bundle.js swagger-ui.css]
+python scripts/build_swagger_ui.py --check  # no cache or network needed
 """
+import argparse
 import json
-import pathlib
-import sys
+from pathlib import Path
 import urllib.request
 
-ROOT = pathlib.Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[1]
 SPEC = ROOT / "docs/18_pathfinder_openapi.json"
 OUT = ROOT / "docs/18_pathfinder_swagger.html"
-CACHE = pathlib.Path(__file__).resolve().parent / ".cache"
+CACHE = Path(__file__).resolve().parent / ".cache"
 
 
-def assets():
-    if len(sys.argv) >= 3:
-        return pathlib.Path(sys.argv[1]).read_text(), pathlib.Path(sys.argv[2]).read_text()
+def assets(paths=()):
+    if paths:
+        return tuple(Path(path).read_text(encoding='utf-8') for path in paths)
     CACHE.mkdir(exist_ok=True)
     js_p, css_p = CACHE / "swagger-ui-bundle.js", CACHE / "swagger-ui.css"
     if not (js_p.exists() and css_p.exists()):
         ua = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) Chrome/131.0"}
-        for url, p in (("https://unpkg.com/swagger-ui-dist@5/swagger-ui-bundle.js", js_p),
-                       ("https://unpkg.com/swagger-ui-dist@5/swagger-ui.css", css_p)):
-            if not p.exists():
-                req = urllib.request.Request(url, headers=ua)
-                p.write_bytes(urllib.request.urlopen(req, timeout=120).read())
-    return js_p.read_text(), css_p.read_text()
+        for name, path in (("swagger-ui-bundle.js", js_p), ("swagger-ui.css", css_p)):
+            if not path.exists():
+                req = urllib.request.Request("https://unpkg.com/swagger-ui-dist@5/" + name, headers=ua)
+                path.write_bytes(urllib.request.urlopen(req, timeout=120).read())
+    return js_p.read_text(encoding='utf-8'), css_p.read_text(encoding='utf-8')
 
 
-def main():
-    js, css = assets()
-    spec = json.loads(SPEC.read_text())
-    html = f"""<!DOCTYPE html>
+def _vendor(html: str, kind: str) -> str:
+    start = f"/* BEGIN SWAGGER_UI_VENDOR_{kind} */\n"
+    end = f"\n/* END SWAGGER_UI_VENDOR_{kind} */"
+    if html.count(start) != 1 or html.count(end) != 1:
+        raise ValueError(f"Missing or duplicate {kind} vendor boundary")
+    before, _, remaining = html.partition(start)
+    payload, _, after = remaining.partition(end)
+    if not payload.strip() or end in before or start in after:
+        raise ValueError(f"Malformed {kind} vendor boundary")
+    return payload
+
+
+def render(spec: dict, js: str, css: str) -> str:
+    # Escape script terminators and JavaScript line separators in source excerpts.
+    data = json.dumps(spec, ensure_ascii=False).replace('<', '\\u003c').replace('\u2028', '\\u2028').replace('\u2029', '\\u2029')
+    return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>SCAILED Pathfinder - Public Interface (OpenAPI/Swagger)</title>
-<style>{css}
+<title>SCAILED Pathfinder — MS4.1 v0.3 Complete Design (Read-only)</title>
+<style>/* BEGIN SWAGGER_UI_VENDOR_CSS */
+{css}
+/* END SWAGGER_UI_VENDOR_CSS */</style>
+<style>
 body{{margin:0;background:#fafafa}}
-.topbar{{background:#1367eb;color:#fff;padding:14px 24px;font-family:system-ui}}
-.topbar a{{color:#cfe3ff;margin-left:18px}}</style></head>
+.design-notice{{background:#163b67;color:#fff;padding:18px 24px;font:15px/1.6 system-ui}}
+.design-notice h1{{font-size:21px;margin:0 0 8px}}
+.design-notice p{{margin:5px 0;max-width:1100px}}
+.design-notice a{{color:#d5e8ff}}
+.swagger-ui .opblock-summary-path{{overflow-wrap:anywhere;word-break:break-word}}
+@media(max-width:600px){{.design-notice{{padding:14px}}.swagger-ui .opblock-summary{{flex-wrap:wrap}}}}
+</style></head>
 <body>
-<div class="topbar"><strong>SCAILED Pathfinder - WP Boundary Contracts &amp; Service API</strong>
-<span style="opacity:.85;margin-left:12px">generated from the live FastAPI app + contracts/ - do not edit by hand; rerun <code>python3 scripts/build_openapi.py &amp;&amp; python3 scripts/build_swagger_ui.py</code></span>
-<a href="https://edmf.atlassian.net/wiki/spaces/S/pages/11370498">Protocol page (Confluence)</a>
-<a href="https://github.com/jianfjin/scailed_wp4/tree/main/contracts">contracts/</a></div>
+<header class="design-notice">
+<h1>SCAILED Pathfinder — MS4.1 v0.3 Complete Design · Read-only</h1>
+<p>Implemented runtime operations and <strong>[PLANNED]</strong> methodology operations are shown together.
+Planned operations are design proposals and are not registered by the running service.
+This offline page disables all API execution. Use the running service’s <code>/docs</code> for implemented calls.</p>
+<p>Source: <code>MS4.1_Draft_Monitoring_Evaluation_Guidelines_v0.3.docx</code> ·
+profile <code>ms41-v0.3-draft</code> · catalogue <code>ms41-v0.3-draft</code>.
+Methodology examples are constructed, not observed software output. Method adoption, upstream confirmations,
+formal targets and maturity scoring remain pending. The frozen source index is embedded in the specification.</p>
+<p><a href="18_pathfinder_openapi.json">OpenAPI JSON</a> · <a href="18_pathfinder_openapi.yaml">OpenAPI YAML</a></p>
+</header>
 <div id="swagger-ui"></div>
-<script>{js}</script>
+<script>/* BEGIN SWAGGER_UI_VENDOR_JS */
+{js}
+/* END SWAGGER_UI_VENDOR_JS */</script>
 <script>
-const SPEC = {json.dumps(spec)};
-window.ui = SwaggerUIBundle({{ spec: SPEC, dom_id: "#swagger-ui", deepLinking: true, tryItOutEnabled: true,
+const SPEC = {data};
+window.ui = SwaggerUIBundle({{ spec: SPEC, dom_id: "#swagger-ui", deepLinking: true,
+ supportedSubmitMethods: [], tryItOutEnabled: false, showExtensions: true, validatorUrl: null,
  presets: SwaggerUIBundle.presets.apis, layout: "BaseLayout", filter: true, docExpansion: "list",
  onComplete: () => {{
    if (window.location.protocol === "file:") {{
@@ -58,9 +87,32 @@ window.ui = SwaggerUIBundle({{ spec: SPEC, dom_id: "#swagger-ui", deepLinking: t
    }}
  }} }});
 </script></body></html>"""
-    OUT.write_text(html)
-    print(f"wrote {OUT.name} ({OUT.stat().st_size // 1024} KB)")
+
+
+def main(check: bool = False, asset_paths=()) -> None:
+    if check:
+        if not OUT.exists():
+            raise SystemExit(f"DRIFT: {OUT.name} is missing")
+        current = OUT.read_text(encoding='utf-8')
+        js, css = _vendor(current, 'JS'), _vendor(current, 'CSS')
+    else:
+        js, css = assets(asset_paths)
+    spec = json.loads(SPEC.read_text(encoding='utf-8'))
+    rendered = render(spec, js, css)
+    if check:
+        if current != rendered:
+            raise SystemExit(f"DRIFT: {OUT.name} is stale - run: python3 scripts/build_swagger_ui.py")
+        print("offline Swagger wrapper and embedded design up to date (vendor payloads reused)")
+    else:
+        OUT.write_text(rendered, encoding='utf-8')
+        print(f"wrote {OUT.name} ({OUT.stat().st_size // 1024} KB)")
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--check', action='store_true')
+    parser.add_argument('assets', nargs='*', metavar='ASSET')
+    args = parser.parse_args()
+    if len(args.assets) not in (0, 2) or (args.check and args.assets):
+        parser.error('provide both JS/CSS paths, or --check without asset paths')
+    main(check=args.check, asset_paths=args.assets)

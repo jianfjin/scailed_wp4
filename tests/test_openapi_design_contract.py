@@ -67,11 +67,8 @@ def test_frozen_source_index_has_reproducible_policy_identity():
 
 
 def fragment_spec():
-    spec = json.loads((ROOT / "docs/18_pathfinder_openapi.json").read_text())
-    fragment = load("overlay.json")
-    spec["paths"].update(fragment["paths"])
-    spec["components"]["schemas"].update(fragment["components"]["schemas"])
-    return spec
+    from scripts.build_openapi import build_design
+    return build_design()
 
 
 def validate_model(name, value):
@@ -166,7 +163,8 @@ def check_example_links(examples):
                 for r in examples['records'] if 'case_id' in r['value'] }
     versions = {('catalogue', load('catalogue.json')['catalogue']['catalogue_version']),
                 ('profile_set', load('catalogue.json')['profile_set']['profile_set_version'])}
-    policy = load('catalogue.json')['catalogue']['decision_policy']
+    canonical = load('catalogue.json')
+    policy = canonical['catalogue']['decision_policy']
     catalogue_reviews = {(r['value']['catalogue_version'], r['value']['review_id'])
                          for r in examples['records'] if r['model'] == 'MethodologyV3CatalogueReviewRecord'}
     for value in walk(examples):
@@ -177,6 +175,10 @@ def check_example_links(examples):
             if 'result_id' in value:
                 assert value['result_id'] == target['data']['result_id']
                 assert value['profile_id'] == target['data']['profile_id']
+        if {'catalogue_version','domains','criteria'} <= value.keys():
+            assert value == canonical['catalogue']
+        if {'profile_set_version','functional_profiles','activity_profiles'} <= value.keys():
+            assert value == canonical['profile_set']
         if value.get('kind') in {'catalogue', 'profile_set'} and 'version' in value:
             assert (value['kind'], value['version']) in versions
         if {'policy_id', 'version', 'content_hash', 'catalogue_version'} <= value.keys():
@@ -185,6 +187,12 @@ def check_example_links(examples):
             assert (value['catalogue_version'], value['review_id']) in catalogue_reviews
     for record in examples['records']:
         owner = record['value'].get('case_id')
+        if owner and record['model'] == 'MethodologyV3ObservationRecord':
+            data = record['value']['data']
+            link = data['indicator_ref']
+            indicator = records[(link['case_id'],link['kind'],link['record_id'],link['revision'])]['data']
+            assert data['definition_version'] == indicator['definition_version']
+            assert data['unit'] == indicator['unit']
         if owner:
             assert all(ref['case_id'] == owner for ref in walk(record['value']['data'])
                        if isinstance(ref, dict) and {'kind','record_id','revision','case_id'} <= ref.keys())
@@ -266,3 +274,97 @@ def test_example_snapshots_do_not_disagree_about_the_same_record_revision():
     for value in walk(examples):
         if isinstance(value, str) and value.startswith('ms41-v03-p'):
             assert value in sources
+
+
+def test_design_composer_preserves_the_runtime_and_only_appends_planned_contract():
+    from scripts.build_openapi import build, build_design
+    from pathfinder.api.main import app
+    cached = copy.deepcopy(app.openapi())
+    routes = list(app.routes)
+    runtime = build()
+    snapshot = copy.deepcopy(runtime)
+    design = build_design()
+    assert app.openapi() == cached
+    assert app.routes == routes
+    assert runtime == snapshot
+    assert design['info']['x-runtime-version'] == runtime['info']['version']
+    assert design['info']['version'] == '0.3.0-design'
+    for path, methods in runtime['paths'].items():
+        expected = copy.deepcopy(methods)
+        for method, operation in expected.items():
+            if method in {'get','post','put','patch','delete','head','options','trace'}:
+                operation['x-implementation-status'] = 'implemented'
+        assert design['paths'][path] == expected
+    for category, values in runtime['components'].items():
+        assert all(design['components'][category][key] == value for key, value in values.items())
+    for key in set(runtime) - {'paths','components','info','tags'}:
+        assert design[key] == runtime[key]
+    assert set(design['paths']) - set(runtime['paths']) == set(load('overlay.json')['paths'])
+    assert all(not path.startswith('/v3/methodology') for path in runtime['paths'])
+    assert build_design() == design
+
+
+@pytest.mark.parametrize('collision', ['path','schema','operation_id','external_ref','unresolved_ref'])
+def test_design_composer_rejects_collisions_and_invalid_references(collision):
+    from scripts.build_openapi import build
+    from scripts.openapi_design import compose
+    runtime = build()
+    fragment = load('overlay.json')
+    path, methods = next(iter(fragment['paths'].items()))
+    if collision == 'path': runtime['paths'][path] = methods
+    elif collision == 'schema':
+        name, schema = next(iter(fragment['components']['schemas'].items()))
+        runtime['components']['schemas'][name] = schema
+    elif collision == 'operation_id':
+        runtime['paths']['/health']['get']['operationId'] = methods['get']['operationId']
+    else:
+        runtime['components']['schemas']['BadReference'] = {'$ref':
+            'https://example.invalid/schema.json' if collision=='external_ref' else '#/components/schemas/DoesNotExist'}
+    with pytest.raises(ValueError):
+        compose(runtime)
+
+
+def test_export_checks_require_both_files_and_yaml_dependency(tmp_path, monkeypatch):
+    import sys
+    from scripts import build_openapi
+    monkeypatch.setattr(build_openapi, 'OUT_JSON', tmp_path/'spec.json')
+    monkeypatch.setattr(build_openapi, 'OUT_YAML', tmp_path/'spec.yaml')
+    build_openapi.main()
+    build_openapi.main(check=True)
+    build_openapi.OUT_YAML.unlink()
+    with pytest.raises(SystemExit):
+        build_openapi.main(check=True)
+    monkeypatch.setitem(sys.modules, 'yaml', None)
+    with pytest.raises(RuntimeError, match='PyYAML'):
+        build_openapi.main()
+
+
+def test_swagger_check_reuses_opaque_vendors_without_assets_or_network(tmp_path, monkeypatch):
+    from scripts import build_swagger_ui as swagger
+    spec = {'info': {'description': '</script><script>window.injected=true</script>\u2028\u2029'}}
+    rendered = swagger.render(spec, 'window.SwaggerUIBundle = function() {};', 'body { color: black; }')
+    assert '</script><script>window.injected' not in rendered
+    embedded, _ = json.JSONDecoder().raw_decode(rendered.rsplit('const SPEC = ',1)[1])
+    assert embedded == spec
+    output, source = tmp_path/'swagger.html', tmp_path/'spec.json'
+    output.write_text(rendered)
+    source.write_text(json.dumps(spec))
+    monkeypatch.setattr(swagger, 'OUT', output)
+    monkeypatch.setattr(swagger, 'SPEC', source)
+    monkeypatch.setattr(swagger, 'assets', lambda *_: pytest.fail('check must not acquire assets'))
+    swagger.main(check=True)
+    assert 'supportedSubmitMethods: []' in rendered
+    assert 'tryItOutEnabled: false' in rendered
+    assert 'showExtensions: true' in rendered
+    assert 'validatorUrl: null' in rendered
+    for changed in [rendered.replace('Complete Design · Read-only','Interactive'),
+                    rendered.replace('const SPEC = ', 'const SPEC = {"tampered":true}; const OTHER = '),
+                    rendered.replace('supportedSubmitMethods: []','supportedSubmitMethods: ["post"]'),
+                    rendered.replace('BEGIN SWAGGER_UI_VENDOR_JS','MISSING SWAGGER_UI_VENDOR_JS'),
+                    rendered + '/* BEGIN SWAGGER_UI_VENDOR_CSS */']:
+        output.write_text(changed)
+        with pytest.raises((SystemExit, ValueError)):
+            swagger.main(check=True)
+    output.unlink()
+    with pytest.raises(SystemExit):
+        swagger.main(check=True)

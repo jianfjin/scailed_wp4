@@ -1,7 +1,6 @@
 """Contract test for the committed OpenAPI specification.
 
-Guards against drift between the FastAPI code (pathfinder/api/main.py and
-pathfinder/api/dashboard.py) and the version-controlled contract in
+Guards the composed offline design and preserves the runtime-only contract in
 docs/18_pathfinder_openapi.{json,yaml}. The same checks run in CI via
 .github/workflows/openapi-contract.yml.
 
@@ -27,7 +26,7 @@ def _generated_spec() -> dict:
     """Build the spec exactly as scripts/build_openapi.py does."""
     import build_openapi
 
-    return copy.deepcopy(build_openapi.build())
+    return copy.deepcopy(build_openapi.build_design())
 
 
 def _check_matches_committed() -> tuple[bool, list[str]]:
@@ -81,13 +80,14 @@ def _check_every_operation_typed() -> tuple[bool, list[str]]:
         for method, op in methods.items():
             if method in ("post", "put", "patch") and "requestBody" not in op and path not in bodyless_posts:
                 gaps.append(f"{method.upper()} {path}: no requestBody")
-            resp = op.get("responses", {}).get("200", {})
-            content = resp.get("content", {})
-            if "application/json" in content:
-                schema = content["application/json"].get("schema", {})
-                loose = schema.get("additionalProperties") is True or schema == {}
-                if loose:
-                    gaps.append(f"{method.upper()} {path}: weak 200 schema {schema}")
+            for status, response in op.get("responses", {}).items():
+                content = response.get("content", {})
+                if status.startswith("2") and "application/json" in content:
+                    schema = content["application/json"].get("schema", {})
+                    if "$ref" not in schema and not (
+                            op.get("x-implementation-status") == "implemented"
+                            and schema.get("type") == "array" and "$ref" in schema.get("items", {})):
+                        gaps.append(f"{method.upper()} {path}: unnamed {status} schema {schema}")
     return (not gaps, gaps)
 
 
@@ -124,14 +124,11 @@ def test_all_operations_have_typed_models():
     assert ok, "untyped request/response models:\n" + "\n".join(gaps)
 
 
-def test_live_json_yaml_and_swagger_serve_the_same_contract():
+def test_offline_json_yaml_and_embedded_swagger_have_the_same_design():
     import yaml
-    from fastapi.testclient import TestClient
-    from pathfinder.api.main import app
-
     spec = json.loads(SPEC_PATH.read_text())
     assert spec["servers"][0]["url"] == "/"  # Hosted docs must target their own origin.
-    assert TestClient(app).get("/openapi.json").json() == spec
+    assert spec == _generated_spec()
     assert yaml.safe_load(SPEC_PATH.with_suffix(".yaml").read_text()) == spec
     html = (ROOT / "docs/18_pathfinder_swagger.html").read_text()
     embedded, _ = json.JSONDecoder().raw_decode(html.rsplit("const SPEC = ", 1)[1])
@@ -186,3 +183,20 @@ def test_v2_boundary_schemas_and_examples_are_explicit():
     Draft202012Validator({**schema,'components':spec['components']}).validate(notice)
     assert schemas['RecommendationResponse']['properties']['current_validity']
     assert schemas['StakeholderStateResponse']['properties']['capability_findings']
+
+
+def test_online_contract_remains_runtime_only_and_interactive():
+    import build_openapi
+    from fastapi.testclient import TestClient
+    from pathfinder.api.main import app
+
+    client = TestClient(app)
+    runtime = client.get("/openapi.json").json()
+    assert runtime == build_openapi.build()
+    assert runtime["servers"][0]["url"] == "/"
+    assert all(not path.startswith("/v3/methodology") for path in runtime["paths"])
+    assert not any(name.startswith("MethodologyV3") for name in runtime["components"]["schemas"])
+    docs = client.get("/docs")
+    assert docs.status_code == 200 and 'SwaggerUIBundle' in docs.text
+    assert 'supportedSubmitMethods: []' not in docs.text
+    assert all(not getattr(route, "path", "").startswith("/v3/methodology") for route in app.routes)
