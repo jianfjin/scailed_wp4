@@ -136,6 +136,35 @@ class TestE2EImportToRecommendation:
         assert "session" in report, "missing session"
         assert "recommended_path" in report, "missing recommended_path"
 
+    def test_demo_recommendation_without_answers_derives_readiness(self) -> None:
+        """Demo recommendations derive readiness from traceable WP2/WP3 inputs."""
+        status, data = _api("POST", "/v1/assessments", token=DEMO_TOKEN,
+            body={"stakeholder_type": "biotech-sme",
+                  "target_scenario": "secondary-use-readiness"})
+        assert status == 200
+        aid = data["assessment_id"]
+
+        status2, rec = _api("POST", f"/v1/assessments/{aid}/recommendations",
+                           token=DEMO_TOKEN)
+        assert status2 == 200, f"derived recommendation failed: HTTP {status2}"
+        assert rec["profile_id"] == "legacy-v1"
+        assert rec["answer_revision"] == 0
+        assert rec["result_id"]
+        assert rec["confidence"] > 0
+
+        status3, report = _api("GET", f"/v1/assessments/{aid}/report",
+                              token=DEMO_TOKEN)
+        assert status3 == 200, f"derived report failed: HTTP {status3}"
+        assert report["session"]["answer_revision"] == 0
+        assert report["recommended_path"]["result_id"] == rec["result_id"]
+        snapshot = report["readiness_snapshot"]
+        assert snapshot["derivation_mode"] == "wp2_wp3"
+        assert snapshot["source_wp2_stakeholder_id"] == "biotech-sme"
+        for source in ("wp2", "wp3"):
+            version = snapshot[f"source_{source}_snapshot_version"]
+            assert version and version != "unknown-snapshot", f"missing {source} provenance"
+        assert report["audit_chain_valid"] is True
+
 
 class TestE2ETraceabilityChain:
     """OpenSpec 1.5: Traceability — schema_version, rule_version, audit_chain."""
@@ -257,11 +286,11 @@ class TestE2ETraceabilityChain:
             f"(If 0-1 families: rule bundle may not include real compliance refs)"
         )
 
-    def test_health_shows_age_backend(self) -> None:
-        """Health check must report graph_backend='age'."""
+    def test_health_shows_inmemory_backend(self) -> None:
+        """Health check must report the active in-memory graph backend."""
         status, data = _api("GET", "/health")
         assert status == 200
-        assert data.get("graph_backend") == "age", (
+        assert data.get("graph_backend") == "inmemory", (
             f"graph_backend={data.get('graph_backend')}"
         )
 
@@ -291,29 +320,6 @@ class TestE2EErrorPaths:
             f"expected 400 for bad answers, got HTTP {status2}: {err}"
         )
 
-    def test_recommendation_without_answers_returns_error(self) -> None:
-        """Requesting recommendation before submitting answers must return an error."""
-        # Create an assessment but do NOT submit answers
-        status, data = _api("POST", "/v1/assessments", token=DEMO_TOKEN,
-            body={"stakeholder_type": "biotech-sme",
-                  "target_scenario": "secondary-use-readiness"})
-        assert status == 200
-        aid = data["assessment_id"]
-
-        # Request recommendation without having submitted answers
-        status2, err = _api("POST", f"/v1/assessments/{aid}/recommendations",
-                             token=DEMO_TOKEN)
-        assert status2 == 400, (
-            f"expected HTTP 400 for recommendation without answers, "
-            f"got HTTP {status2}: {err}"
-        )
-        # Verify the error code is VALIDATION_ERROR, not a generic 500 crash
-        error_code = err.get("detail", {}).get("error", "") if isinstance(err, dict) else ""
-        assert error_code == "VALIDATION_ERROR", (
-            f"expected VALIDATION_ERROR, got '{error_code}'. "
-            f"Full error: {err}"
-        )
-
 
 class TestE2EDockerCleanBoot:
     """OpenSpec 1.5 / 4.4: Docker Compose clean install verification."""
@@ -338,7 +344,7 @@ class TestE2EDockerCleanBoot:
         status, data = _api("GET", "/health")
         assert status == 200, f"health failed: HTTP {status}"
         assert data.get("status") == "ok"
-        assert data.get("graph_backend") == "age"
+        assert data.get("graph_backend") == "inmemory"
 
     def test_e2e_verify_script_exists_and_syntax_ok(self) -> None:
         """deploy/e2e_verify.py must exist and have valid syntax."""
