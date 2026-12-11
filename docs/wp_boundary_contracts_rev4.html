@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCAILED Pathfinder — WP 交界数据公共接口 · Rev4</title>
+<style>
+:root {
+  --ivory:  #FAF9F5;
+  --paper:  #FFFFFF;
+  --slate:  #141413;
+  --clay:   #D97757;
+  --clay-d: #B85C3E;
+  --oat:    #E3DACC;
+  --olive:  #788C5D;
+  --g100:   #F0EEE6;
+  --g200:   #E6E3DA;
+  --g300:   #D1CFC5;
+  --g500:   #87867F;
+  --g700:   #3D3D3A;
+  --serif: ui-serif, Georgia, "Times New Roman", Times, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ivory); color: var(--slate); font-family: var(--sans); line-height: 1.65; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 28px 90px; }
+header.masthead { padding: 80px 0 56px; border-bottom: 1.5px solid var(--g300); margin-bottom: 12px; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--g500); margin-bottom: 18px; }
+h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(34px, 5vw, 56px); line-height: 1.08; letter-spacing: -.018em; margin: 0 0 8px; }
+.intro { font-size: 16.5px; color: var(--g700); max-width: 720px; margin: 22px 0 0; }
+section { margin-top: 72px; scroll-margin-top: 28px; }
+.sec-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 10px; }
+.sec-head .idx { font-family: var(--mono); font-size: 13px; color: var(--clay); font-weight: 600; width: 34px; flex-shrink: 0; }
+.sec-head h2 { font-family: var(--serif); font-weight: 500; font-size: 27px; margin: 0; letter-spacing: -.012em; }
+h3 { font-size: 16px; font-weight: 600; margin: 30px 0 8px; }
+p, li { font-size: 15px; }
+code { font-family: var(--mono); font-size: .88em; background: var(--g100); padding: 2px 6px; border-radius: 4px; }
+pre { background: var(--slate); color: var(--ivory); padding: 20px 24px; border-radius: 10px; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+pre code { background: none; padding: 0; color: inherit; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 14px 0; }
+thead th { text-align: left; font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--g500); padding: 0 10px 10px 0; border-bottom: 1.5px solid var(--g300); }
+tbody td { padding: 11px 10px 11px 0; border-bottom: 1px solid var(--g200); vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+.badge { font-family: var(--mono); font-size: 10px; padding: 3px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; }
+.b-ok   { background: #DCFCE7; color: #166534; }
+.b-new  { background: #FDE8E0; color: var(--clay-d); }
+.b-info { background: #E0EAFF; color: #1E40AF; }
+.b-warn { background: #FEF3C7; color: #92400E; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 18px 0; }
+.card { background: var(--paper); border: 1.5px solid var(--g300); border-radius: 10px; padding: 16px 18px; }
+.card h4 { margin: 0 0 6px; font-size: 14px; font-family: var(--mono); color: var(--clay); }
+.card p { margin: 0; font-size: 13.5px; color: var(--g700); }
+details { margin: 10px 0; }
+summary { cursor: pointer; font-family: var(--mono); font-size: 13px; color: var(--clay); padding: 8px 0; }
+.tabs { display: flex; flex-wrap: wrap; gap: 0; margin-bottom: 0; }
+.tab { padding: 9px 16px; cursor: pointer; border: 1.5px solid var(--g300); border-bottom: none; border-radius: 8px 8px 0 0; background: var(--g100); font-size: 13px; font-family: var(--mono); }
+.tab.active { background: var(--paper); border-color: var(--clay); color: var(--clay); }
+.tab-content { display: none; padding: 20px; border: 1.5px solid var(--g300); border-radius: 0 8px 8px 8px; background: var(--paper); }
+.tab-content.active { display: block; }
+.diagram-note { font-size: 12.5px; color: var(--g500); margin-top: 6px; }
+.flowline { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 18px 0; }
+.flowstep { background: var(--paper); border: 1.5px solid var(--g300); border-radius: 8px; padding: 10px 14px; font-size: 13px; }
+.flowstep b { display: block; font-family: var(--mono); font-size: 11px; color: var(--clay); margin-bottom: 2px; }
+.arrow { color: var(--g500); font-size: 18px; }
+.timeline { border-left: 2px solid var(--g300); margin-left: 8px; padding-left: 24px; }
+.tl-item { position: relative; margin-bottom: 26px; }
+.tl-item::before { content: ""; position: absolute; left: -31px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--clay); border: 2px solid var(--ivory); }
+.tl-item.dim::before { background: var(--g500); }
+.tl-item h4 { margin: 0 0 4px; font-size: 15px; }
+.tl-item p { margin: 0; font-size: 13.5px; color: var(--g700); max-width: 700px; }
+footer { margin-top: 90px; padding-top: 26px; border-top: 1.5px solid var(--g300); display: flex; justify-content: space-between; font-size: 12.5px; color: var(--g500); font-family: var(--mono); }
+.k { font-weight: 700; letter-spacing: .08em; }
+.svgbox { overflow-x: auto; background: var(--paper); border: 1.5px solid var(--g300); border-radius: 10px; padding: 14px; margin: 16px 0; }
+.node { cursor: pointer; }
+.node rect { transition: all .15s; }
+.node:hover rect { stroke-width: 3; }
+#nodedetail { margin-top: 12px; border: 1.5px dashed var(--g300); border-radius: 10px; padding: 14px 18px; font-size: 13.5px; background: var(--paper); min-height: 44px; color: var(--g700); }
+@media print { .tabs, #nodedetail { display: none; } .tab-content { display: block !important; border: none; } body { background: #fff; } }
+</style>
+<style id="rev4-edition-style">
+.rev4-nav{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0}.rev4-nav a{padding:6px 10px;border:1px solid var(--g300);border-radius:6px;color:var(--g700);font-size:12px;text-decoration:none}.rev4-nav a:hover,.rev4-nav a:focus-visible{border-color:var(--clay-d);color:var(--clay-d)}
+section{scroll-margin-top:24px}code{overflow-wrap:anywhere}pre code{overflow-wrap:normal}.table-scroll{overflow-x:auto;max-width:100%}.rev4-note{padding:16px 20px;background:var(--paper);border-left:3px solid var(--clay);margin:18px 0}a{color:var(--clay-d)}
+@media(max-width:600px){.rev4-nav{gap:6px}.cards{grid-template-columns:1fr}.rev4-note{padding:12px}.tab{white-space:normal}table{font-size:12px}}
+</style></head>
+<body>
+<div class="wrap">
+
+<header class="masthead"><div class="eyebrow">WP BOUNDARY CONTRACTS · REV4 · 2026-12-11</div>
+<h1>WP 交界数据公共接口 — Rev4</h1><p class="intro">SCAILED Pathfinder 的 WP2 / WP3 / WP4 / WP8 边界说明。当前已实现 <b>legacy-v1、evidence-v2 与独立撤回控制</b>；受影响 WP 的批准和生产语义切换仍待完成。MS4.1 draft v0.3 的 <code>/v3/methodology/*</code> 为<b>规划接口，尚未实现</b>。本版对齐 <code>0.3.0-design</code> OpenAPI，不改变运行时契约或批准状态。</p><nav class="rev4-nav" aria-label="文档章节"><a href="#overview">本轮范围</a><a href="#dependency">依赖图</a><a href="#contracts">v1 契约</a><a href="#gates">四道校验</a><a href="#delivery">交付激活</a><a href="#runtime">运行模式</a><a href="#profiles">v2 与撤回</a><a href="#methodology">MS4.1 设计</a><a href="#artifacts">文档与样例</a><a href="#lineage">版本与确认</a></nav></header>
+
+<section id="overview"><div class="sec-head"><span class="idx">01</span><h2>本轮范围与实现边界</h2></div><p>继续遵循“冻结边界，不限制 WP 内部实现”。Rev4 更新文档及版本边界；不新增运行路由、不修改 schema、不宣告生产切换。</p><div class="cards"><div class="card"><h4>八个注册名称</h4><p>保留原五个 artifact 契约，补齐 <code>pf.questionnaire.v2</code>、<code>pf.rulebundle.v2</code>、<code>pf.withdrawal.v1</code>。后者是独立控制消息；feedback 与撤回都不进入运行 generation。</p></div><div class="card"><h4>两个运行 profile</h4><p><code>legacy-v1</code> 与 <code>evidence-v2</code> 都使用 taxonomy v1 + roadmap v1；问卷和规则必须选同一兼容 major。每个 profile 各有 active pointer，不能混用 v1/v2 语义。</p></div><div class="card"><h4>结果历史与撤回</h4><p><code>result_id</code>、<code>answer_revision</code>、实际输入集和原始证据分别绑定；撤回改变 <code>current_validity</code>，不改写历史结果。源确认需要独立材料和管理员 attestation。</p></div><div class="card"><h4>四道校验保持单实现</h4><p>schema、checksum、引用完整性与行为级校验共用 <code>boundary_validation.py</code>。通过机器校验不等于生产者身份认证、证据充分、方法采纳或法律许可。</p></div><div class="card"><h4>MS4.1 独立设计边界</h4><p>完整 OpenAPI 含 31 个已实现操作及 35 条规划路径 / 58 个规划操作。规划记录不自动成为 <code>SnapshotEnvelope</code> payload，也不自动生成生产评估结果。</p></div><div class="card"><h4>样例与批准分开</h4><p>离线协议嵌入 12 份 JSON：7 份 legacy、4 份 evidence-v2、1 份独立控制示例。两套 snapshot 分别校验；样例与 constructed examples 都不代表伙伴批准。</p></div></div></section>
+
+<section id="dependency">
+  <div class="sec-head"><span class="idx">02</span><h2>legacy-v1 依赖图与数据流（点击节点看详情）</h2></div>
+  <div class="svgbox">
+  <svg viewBox="0 0 900 430" style="width:100%; min-width:760px; font-family:system-ui">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--clay)"/></marker>
+    <marker id="arg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--g500)"/></marker></defs>
+    <!-- dependency edges (dependent -> dependency) -->
+    <line x1="255" y1="90"  x2="330" y2="90"  stroke="var(--clay)" stroke-width="2" marker-end="url(#ar)"/>
+    <line x1="255" y1="170" x2="330" y2="110" stroke="var(--clay)" stroke-width="2" marker-end="url(#ar)"/>
+    <line x1="585" y1="90"  x2="500" y2="90"  stroke="var(--clay)" stroke-width="2" marker-end="url(#ar)"/>
+    <line x1="585" y1="120" x2="420" y2="165" stroke="var(--clay)" stroke-width="2" marker-end="url(#ar)"/>
+    <line x1="700" y1="255" x2="400" y2="200" stroke="var(--clay)" stroke-width="2" marker-end="url(#ar)"/>
+    <line x1="700" y1="255" x2="180" y2="205" stroke="var(--clay)" stroke-width="2" marker-end="url(#ar)"/>
+    <line x1="700" y1="255" x2="620" y2="200" stroke="var(--clay)" stroke-width="2" marker-end="url(#ar)"/>
+    <line x1="700" y1="255" x2="400" y2="105" stroke="var(--clay)" stroke-width="2" marker-end="url(#ar)"/>
+    <!-- consumer DATA return -->
+    <line x1="430" y1="330" x2="430" y2="258" stroke="var(--g500)" stroke-width="2" stroke-dasharray="1 0" marker-end="url(#arg)"/>
+    <text x="440" y="300" font-size="11" fill="var(--g500)">DATA: 激活后的 generation → 评估服务</text>
+    <!-- nodes -->
+    <g class="node" onclick="nd('tax')"><rect x="330" y="60" width="170" height="52" rx="9" fill="var(--paper)" stroke="var(--olive)" stroke-width="2"/>
+      <text x="415" y="83" text-anchor="middle" font-size="13" font-weight="600">pf.taxonomy.v1</text>
+      <text x="415" y="100" text-anchor="middle" font-size="11" fill="var(--g500)">WP2 → 所有人 · 根依赖</text></g>
+    <g class="node" onclick="nd('road')"><rect x="60" y="150" width="195" height="52" rx="9" fill="var(--paper)" stroke="var(--clay)" stroke-width="2"/>
+      <text x="157" y="173" text-anchor="middle" font-size="13" font-weight="600">pf.roadmap.v1</text>
+      <text x="157" y="190" text-anchor="middle" font-size="11" fill="var(--g500)">WP3 · deps: taxonomy</text></g>
+    <g class="node" onclick="nd('qs')"><rect x="330" y="150" width="170" height="52" rx="9" fill="var(--paper)" stroke="var(--clay)" stroke-width="2"/>
+      <text x="415" y="173" text-anchor="middle" font-size="13" font-weight="600">pf.questionnaire.v1</text>
+      <text x="415" y="190" text-anchor="middle" font-size="11" fill="var(--g500)">WP4 · deps: taxonomy</text></g>
+    <g class="node" onclick="nd('rb')"><rect x="585" y="60" width="185" height="52" rx="9" fill="var(--paper)" stroke="var(--clay)" stroke-width="2"/>
+      <text x="677" y="83" text-anchor="middle" font-size="13" font-weight="600">pf.rulebundle.v1</text>
+      <text x="677" y="100" text-anchor="middle" font-size="11" fill="var(--g500)">WP8 · deps: tax + roadmap</text></g>
+    <g class="node" onclick="nd('fb')"><rect x="585" y="255" width="230" height="52" rx="9" fill="var(--paper)" stroke="var(--clay)" stroke-width="2"/>
+      <text x="700" y="278" text-anchor="middle" font-size="13" font-weight="600">pf.feedback.v1 × 3</text>
+      <text x="700" y="295" text-anchor="middle" font-size="11" fill="var(--g500)">WP4 · recipient: WP2/WP3/WP8</text></g>
+    <g class="node" onclick="nd('svc')"><rect x="330" y="330" width="200" height="52" rx="9" fill="var(--slate)" stroke="var(--slate)" stroke-width="2"/>
+      <text x="430" y="353" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ivory)">Pathfinder 评估服务</text>
+      <text x="430" y="370" text-anchor="middle" font-size="11" fill="var(--oat)">generation 原子激活 · 会话钉扎</text></g>
+    <text x="20" y="420" font-size="11" fill="var(--g500)">箭头 A → B 表示 A 的 manifest.dependencies 点名 B 的 snapshot_id；实线 = 依赖（clay），虚线 = 运行时数据返回（gray）</text>
+  </svg>
+  <div id="nodedetail">点击上方任一契约节点查看字段与校验要点。</div>
+  </div>
+  <p class="diagram-note">legacy-v1 的 7 份 golden samples 依赖声明：taxonomy 0 项；roadmap 1；questionnaire 1；rulebundle 2；feedback 各 4（taxonomy + questionnaire + roadmap + rulebundle）。验证 feedback 的<b>历史周期</b>时，把当时那组快照一并放进 <code>--snapshot-dir</code> 即可 —— 依赖闭合替代了"永远对齐最新版"。</p>
+</section>
+
+<section id="contracts">
+  <div class="sec-head"><span class="idx">03</span><h2>原五个 v1 契约（标签页）</h2></div>
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab(event,'t-tax')">pf.taxonomy.v1</div>
+    <div class="tab" onclick="switchTab(event,'t-road')">pf.roadmap.v1</div>
+    <div class="tab" onclick="switchTab(event,'t-qs')">pf.questionnaire.v1</div>
+    <div class="tab" onclick="switchTab(event,'t-rb')">pf.rulebundle.v1</div>
+    <div class="tab" onclick="switchTab(event,'t-fb')">pf.feedback.v1</div>
+  </div>
+
+  <div id="t-tax" class="tab-content active">
+    <p><b>WP2 → 全体</b> · Part B 依据 T2.1 / D2.1(M06) / MS4.1。Rev2 起 <code>successor</code> 用 oneOf(null|ID) 修正可空语义。</p>
+    <ul>
+      <li><code>dimensions</code>：positioning_axis ∈ technical / operational / regulatory（MS4.1 逐词对应）</li>
+      <li><code>stakeholder_types</code>：T2.1 三段式 —— segment × ehds_roles(holders/users) × personas(influence/interest)。<span class="badge b-warn">开放项</span> segment 仍是自由字符串（评审 1.5：要么加可扩展 enum，要么明说词表可扩）</li>
+      <li><code>scenarios</code>：新增反向检查 —— <code>applicable_stakeholder_types</code> 每一项必须解析到真实 stakeholder ID（评审 P5 → CAUGHT）</li>
+    </ul>
+  </div>
+
+  <div id="t-road" class="tab-content">
+    <p><b>WP3 → WP4/WP8</b> · Part B 依据 T3.1.1 / T3.3 / D3.1(M12) / WP3/MS3.1(M16) / D3.2(M36)。</p>
+    <ul>
+      <li>节点 = 行动：action_type 六元枚举 + time_horizon 三档 + responsibility_notes，逐词对 T3.3</li>
+      <li><code>datasets</code> 目录（D3.1）：T3.1.1 <b>七</b>属性 —— availability / suitability / quality / <b>maturity</b>(Rev2 补) / representativeness / completeness / ai_act_alignment</li>
+      <li>环检测（Rev2 起）：required edges 与 prerequisites <b>联合</b>建邻接表，纯 prerequisite 环被拒（评审 P11 → CAUGHT）</li>
+      <li>节点 <code>stakeholder_types</code> 引用进 taxonomy（评审 P3 → CAUGHT）</li>
+    </ul>
+  </div>
+
+  <div id="t-qs" class="tab-content">
+    <p><b>WP4 → WP2 会签通道</b>（B2，依据 WP4 objectives 输入自 WP2）+ 运行输入。RFQ §3.2 组合约束在 Rev2 落地：问卷的 stakeholder_type × 每个 target_scenario 必须出现在该 scenario 的适用清单里（评审 P5/3.2b → CAUGHT）。数值成熟度题强制 1..5。一个契约可并存多份快照（每 stakeholder type 一份，F01 ≥5），<code>supersedes</code> 记录替代关系；显式激活后的 profile pointer 决定运行 generation。历史依赖按确切 UUID 校验，不自动换成最新版。</p>
+  </div>
+
+  <div id="t-rb" class="tab-content">
+    <p><b>WP8 → WP4</b> · T4.1 "road legal" / T8.2 checklist / T8.3.1 法规映射（含 forthcoming Biotech Act）。</p>
+    <ul>
+      <li>每条 rule 强制 paired test，且 <b>Rev3 起真实执行</b>：given 状态字段必须来自 taxonomy/roadmap 声明的 vocabulary，期望结果与运行时 ComplianceEvaluator 输出比对，不符即拒绝</li>
+      <li><code>compliance_refs</code> 悬空 = WARN（渲染 unverified），不再 error —— 与 docs/13 "标记不拒绝" 统一（评审 3.4 的文档矛盾消除）</li>
+      <li>运行时按所选 profile 解释规则和来源状态；<code>verified</code> 字段、配对测试或 checksum 均不代替 WP8 的实际来源确认与授权</li>
+    </ul>
+  </div>
+
+  <div id="t-fb" class="tab-content">
+    <p><b>WP4 → WP2/WP3/WP8</b> · B5–B7 聚合反馈（T4.3 three-fold feedback）。Rev3 结构变化最大：</p>
+    <ul>
+      <li><code>recipient</code> + oneOf：每份快照只装收件人那一节，WP8 看不到 roadmap 摩擦，WP2 看不到 rule 统计（新样本 <code>wp4-feedback-wp2/-wp8.snapshot.json</code>）</li>
+      <li><b>率字段全禁</b>：以 <code>rate</code> 结尾的字段直接报错 —— 比率需要单独的披露评审，改用计数（evaluations / triggers / block_events / unverified_marker_count / cohort_size）</li>
+      <li>披露抑制行为级强制：<code>cohort_size &lt; min_cohort_size</code> 拒绝；任何 0 计数之外、小于阈值的整数一律拒绝（防间接披露）。README 提醒：阈值≠披露评审替代品</li>
+      <li>依赖闭合：feedback 的 dependencies 点名四份上游快照，历史周期可配历史快照验证</li>
+    </ul>
+  </div>
+</section>
+
+<section id="gates">
+  <div class="sec-head"><span class="idx">04</span><h2>校验器四道闸</h2></div>
+  <div class="flowline">
+    <div class="flowstep"><b>GATE 1 · SCHEMA</b>envelope closed enum + payload oneOf；未知契约名 / 未注册 major / producer 绑定不符即拒；已注册 v2 使用对应 envelope</div><span class="arrow">→</span>
+    <div class="flowstep"><b>GATE 2 · CHECKSUM</b>NFC canonical SHA-256 复算 + 跨语言 vectors</div><span class="arrow">→</span>
+    <div class="flowstep"><b>GATE 3 · REFERENTIAL</b>R1–R13 引用规则 + 确切 dependencies 闭合；历史版本不自动替换为 latest</div><span class="arrow">→</span>
+    <div class="flowstep"><b>GATE 4 · BEHAVIORAL</b>重复 ID · 真实执行规则测试 · 披露抑制</div>
+  </div>
+  <h3>Checksum 一致性向量（contracts/checksum-vectors.json）</h3>
+  <table>
+    <thead><tr><th>向量</th><th>考察点</th><th>SHA-256（前 16）</th></tr></thead>
+    <tbody>
+      <tr><td><code>unicode-nfd</code></td><td>é 以 NFC/NFD 两种码点写出必须同一 checksum（防"Registèré"漂移）</td><td><code>7d1cb8637b2310ae…</code></td></tr>
+      <tr><td><code>numeric-and-order</code></td><td>负数/分数/零的稳定序列化；数组保持发出顺序</td><td><code>91d8535707ee9897…</code></td></tr>
+      <tr><td><code>escaped</code></td><td>斜杠/引号/换行/true/null 的转义一致</td><td><code>bbf82dfd80eebc10…</code></td></tr>
+    </tbody>
+  </table>
+  <p>定义钉死为 <b>Python 编码约定</b>（<code>json.dumps(payload, sort_keys=True, separators=(",",":"), ensure_ascii=False)</code> 之 NFC），不再假装跨序列化器自动互操作 —— 其他语言实现须先过这三个向量。CI 与运行时同函数（评审 3.6 双定义问题的结构消除：单一实现文件）。</p>
+</section>
+
+<section id="delivery">
+  <div class="sec-head"><span class="idx">05</span><h2>交付与激活流程</h2></div>
+  <div class="flowline">
+    <div class="flowstep"><b>1 · PRODUCE</b>WP 导出 snapshot.json 进发布通道（git tag / artifact / 共享仓库 <code>/snapshots/&lt;contract&gt;/</code>）</div><span class="arrow">→</span>
+    <div class="flowstep"><b>2 · VALIDATE</b>双方 CI 同一条命令：<code>validate_contracts.py --snapshot-dir PATH</code>（须含依赖闭包；跑规则测试）</div><span class="arrow">→</span>
+    <div class="flowstep"><b>3 · ACTIVATE</b>管理员通过 <code>POST /v1/admin/import</code> 或 <code>POST /v2/admin/import</code> 提交完整兼容集合；两个技术入口均识别已注册 profile。generation、profile pointer、审计同事务；生产 v2 写入还需已记录语义批准</div>
+  </div>
+  <div class="flowline">
+    <div class="flowstep"><b>4 · PIN</b>激活后的每个评估会话钉扎：确切 snapshot IDs + UTC 评估日期。之后的激活不改变已有会话</div><span class="arrow">→</span>
+    <div class="flowstep"><b>5 · RESULT 与来源状态</b>effective dates 外 / provisional / unresolved / forthcoming 引用 → <code>unverified</code> 状态；ready 结果缺证据 → <code>degraded</code>；阻断保留 <code>blocked</code> 并单独披露 unverified</div>
+  </div>
+</section>
+
+<section id="runtime">
+  <div class="sec-head"><span class="idx">06</span><h2>两种运行模式（生产化收口）</h2></div>
+  <table>
+    <thead><tr><th>关注点</th><th>memory（开发）</th><th>postgres（生产强制）</th></tr></thead>
+    <tbody>
+      <tr><td>启用</td><td>显式声明 <code>BOUNDARY_STORAGE=memory</code></td><td><code>ENVIRONMENT=production</code> 必须 postgres，否则启动即 raise</td></tr>
+      <tr><td>快照存储</td><td>进程内存，重启即失</td><td>不可变 snapshot / generation / result 历史；每个 profile 独立 active pointer</td></tr>
+      <tr><td>激活</td><td>替换进程内对象</td><td>snapshot ID、generation、profile pointer、审计事件<b>同事务</b>提交</td></tr>
+      <tr><td>并发会话</td><td>—</td><td>乐观 revision 检查；冲突返回 <code>SessionConflict</code>（409）而非静默覆盖</td></tr>
+      <tr><td>DB 故障</td><td>—</td><td><b>不回退进程内存</b>；psycopg 错误有专用 handler</td></tr>
+      <tr><td>Token</td><td>可同值</td><td>DEMO_TOKEN ≠ ADMIN_TOKEN，缺失或同值启动失败</td></tr>
+      <tr><td>迁移</td><td>不需要</td><td><code>DATABASE_URL=… python scripts/migrate_boundary_storage.py</code>（幂等，先迁移再起 worker）+ pg-init schema + role grants</td></tr>
+    </tbody>
+  </table>
+  <details><summary>运行时边界与生命周期文件</summary><pre><code>pathfinder/core/boundary_validation.py   单一校验实现（四道闸）
+pathfinder/core/boundary_runtime.py      校验过的 generation 组装
+pathfinder/adapters/boundary.py          questionnaire+taxonomy → 运行时 questions 映射
+pathfinder/core/repositories/boundary_store.py  PostgresBoundaryStore + 结果/撤回历史 + SessionConflict
+scripts/migrate_boundary_storage.py      幂等迁移入口
+deploy/pg-init/02_schema.sql             generation / profile pointer / audit / session / result / withdrawal 表
+contracts/checksum-vectors.json          跨语言一致性向量</code></pre></details>
+</section>
+
+<section id="profiles"><div class="sec-head"><span class="idx">07</span><h2>运行 profile、结果历史与撤回控制</h2></div><div class="table-scroll"><table><thead><tr><th>Profile / 消息</th><th>输入或用途</th><th>当前边界</th></tr></thead><tbody><tr><td><code>legacy-v1</code></td><td>taxonomy v1 + roadmap v1 + questionnaire v1 + rulebundle v1</td><td>已实现；原有解释与历史结果保留</td></tr><tr><td><code>evidence-v2</code></td><td>taxonomy v1 + roadmap v1 + questionnaire v2 + rulebundle v2</td><td>已内部实现；三值条件与 capability evidence；受影响 WP 批准及生产切换待完成</td></tr><tr><td><code>pf.withdrawal.v1</code></td><td><code>envelope.v2.schema.json</code> + exact targets + source_confirmation</td><td>已实现独立控制入口；不允许作为 generation 输入</td></tr><tr><td><code>pf.feedback.v1</code></td><td>按 WP2 / WP3 / WP8 接收方分发的聚合输出</td><td>不激活；额外 v2 聚合语义需要另行约定</td></tr></tbody></table></div><p>v2 的 <code>yes / no / unknown</code> capability 问题保留答案和证据来源；未选中 positive multichoice 项不构成显式否定。AND / OR / NOT 保留 unknown；已知阻断优先，阻断性未知产生 conditional direction 与 missing information。self-report 的 completeness 为 1 也不代表已验证。</p><p>撤回通过 <code>POST /v2/admin/withdrawals</code> 接收，需管理员授权并确认已检查 source-owner 材料。材料引用/校验和与 exact targets 的 checksum 分别记录；producer 标签和 payload checksum 本身不证明源身份。</p><div class="table-scroll"><table><thead><tr><th>情况</th><th>响应 / 结果边界</th></tr></thead><tbody><tr><td>输入已撤回</td><td>409 <code>INPUTS_WITHDRAWN</code>；保留原结果，另给出确切 affected versions 与当前有效性</td></tr><tr><td>v2 答案并发冲突</td><td>409 <code>ANSWER_REVISION_CONFLICT</code></td></tr><tr><td>当前答案尚无结果</td><td>409 <code>RECOMMENDATION_REQUIRED</code>；v2 report 不隐式重算</td></tr><tr><td>生产 v2 尚无已记录批准</td><td>409 <code>SEMANTIC_APPROVAL_REQUIRED</code></td></tr><tr><td>生命周期数据库不可用</td><td>503；不能返回缓存的有效性成功结论</td></tr></tbody></table></div><div class="rev4-note">图后端为 <code>InMemoryRoadmapGraph</code>（health: <code>graph_backend=inmemory</code>）。PostgreSQL 负责持久化边界、结果和生命周期，不要求 AGE。免手工回答的 WP2/WP3 自动推导仅用于 legacy demo；不提供生产 evidence-v2 或 MS4.1 批准。</div><p>JSON、HTML、React、FHIR 使用同一 selected result 与 validity observation。历史答案不能被当前答案替换。完整冲突策略与上线门槛见 <a href="16_wp_boundary_data_protocol.html#17-implemented-semantic-profiles-and-withdrawal-control">协议第 17 节</a>及 <a href="runbooks/pathfinder-semantic-cutover.md">cutover runbook</a>。</p></section><section id="methodology"><div class="sec-head"><span class="idx">08</span><h2>MS4.1 draft v0.3：规划接口与证据边界</h2></div><div class="rev4-note"><b>规划 / 尚未实现：</b><code>ms41-v0.3-draft</code> 的 35 条路径 / 58 个操作均标记 <code>x-implementation-status: planned</code>；在线 <code>/docs</code> 与 <code>/openapi.json</code> 仍仅描述运行接口。离线 Swagger 为只读。</div><div class="table-scroll"><table><thead><tr><th>设计内容</th><th>边界与待确认事项</th></tr></thead><tbody><tr><td>10 个域 / 30 个 criteria</td><td><code>M51-D01–D10</code>、<code>M51-C001–C030</code> 是 candidate catalogue；规则采纳与 catalogue review 单独记录</td></tr><tr><td>8 个功能画像 / 7 个活动画像</td><td>WP2 crosswalk 确认待完成；不静默转换为 taxonomy ID，也不授予访问权限</td></tr><tr><td>case / scope / evidence / review</td><td>保留对象、阶段、时间范围、来源、访问与保留条件、充分性、冲突和局限。计划材料不证明实际运行</td></tr><tr><td>候选条件与判定</td><td><code>PASS / FAIL / UNKNOWN / NOT_REQUIRED</code> 与 <code>MET / NOT_MET / UNKNOWN / NOT_APPLICABLE</code> 分开；由未来 evaluator 根据 checked inputs 推导，非由客户端提交最终结论</td></tr><tr><td>软件输出、评审、采纳、发布</td><td>分别记录 assessor 解释、独立评审、规则采纳、行动验收与发布决定的贡献者、依据、权限和日期</td></tr><tr><td>成熟度</td><td>政策采纳待完成；<code>scale=null</code>、<code>aggregation=null</code>。现有 runtime 1..5 字段不能代替 MS4.1 政策</td></tr><tr><td>指标与比较</td><td><code>M05-I03</code> 是 checked evidence coverage；<code>M05-I08</code> 是到期行动的 checked completion evidence，均非成熟度分数。<code>M05-I12</code> 定义、单位与分母待 WP3 确认。比较须匹配定义、单位、总体和期间或记录转换；观察变化不等于因果</td></tr><tr><td>外部前提</td><td>WP3 objective mapping（<code>M51-C002</code>）、controlling blueprint（<code>M51-C013</code>）、适用时的 scope permission（<code>M51-C008</code>）保持显式确认门槛；不伪造路线图或批准引用</td></tr><tr><td>授权与历史</td><td><code>x-access-requirements</code> 映射待确认；WP 画像或 demo/admin token 不代表 case 权限或法律权威。现有 v1/v2 结果不改写，也不推定为可比 M51 baseline</td></tr></tbody></table></div><p>设计覆盖 catalogue / profile sets、case scope、assignments、applicability、evidence、review、冻结评估与 report、actions、indicators、observations、reassessment、comparison、knowledge 和 feedback。未来 record-to-snapshot 映射须经 RFC 与生产/消费双方约定；<code>MethodologyV3*</code> 不是当前导入器的任意 payload 扩展。</p><p>依据 draft v0.3（2026-11-27），source index 冻结 188 段匹配摘录；定位为 <code>word/document.xml</code> 文档顺序中的 <code>w:p</code>，含表格，不是页码。CI 检查冻结索引，不重读原始 DOCX。原 v1.3、完整 A1、Operating Guide、WP 确认、正式目标与成熟度采纳均保持 pending；所有例子为 constructed。</p><p>来源：<a href="design/ms41-v03-openapi/catalogue.json">catalogue</a> · <a href="design/ms41-v03-openapi/overlay.json">overlay</a> · <a href="design/ms41-v03-openapi/examples.json">examples</a> · <a href="design/ms41-v03-openapi/source-index.json">source index</a>。</p></section><section id="artifacts"><div class="sec-head"><span class="idx">09</span><h2>文档、样例与复核命令</h2></div><div class="table-scroll"><table><thead><tr><th>文档 / 样例</th><th>用途</th></tr></thead><tbody><tr><td><a href="16_wp_boundary_data_protocol.md">协议 Markdown</a> / <a href="16_wp_boundary_data_protocol.html">离线英文 HTML</a></td><td>Rev4 规范说明；19 节，含 12 份完整 JSON 示例</td></tr><tr><td><a href="18_pathfinder_openapi.yaml">OpenAPI YAML</a> / <a href="18_pathfinder_openapi.json">JSON</a></td><td>相同的 <code>0.3.0-design</code>：66 paths / 89 operations / 168 schemas（50 runtime + 118 MethodologyV3）</td></tr><tr><td><a href="18_pathfinder_swagger.html">离线 Swagger</a></td><td>完整设计的自包含只读视图；禁用 Try it out，不声称 v3 可执行</td></tr><tr><td><code>contracts/samples/*.snapshot.json</code></td><td>7 份 legacy snapshot，包括三个收件人的 feedback</td></tr><tr><td><code>contracts/samples/v2/*.snapshot.json</code></td><td>4 份独立 evidence-v2 runtime snapshot</td></tr><tr><td><code>contracts/samples/v2/withdrawal.notice.json</code></td><td>1 份 synthetic control；用独立 notice validator，不放进 snapshot 激活集合</td></tr></tbody></table></div><pre><code>python3 scripts/validate_contracts.py
+python3 scripts/validate_contracts.py --snapshot-dir contracts/samples/v2
+python3 scripts/build_protocol_html.py
+python3 scripts/build_openapi.py --check
+python3 scripts/build_swagger_ui.py --check</code></pre><p>snapshot CLI 只读取所选目录直接包含的 <code>*.snapshot.json</code>，不递归扫描 v2，也不吸入 <code>withdrawal.notice.json</code>。离线协议的 copy / download 读取嵌入内容，不需要外部网络。</p></section><section id="lineage"><div class="sec-head"><span class="idx">10</span><h2>版本谱系与待确认事项</h2></div><div class="timeline"><div class="tl-item"><h4>Rev1 · 初始边界</h4><p>envelope、五个原始 payload、ID 规范、golden samples 与 Part B 溯源。</p></div><div class="tl-item"><h4>Rev2 · 评审修复</h4><p>producer / closed enum、stakeholder×scenario 组合、引用警告、prerequisite 环检测与 maturity 字段约束。</p></div><div class="tl-item"><h4>Rev3 · 运行时收口</h4><p>单一 validator、显式依赖、paired rule tests、recipient feedback、checksum 向量、事务激活与会话冲突。原 <code>wp_boundary_contracts_rev3.html</code> 保留不变。</p></div><div class="tl-item"><h4>Rev4 · 当前文档对齐</h4><p>两个已实现 profile、独立撤回与不可变结果历史；完整 OpenAPI 的 runtime / planned 分界；MS4.1 候选内容、来源与批准限制。</p></div></div><h3>必须独立记录的确认</h3><div class="table-scroll"><table><thead><tr><th>事项</th><th>当前边界</th></tr></thead><tbody><tr><td>evidence-v2 生产切换</td><td>内部实现不等于受影响 WP 批准；须遵守 RFC、迁移演练、实际确认与 release gates</td></tr><tr><td>MS4.1 方法采纳</td><td>candidate catalogue / profile sets 不代表正式采纳；完整来源与 WP2/WP3/WP8 确认待完成</td></tr><tr><td>正式目标 / 成熟度</td><td>候选目标不代替 WP3 正式目标；成熟度量表和 aggregation 均待采纳</td></tr><tr><td>权限与源确认</td><td>case permission、review independence、producer confirmation 与 legal authority 需要可追溯材料，不能由 token、标签或 checksum 推断</td></tr></tbody></table></div></section>
+
+<footer>
+  <div class="k">EDMF · SCAILED WP4</div><div>Rev4 · 2026-12-11 · 源：contracts/ · contract_registry.py · docs/16 · docs/18 · ms41-v03-openapi/</div></footer>
+</div>
+
+<script>
+function switchTab(evt, id){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
+  evt.target.classList.add('active');
+  document.getElementById(id).classList.add('active');
+}
+const D = {"tax": "\u003cb>pf.taxonomy.v1\u003c/b>：WP2 根输入，两个 runtime profile 共用。检查维度、stakeholder、scenario 与 capability vocabulary；candidate MS4.1 画像不自动转换为 taxonomy ID。", "road": "\u003cb>pf.roadmap.v1\u003c/b>：WP3 输入，依赖确切 taxonomy snapshot。nodes、edges、prerequisites 与 datasets 保持既有结构。候选 MS4.1 objective / target 不虚构为正式 WP3 node。", "qs": "\u003cb>pf.questionnaire.v1\u003c/b>：legacy-v1 问卷，依赖 taxonomy。evidence-v2 使用独立 questionnaire.v2；未选中 positive multichoice 项不应解释为显式否定。", "rb": "\u003cb>pf.rulebundle.v1\u003c/b>：legacy-v1 规则，依赖 taxonomy + roadmap。evidence-v2 使用 rulebundle.v2 与三值语义；paired tests 与实际 evaluator 一致。来源状态不构成法律批准。", "fb": "\u003cb>pf.feedback.v1\u003c/b>：三个接收方分别发布的聚合输出；依赖 legacy 的四类输入，不进入 generation。阈值与计数抑制不是匿名性证明；新增 v2 聚合语义须另行约定。", "svc": "\u003cb>评估服务\u003c/b>：按 profile 读取 active generation；session / result 钉扎输入和答案 revision。PostgreSQL 提供事务、历史与 lifecycle，图后端为 inmemory；MS4.1 v3 仍是未实现设计。"};
+function nd(k){ document.getElementById('nodedetail').innerHTML = D[k]; }
+</script>
+</body>
+</html>

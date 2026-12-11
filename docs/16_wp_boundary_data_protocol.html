@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SCAILED Pathfinder — WP Boundary Data Protocol v1.0</title>
+<title>SCAILED Pathfinder — WP Boundary Data Protocol · Rev4</title>
 <style>
 :root { --ivory:#FAF9F5; --paper:#FFF; --slate:#141413; --clay:#D97757; --clay-d:#B85C3E; --oat:#E3DACC; --olive:#788C5D;
  --g100:#F0EEE6; --g200:#E6E3DA; --g300:#D1CFC5; --g500:#87867F; --g700:#3D3D3A;
@@ -19,8 +19,8 @@ section{scroll-margin-top:64px} h2{font-family:var(--serif);font-weight:500;font
 .sec-head .idx{font-family:var(--mono);font-size:13px;color:var(--clay);font-weight:600;width:30px}
 h3{font-size:15.5px;font-weight:650;margin:26px 0 6px} h4{font-size:14px;margin:20px 0 4px}
 p,li{font-size:14.5px} strong{font-weight:650}
-code{font-family:var(--mono);font-size:.88em;background:var(--g100);padding:2px 6px;border-radius:4px}
-pre{background:var(--slate);color:var(--ivory);padding:18px 22px;border-radius:10px;overflow-x:auto;font-size:13px;line-height:1.55} pre code{background:none;padding:0;color:inherit}
+code{font-family:var(--mono);font-size:.88em;background:var(--g100);padding:2px 6px;border-radius:4px;overflow-wrap:anywhere}
+pre{background:var(--slate);color:var(--ivory);padding:18px 22px;border-radius:10px;overflow-x:auto;font-size:13px;line-height:1.55} pre code{background:none;padding:0;color:inherit;overflow-wrap:normal}
 table{width:100%;border-collapse:collapse;font-size:13.5px;margin:14px 0}
 thead th{text-align:left;font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--g500);padding:0 12px 9px 0;border-bottom:1.5px solid var(--g300)}
 tbody td{padding:10px 12px 10px 0;border-bottom:1px solid var(--g200);vertical-align:top}
@@ -55,38 +55,40 @@ section{scroll-margin-top:calc(var(--toc-height,128px) + 16px)}
 @media print{.sample-controls,.sample-actions{display:none!important}.sample-card{break-inside:auto}.sample-card details::details-content{content-visibility:visible}.sample-card details>pre{display:block;max-height:none;overflow:visible;white-space:pre-wrap}.sample-card pre code{white-space:pre-wrap;overflow-wrap:anywhere}}
 </style></head><body><div class="wrap">
 <header class="masthead">
-<div class="eyebrow">PROTOCOL · PBD-1.0 · FREEZE CANDIDATE · SCAILED EU4H PATHFINDER</div>
+<div class="eyebrow">PROTOCOL · REV4 · RUNTIME + CANDIDATE DESIGN · SCAILED EU4H PATHFINDER</div>
 <h1>WP Boundary Data Protocol</h1>
 <table class="meta-table"><tbody>
-<tr><td>Status</td><td><b>Version 1.0 — freeze candidate</b> (Rev3)</td></tr>
-<tr><td>Date</td><td>11 November 2026</td></tr>
-<tr><td>Binding on</td><td>WP2, WP3, WP4, WP8 development teams</td></tr>
-<tr><td>Source of truth</td><td><code>contracts/</code> · validator: <code>scripts/validate_contracts.py</code></td></tr>
+<tr><td>Status</td><td><b>Rev4 — implemented runtime profiles and candidate methodology design</b></td></tr>
+<tr><td>Date</td><td>11 December 2026</td></tr>
+<tr><td>Intended teams</td><td>WP2, WP3, WP4, WP8; affected-WP approval and production semantic-v2 cutover pending</td></tr>
+<tr><td>Source of truth</td><td><code>contracts/</code> (runtime) · <code>docs/design/ms41-v03-openapi/</code> (planned methodology) · validator: <code>scripts/validate_contracts.py</code></td></tr>
 </tbody></table>
-<p style="font-size:16px;color:var(--g700);max-width:780px;margin:20px 0 0">The binding interface between SCAILED Pathfinder work packages WP2, WP3, WP4 and WP8: one snapshot format, five contracts, four validation gates, one validator implementation. Internals stay free; the boundary is the agreement.</p>
+<p style="font-size:16px;color:var(--g700);max-width:780px;margin:20px 0 0">The WP2/WP3/WP4/WP8 boundary: eight registered contract names, two implemented runtime profiles and separate withdrawal control. MS4.1 draft v0.3 remains a planned interface. Validation, source confirmation and method adoption are separate decisions.</p>
 </header>
-<nav class="toc"><a href="#1-purpose-and-scope"><b>01</b> 1. Purpose and scope</a><a href="#2-normative-principles"><b>02</b> 2. Normative principles</a><a href="#3-the-snapshot-format-envelope"><b>03</b> 3. The snapshot format (envelope)</a><a href="#4-id-namespace-and-stability"><b>04</b> 4. ID namespace and stability</a><a href="#5-the-contracts"><b>05</b> 5. The contracts</a><a href="#6-referential-rules-gate-3-in-full"><b>06</b> 6. Referential rules (Gate 3 in full)</a><a href="#7-validation-gates"><b>07</b> 7. Validation gates</a><a href="#8-delivery-and-activation-flow"><b>08</b> 8. Delivery and activation flow</a><a href="#9-runtime-modes-and-production-requirements"><b>09</b> 9. Runtime modes and production requirements</a><a href="#10-versioning-and-change-governance"><b>10</b> 10. Versioning and change governance</a><a href="#11-obligations-per-work-package"><b>11</b> 11. Obligations per work package</a><a href="#12-non-goals"><b>12</b> 12. Non-goals</a><a href="#13-grounding-in-part-b-traceability"><b>13</b> 13. Grounding in Part B (traceability)</a><a href="#14-file-inventory"><b>14</b> 14. File inventory</a><a href="#15-faq-the-five-questions-we-expect"><b>15</b> 15. FAQ (the five questions we expect)</a><a href="#16-complete-json-samples"><b>16</b> 16. Complete JSON samples</a><a href="#17-proposed-semantic-v2-profile-and-withdrawal-control"><b>17</b> 17. Proposed semantic v2 profile and withdrawal control</a></nav>
+<nav class="toc"><a href="#1-purpose-and-scope"><b>01</b> 1. Purpose and scope</a><a href="#2-normative-principles"><b>02</b> 2. Normative principles</a><a href="#3-the-snapshot-format-envelope"><b>03</b> 3. The snapshot format (envelope)</a><a href="#4-id-namespace-and-stability"><b>04</b> 4. ID namespace and stability</a><a href="#5-the-contracts"><b>05</b> 5. The contracts</a><a href="#6-referential-rules-gate-3-in-full"><b>06</b> 6. Referential rules (Gate 3 in full)</a><a href="#7-validation-gates"><b>07</b> 7. Validation gates</a><a href="#8-delivery-and-activation-flow"><b>08</b> 8. Delivery and activation flow</a><a href="#9-runtime-modes-and-production-requirements"><b>09</b> 9. Runtime modes and production requirements</a><a href="#10-versioning-and-change-governance"><b>10</b> 10. Versioning and change governance</a><a href="#11-obligations-per-work-package"><b>11</b> 11. Obligations per work package</a><a href="#12-non-goals"><b>12</b> 12. Non-goals</a><a href="#13-grounding-in-part-b-traceability"><b>13</b> 13. Grounding in Part B (traceability)</a><a href="#14-file-inventory"><b>14</b> 14. File inventory</a><a href="#15-faq-the-five-questions-we-expect"><b>15</b> 15. FAQ (the five questions we expect)</a><a href="#16-complete-json-samples"><b>16</b> 16. Complete JSON samples</a><a href="#17-implemented-semantic-profiles-and-withdrawal-control"><b>17</b> 17. Implemented semantic profiles and withdrawal control</a><a href="#18-ms41-draft-v03--planned-methodology-boundary"><b>18</b> 18. MS4.1 draft v0.3 — planned methodology boundary</a><a href="#19-rev4-editions-and-regeneration"><b>19</b> 19. Rev4 editions and regeneration</a></nav>
 <hr>
 <section id="1-purpose-and-scope"><div class="sec-head"><span class="idx">01</span><h2>1. Purpose and scope</h2></div>
 <p>This protocol fixes the data that crosses the boundaries between the SCAILED Pathfinder work packages WP2 (stakeholder analysis), WP3 (strategic roadmap), WP4 (pathfinder toolkit — the Pathfinder service itself) and WP8 (legal and regulatory alignment). It defines:</p>
 <ol>
 <li>one <strong>snapshot format</strong> (Section 3) used for every cross-WP hand-off;</li>
-<li>five <strong>contracts</strong> (Section 5), one per boundary artefact, each with a JSON Schema, ID vocabulary and referential rules;</li>
+<li>eight registered <strong>contract names</strong> (Section 5): the five original artifact contracts, questionnaire/rulebundle v2, and a separate withdrawal control message;</li>
 <li>four <strong>validation gates</strong> (Section 7) that every delivery must pass before activation;</li>
 <li>the <strong>delivery, activation and version-pinning flow</strong> (Section 8) and the production runtime requirements (Section 9);</li>
 <li>the <strong>governance</strong> for changing any of the above after freeze (Section 10).</li>
 </ol>
+<p>Rev4 distinguishes implementation from adoption. <code>legacy-v1</code> and <code>evidence-v2</code> runtime profiles are implemented; affected-WP approval and production cutover for the latter remain pending (Section 17). The MS4.1 draft v0.3 methodology is a separate <strong>planned</strong> interface, not a new activated snapshot profile (Section 18). Updating this document does not approve partner content, adopt a maturity scale, or register any <code>/v3/methodology/*</code> route.</p>
 <p>It does <strong>not</strong> constrain anything inside a work package. How WP3 stores its roadmap, which language WP8 uses to author rules, or how WP2 interviews stakeholders are all internal concerns. A WP is compliant with this protocol if and only if the snapshot(s) it publishes validate against the contract named for its boundary.</p>
 <p><strong>Why this matters for the project:</strong> Pathfinder's recommendations must be reproducible and traceable (RFQ requirements F07/F08, ADR 0003). That is only possible if the inputs arriving from WP2/WP3/WP8 are content-addressed, versioned artefacts rather than e-mailed documents. This protocol is what turns "the roadmap" into "the roadmap snapshot with a checksum, an ID and a dependency closure".</p>
 </section><section id="2-normative-principles"><div class="sec-head"><span class="idx">02</span><h2>2. Normative principles</h2></div>
 <p>The language of this document is RFC 2119-style: <strong>MUST</strong> (binding), <strong>SHOULD</strong> (strong default, deviations are recorded), <strong>MAY</strong> (optional).</p>
 <ol>
 <li><strong>Freeze the boundary, not the interiors.</strong> Only the artefacts defined here are binding.</li>
-<li><strong>A snapshot is the only delivery vehicle between WPs.</strong> Reports (Part B deliverables D2.1, D3.1, D3.2, D8.x) remain the narrative deliverables; every cross-WP object inside them MUST also exist, in machine-readable form, as a snapshot projection. The <code>manifest.derived_from</code> field binds each projection to its source deliverable.</li>
-<li><strong>Machine-checkable or it did not happen.</strong> The single arbiter of compliance is <code>scripts/validate_contracts.py</code>. A meeting decision that contradicts a failing validator is not a decision.</li>
+<li><strong>Runtime boundary artifacts use registered snapshot envelopes.</strong> Reports (Part B deliverables D2.1, D3.1, D3.2, D8.x) remain narrative deliverables; artifacts consumed through the runtime boundary MUST have a machine-readable snapshot projection. <code>manifest.derived_from</code> binds the projection to its source. Candidate methodology records do not become snapshot contracts without an explicit interface agreement.</li>
+<li><strong>Machine validation and approval are separate.</strong> <code>scripts/validate_contracts.py</code> is the format and executable-behavior release gate. Passing it does not prove producer authenticity, source-owner confirmation, evidence sufficiency, legal authority or methodology adoption; those require their own recorded decisions.</li>
 <li><strong>IDs are forever; labels are free.</strong> See Section 4.</li>
 <li><strong>Dependencies are explicit.</strong> Every snapshot names the exact snapshot IDs it was built against (Section 3.2). "Latest" is never a semantic.</li>
 <li><strong>One validator implementation.</strong> The rules below execute from <code>pathfinder/core/boundary_validation.py</code> in three places: your CI, our CI, and Pathfinder's import path. There is no second dialect.</li>
+<li><strong>Preserve semantics and uncertainty.</strong> An existing v1/v2 result retains its profile, original evidence and input versions. Unknown is not false in <code>evidence-v2</code>; neither runtime profile is silently promoted into an MS4.1 assessment or a comparable M51 baseline.</li>
 </ol>
 </section><section id="3-the-snapshot-format-envelope"><div class="sec-head"><span class="idx">03</span><h2>3. The snapshot format (envelope)</h2></div>
 <p>Every delivery is one JSON document:</p>
@@ -96,9 +98,9 @@ section{scroll-margin-top:calc(var(--toc-height,128px) + 16px)}
   &quot;payload&quot;: { ... }
 }
 </code></pre>
-<p><code>contract</code> MUST be one of the five names in Section 5 (closed enum — unknown or future version strings are rejected, not ignored). Each contract name is bound to exactly one producer work package; a WP8 rule bundle claiming <code>producer_wp: "WP4"</code> is rejected at Gate 1.</p>
+<p><code>contract</code> MUST be registered in <code>pathfinder/core/contract_registry.py</code> and use the envelope selected by that registration. Unknown contract names and unsupported majors are rejected, not ignored. <code>envelope.schema.json</code> covers the five original v1 names; <code>envelope.v2.schema.json</code> adds the registered v2 payloads and withdrawal control. Runtime artifact contracts have a fixed producer binding; a WP8 rule bundle claiming <code>producer_wp: "WP4"</code> is rejected. A withdrawal notice is issued for targets owned by its stated producer and follows the separate checks in Section 17.</p>
 <h3>3.1 Manifest fields</h3>
-<p>The manifest is identical across all contracts. Required fields:</p>
+<p>The registered envelope schemas share these required manifest fields; permitted dependency names and payload bindings differ by envelope/profile. <code>contract_version</code> follows the payload contract major, not the envelope filename: <code>pf.withdrawal.v1</code> uses envelope v2 but retains major 1. Required fields:</p>
 <div class="protocol-table" tabindex="0" role="region" aria-label="Protocol table; scroll horizontally if needed"><table>
 <thead>
 <tr>
@@ -111,7 +113,7 @@ section{scroll-margin-top:calc(var(--toc-height,128px) + 16px)}
 <tr>
 <td><code>contract_version</code></td>
 <td>semver string</td>
-<td>version of the contract <strong>at emission time</strong> (<code>1.0.0</code>)</td>
+<td>version of the contract <strong>at emission time</strong>; major MUST match the registered name (<code>1.0.0</code> or <code>2.0.0</code>)</td>
 </tr>
 <tr>
 <td><code>snapshot_id</code></td>
@@ -161,7 +163,7 @@ section{scroll-margin-top:calc(var(--toc-height,128px) + 16px)}
 <tbody>
 <tr>
 <td><code>supersedes</code></td>
-<td><code>snapshot_id</code> of the previous delivery this replaces; self-reference rejected. The newest link of a supersedes chain is the <strong>active</strong> snapshot</td>
+<td><code>snapshot_id</code> of the previous delivery this replaces; self-reference rejected. This records lineage; activation still requires an explicit complete generation and a profile-specific active pointer</td>
 </tr>
 <tr>
 <td><code>migration_notes</code></td>
@@ -200,13 +202,26 @@ section{scroll-margin-top:calc(var(--toc-height,128px) + 16px)}
 <td><code>pf.feedback.v1</code></td>
 <td>taxonomy, questionnaire, roadmap, rule bundle</td>
 </tr>
+<tr>
+<td><code>pf.questionnaire.v2</code></td>
+<td>taxonomy v1</td>
+</tr>
+<tr>
+<td><code>pf.rulebundle.v2</code></td>
+<td>taxonomy v1, roadmap v1</td>
+</tr>
+<tr>
+<td><code>pf.withdrawal.v1</code></td>
+<td>none; separate control message, never a generation input</td>
+</tr>
 </tbody>
 </table></div>
 <p>Every referenced snapshot MUST exist in the same validation set, MUST carry the stated contract name, and the closure MUST resolve transitively with consistent IDs. Consequences you can rely on:</p>
 <ul>
 <li>validating a feedback window from Q4 2026 does not require today's taxonomy — you ship the taxonomy snapshot of that period and the set validates;</li>
 <li>an activation is a <strong>generation</strong>: the complete, dependency-closed set of snapshots Pathfinder runs against;</li>
-<li>a <code>dependencies</code> entry pointing at a snapshot that is not the active head of its supersedes chain is legal (historical validation) but Pathfinder only ever activates complete current generations.</li>
+<li>references resolve against the exact dependency IDs in the supplied set, including historical versions; validation does not replace them with a latest snapshot;</li>
+<li>activation accepts exactly one compatible runtime profile: taxonomy v1 + roadmap v1 + questionnaire/rulebundle v1 <strong>or</strong> questionnaire/rulebundle v2. Feedback and withdrawal control are excluded from activation, and v1/v2 questionnaire or rulebundle majors cannot be mixed in one generation.</li>
 </ul>
 <h3>3.3 Checksum definition</h3>
 <p><code>items_checksum = "sha256:" + SHA256( NFC( json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False) ).encode("utf-8") )</code></p>
@@ -226,9 +241,61 @@ section{scroll-margin-top:calc(var(--toc-height,128px) + 16px)}
 <li>Labels, descriptions and metadata may change at constant ID; identity never changes. <strong>A semantic change at the same ID is a breaking change</strong> requiring <code>migration_notes</code>.</li>
 <li>Split = new IDs + tombstone on the old. Merge = retire one, keep one, record the retired ID in <code>metadata.id_aliases</code>.</li>
 </ol>
-<p>Fields named <code>*_type</code>, <code>applicable_*</code>, <code>applies_to</code> accept either such an ID or the wildcard <code>"all"</code>. Fields <code>prerequisites</code>, <code>compliance_refs</code>, <code>dataset_refs</code> are ID-only — a wildcard there is meaningless and rejected.</p>
+<p>Stakeholder applicability lists such as <code>stakeholder_types</code>, <code>applicable_stakeholder_types</code> and <code>applies_to</code> accept the relevant ID or the wildcard <code>"all"</code> where their payload schema permits it. Other <code>*_type</code> fields may be closed enums; the name is not a wildcard rule. Fields <code>prerequisites</code>, <code>compliance_refs</code>, <code>dataset_refs</code> are ID-only — a wildcard there is meaningless and rejected.</p>
 </section><section id="5-the-contracts"><div class="sec-head"><span class="idx">05</span><h2>5. The contracts</h2></div>
 <p>Field tables list <code>name: type [* = required]</code>. <code>ref</code> = ID pattern from the contract's <code>$defs</code>.</p>
+<div class="protocol-table" tabindex="0" role="region" aria-label="Protocol table; scroll horizontally if needed"><table>
+<thead>
+<tr>
+<th>Registered contract</th>
+<th>Producer</th>
+<th>Purpose / schema</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pf.taxonomy.v1</code></td>
+<td>WP2</td>
+<td>shared runtime input; <code>wp2-taxonomy.schema.json</code></td>
+</tr>
+<tr>
+<td><code>pf.roadmap.v1</code></td>
+<td>WP3</td>
+<td>shared runtime input; <code>wp3-roadmap.schema.json</code></td>
+</tr>
+<tr>
+<td><code>pf.questionnaire.v1</code></td>
+<td>WP4</td>
+<td><code>legacy-v1</code> input; <code>wp4-questionnaire.schema.json</code></td>
+</tr>
+<tr>
+<td><code>pf.rulebundle.v1</code></td>
+<td>WP8</td>
+<td><code>legacy-v1</code> input; <code>wp8-rulebundle.schema.json</code></td>
+</tr>
+<tr>
+<td><code>pf.feedback.v1</code></td>
+<td>WP4</td>
+<td>recipient-scoped aggregate output; not activated; <code>wp4-feedback.schema.json</code></td>
+</tr>
+<tr>
+<td><code>pf.questionnaire.v2</code></td>
+<td>WP4</td>
+<td><code>evidence-v2</code> input; <code>wp4-questionnaire.v2.schema.json</code></td>
+</tr>
+<tr>
+<td><code>pf.rulebundle.v2</code></td>
+<td>WP8</td>
+<td><code>evidence-v2</code> input; <code>wp8-rulebundle.v2.schema.json</code></td>
+</tr>
+<tr>
+<td><code>pf.withdrawal.v1</code></td>
+<td>producing WP of the exact targets</td>
+<td>attested control message; not activated; <code>withdrawal.schema.json</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Sections 5.1–5.5 retain the original v1 payload descriptions. Their 1..5 maturity fields are legacy runtime fields, not an adopted MS4.1 maturity policy.</p>
 <h3>5.1 <code>pf.taxonomy.v1</code> — WP2 → everyone</h3>
 <a class="sample-jump" href="#sample-wp2-taxonomy">View complete JSON sample</a>
 <p>Source: Part B T2.1, D2.1 (M06); positioning axes from WP4/MS4.1. Producer owner: WP2. The root of every dependency closure.</p>
@@ -436,7 +503,7 @@ section{scroll-margin-top:calc(var(--toc-height,128px) + 16px)}
 <li><code>maturity_dimension</code>: taxonomy <code>dimension_id</code> (or null). When set on a numeric question, the scale <strong>MUST be 1..5</strong> (integer maturity, RFQ §3.2).</li>
 <li><code>state_field</code>: capabilities | missing_capabilities | regulatory_flags — which StakeholderState list the answer feeds.</li>
 <li><code>capability_maps_to</code>: maps answer options to <code>capability_vocabulary</code> tokens.</li>
-<li><code>visible_if</code>: conditional visibility using the same boolean-tree grammar as rule conditions (Section 5.4).</li>
+<li><code>visible_if</code>: present in the payload schema, but conditional visibility is not implemented by the runtime; the referential gate rejects a non-null value. Do not deliver a questionnaire that relies on it.</li>
 </ul>
 <h3>5.4 <code>pf.rulebundle.v1</code> — WP8 → Pathfinder</h3>
 <a class="sample-jump" href="#sample-wp8-rulebundle">View complete JSON sample</a>
@@ -549,6 +616,12 @@ section{scroll-margin-top:calc(var(--toc-height,128px) + 16px)}
 <li><strong>rate fields are prohibited</strong> — any numeric key ending in <code>rate</code> fails ("rates require a separate disclosure review"). Report counts; ratios can leak.</li>
 </ul>
 <p>The threshold is a floor, <strong>not</strong> a substitute for a disclosure review of your own dataset.</p>
+<h3>5.6 <code>pf.questionnaire.v2</code> — evidence-aware questionnaire</h3>
+<p>The registered schema is <a href="../contracts/wp4-questionnaire.v2.schema.json">wp4-questionnaire.v2.schema.json</a>. It shares taxonomy v1, requires major-2 <code>contract_version</code> and nonempty migration notes, and is activated only with a compatible v2 rule bundle. Capability questions can record explicit <code>yes</code>, <code>no</code> and <code>unknown</code> findings with answer/evidence provenance. An omitted positive multichoice option is not a negative finding. See Section 17 for implementation and approval boundaries.</p>
+<h3>5.7 <code>pf.rulebundle.v2</code> — three-valued rule evaluation</h3>
+<p>The registered schema is <a href="../contracts/wp8-rulebundle.v2.schema.json">wp8-rulebundle.v2.schema.json</a>. Dependencies remain taxonomy v1 and roadmap v1. Conditions preserve unknown through AND/OR/NOT; bundled tests and live evaluation use the same <code>evidence-v2</code> semantics. A verified-looking payload field does not confer legal authority or source-owner approval.</p>
+<h3>5.8 <code>pf.withdrawal.v1</code> — attested withdrawal control</h3>
+<p>The registered schema is <a href="../contracts/withdrawal.schema.json">withdrawal.schema.json</a>, wrapped with <code>envelope.v2.schema.json</code>. It targets exact producer/contract/snapshot identities and records a reason plus <code>source_confirmation</code>. It is not accepted by snapshot validation/activation as a runtime input. <code>POST /v2/admin/withdrawals</code> has a separate administrative intake and attestation requirement; a checksum is not a producer signature. Historical results remain identifiable while their current validity changes (Section 17).</p>
 </section><section id="6-referential-rules-gate-3-in-full"><div class="sec-head"><span class="idx">06</span><h2>6. Referential rules (Gate 3 in full)</h2></div>
 <div class="protocol-table" tabindex="0" role="region" aria-label="Protocol table; scroll horizontally if needed"><table>
 <thead>
@@ -571,12 +644,12 @@ section{scroll-margin-top:calc(var(--toc-height,128px) + 16px)}
 </tr>
 <tr>
 <td>R3</td>
-<td all><code>node.stakeholder_types</code> ∈ taxonomy IDs ∪</td>
+<td all="all"><code>node.stakeholder_types</code> ∈ taxonomy IDs ∪</td>
 <td>roadmap × taxonomy</td>
 </tr>
 <tr>
 <td>R4</td>
-<td all><code>scenario.applicable_stakeholder_types</code> ∈ taxonomy IDs ∪</td>
+<td all="all"><code>scenario.applicable_stakeholder_types</code> ∈ taxonomy IDs ∪</td>
 <td>taxonomy</td>
 </tr>
 <tr>
@@ -586,7 +659,7 @@ section{scroll-margin-top:calc(var(--toc-height,128px) + 16px)}
 </tr>
 <tr>
 <td>R6</td>
-<td all>Rule <code>applies_to</code> ∈ taxonomy IDs ∪</td>
+<td all="all">Rule <code>applies_to</code> ∈ taxonomy IDs ∪</td>
 <td>rulebundle × taxonomy</td>
 </tr>
 <tr>
@@ -616,8 +689,8 @@ section{scroll-margin-top:calc(var(--toc-height,128px) + 16px)}
 </tr>
 <tr>
 <td>R12</td>
-<td><code>maturity_level</code> ∈ 1..5 integers everywhere</td>
-<td>all</td>
+<td>legacy runtime <code>maturity_level</code> ∈ 1..5 integers; this does not define an MS4.1 maturity scale</td>
+<td>roadmap / legacy maturity fields</td>
 </tr>
 <tr>
 <td>R13</td>
@@ -626,7 +699,7 @@ section{scroll-margin-top:calc(var(--toc-height,128px) + 16px)}
 </tr>
 </tbody>
 </table></div>
-<p>When a check targets the "active" set (e.g. R3 against taxonomy), the validator uses the head(s) of each supersedes chain. Cross-set references to <strong>superseded</strong> snapshots fail — that is the point of R13.</p>
+<p>Cross-document checks use the exact dependencies named by each snapshot. A dependency on a historical snapshot is valid when that exact contract/UUID and its consistent closure are supplied. R13 rejects missing, misnamed or conflicting dependencies; it does not silently substitute the newest version. Runtime activation and lifecycle validity add separate checks beyond this validation set.</p>
 </section><section id="7-validation-gates"><div class="sec-head"><span class="idx">07</span><h2>7. Validation gates</h2></div>
 <div class="protocol-table" tabindex="0" role="region" aria-label="Protocol table; scroll horizontally if needed"><table>
 <thead>
@@ -663,20 +736,24 @@ section{scroll-margin-top:calc(var(--toc-height,128px) + 16px)}
 <pre><code class="language-sh"># validate the golden samples (what CI runs on every schema/sample change)
 python3 scripts/validate_contracts.py
 
+# validate the separate evidence-v2 runtime sample set
+python3 scripts/validate_contracts.py --snapshot-dir contracts/samples/v2
+
 # validate a delivery: directory must contain the snapshot plus its full dependency closure
 python3 scripts/validate_contracts.py --snapshot-dir path/to/delivery
 
 # non-zero exit + exact field-path error messages; this exit code is your release gate
 </code></pre>
-<p>The validator never activates anything — it only judges. Activation is Pathfinder's (Section 8).</p>
+<p>The CLI reads <code>*.snapshot.json</code> directly in the selected directory; it does not recurse into v2 samples or import <code>withdrawal.notice.json</code>. The separate control example is checked by <code>validate_withdrawal_notice</code>, not <code>validate_documents</code>. The validator never activates anything — it only judges. Activation is Pathfinder's (Section 8).</p>
 </section><section id="8-delivery-and-activation-flow"><div class="sec-head"><span class="idx">08</span><h2>8. Delivery and activation flow</h2></div>
 <ol>
 <li><strong>Produce.</strong> You emit <code>*.snapshot.json</code> into your release channel — git tag, artefact store, or the shared consortium folder <code>/snapshots/&lt;contract&gt;/</code>. Content-addressed storage recommended (checksum = filename is fine).</li>
 <li><strong>Self-validate.</strong> Your CI runs the delivery mode above on every emission. Our CI replays it. Identical code, so identical verdicts.</li>
 <li><strong>Hand over.</strong> The validating snapshot set is the handover. No secondary PDF/e-mail format is normative; the narrative Part B deliverable carries <code>derived_from</code> links, not replacements.</li>
-<li><strong>Activate.</strong> An administrator submits the complete generation to <code>POST /v1/admin/import</code> (<code>{"snapshots": [...]}</code>). Pathfinder builds and validates the generation, then — in PostgreSQL mode — commits snapshot identities, the immutable generation record, the active pointer and an audit event <strong>in one transaction</strong>. Legacy per-WP import endpoints are disabled in that mode.</li>
+<li><strong>Activate.</strong> An administrator submits the complete compatible generation to <code>POST /v1/admin/import</code> or <code>POST /v2/admin/import</code> (<code>{"snapshots": [...]}</code>). Both technical import routes recognize registered runtime profiles; the route version does not convert the payload's semantics. Pathfinder builds and validates the generation, then — in PostgreSQL mode — commits snapshot identities, the immutable generation record, the profile-specific active pointer and an audit event <strong>in one transaction</strong>. Legacy per-WP import endpoints are disabled in that mode. Production <code>evidence-v2</code> writes additionally require recorded semantic approval.</li>
 <li><strong>Pin.</strong> Every assessment session created after activation pins the exact snapshot IDs <strong>and the UTC evaluation date</strong> it ran against. Later activations never mutate an existing session's questionnaire, roadmap or rules (RFQ F07/F08 reproducibility).</li>
 <li><strong>Effective dates.</strong> At evaluation time, rules outside <code>effective_from</code>/<code>effective_until</code> are excluded and the affected recommendation carries the <code>unverified</code> regulatory state. Provisional rules, unresolved <code>compliance_refs</code>, <code>forthcoming</code> instruments and missing references likewise render unverified; an otherwise-ready result is marked <code>degraded</code>, and a blocked result stays <code>blocked</code> while exposing unverified separately.</li>
+<li><strong>Result and lifecycle.</strong> A generated result binds the answer revision, exact input set, profile and semantics version. Read a selected historical result without replacing its answers with current ones; observe withdrawal/current validity separately. A new answer revision or later source withdrawal does not rewrite the original result. Section 17 lists the typed conflict and unavailable responses.</li>
 </ol>
 </section><section id="9-runtime-modes-and-production-requirements"><div class="sec-head"><span class="idx">09</span><h2>9. Runtime modes and production requirements</h2></div>
 <div class="protocol-table" tabindex="0" role="region" aria-label="Protocol table; scroll horizontally if needed"><table>
@@ -696,7 +773,7 @@ python3 scripts/validate_contracts.py --snapshot-dir path/to/delivery
 <tr>
 <td>Storage</td>
 <td>process memory, lost on restart</td>
-<td>immutable snapshot + generation tables; single active-pointer row</td>
+<td>immutable snapshot + generation/result history; active pointer per runtime profile</td>
 </tr>
 <tr>
 <td>Activation</td>
@@ -705,7 +782,7 @@ python3 scripts/validate_contracts.py --snapshot-dir path/to/delivery
 </tr>
 <tr>
 <td>Concurrency</td>
-<td>—</td>
+<td>in-process revision/lock checks</td>
 <td>sessions carry an optimistic <code>revision</code>; conflicting writes get a conflict response, never a silent overwrite</td>
 </tr>
 <tr>
@@ -725,14 +802,14 @@ python3 scripts/validate_contracts.py --snapshot-dir path/to/delivery
 </tr>
 </tbody>
 </table></div>
-<p>Production data path: WP snapshot → validated generation → PostgreSQL (authoritative) → workers read the active pointer → assessments pinned per session. Mock upstream services are used only when no store is configured (development).</p>
+<p>Production data path: WP snapshot → validated compatible generation → PostgreSQL (authoritative) → workers read the profile-specific active pointer → assessments/results pinned to exact inputs and revisions. The graph backend is <code>InMemoryRoadmapGraph</code> (<code>graph_backend: inmemory</code>); PostgreSQL supplies durable boundary/lifecycle storage, not an AGE graph requirement. The legacy WP2/WP3-derived readiness flow without submitted answers is demo-only; it does not provide production evidence-v2 or MS4.1 approval.</p>
 </section><section id="10-versioning-and-change-governance"><div class="sec-head"><span class="idx">10</span><h2>10. Versioning and change governance</h2></div>
 <ul>
-<li><strong>Additive change</strong> (new optional field, new enum member where absence-safe): bump <code>contract_version</code> minor. Old consumers still validate new snapshots; declare nothing else.</li>
-<li><strong>Breaking change</strong> (renamed/removed field, changed semantics, tightened pattern): publish <code>pf.&lt;name&gt;.v2</code> — a new closed-enum entry via RFC, with <code>migration_notes</code> mandatory in the manifest of v2 snapshots and an <strong>overlap window</strong> during which both versions are accepted. Golden samples of v1 run against the v2 schema during the window as a CI job (the enum makes "unknown contract passes silently" impossible).</li>
+<li><strong>Additive change</strong> (new optional field, new enum member where absence-safe): propose a minor <code>contract_version</code> change and update schemas, consumers and fixtures through RFC. Closed enums and <code>additionalProperties: false</code> mean compatibility must be demonstrated; an old validator is not assumed to accept a new field.</li>
+<li><strong>Breaking change</strong> (renamed/removed field, changed semantics, tightened pattern): publish a separately registered <code>pf.&lt;name&gt;.vN</code> via RFC, with nonempty <code>migration_notes</code> for a new major and an agreed <strong>overlap window</strong>. Validate v1 and v2 fixtures against their own schemas/profiles and preserve original results. The implemented questionnaire/rulebundle v2 profile is described in Section 17; mixed majors in one activation are rejected.</li>
 <li><strong>Content updates</strong> (new roadmap node, corrected rule) are <em>not</em> version changes — they are new snapshots with <code>supersedes</code>. D3.2 (M36) is a roadmap content version, not a format change.</li>
 <li><strong>RFC procedure:</strong> a markdown PR touching <code>contracts/</code> proposing schema diff + migration note + updated golden samples. Approval = sign-off of the producer owner <strong>and</strong> the consumer owner(s) (Section 11). Disagreement escalates to the WP4 lead at the next consortium call. The <code>contracts/</code> tree is the single source of truth; generated adapters/schemas elsewhere MUST be derived from it.</li>
-<li><strong>Freeze schedule:</strong> draft at kick-off → schema baseline frozen at <strong>M1</strong> → content snapshots flowing from <strong>M3</strong> → after freeze, schema change only via RFC.</li>
+<li><strong>Planning baseline:</strong> draft at kick-off → proposed schema baseline at <strong>M1</strong> → proposed content flow from <strong>M3</strong>. These milestones do not establish that producer sign-off or production semantic-v2 cutover has occurred; record actual approval separately. After an agreed freeze, schema change is by RFC.</li>
 </ul>
 </section><section id="11-obligations-per-work-package"><div class="sec-head"><span class="idx">11</span><h2>11. Obligations per work package</h2></div>
 <div class="protocol-table" tabindex="0" role="region" aria-label="Protocol table; scroll horizontally if needed"><table>
@@ -755,7 +832,7 @@ python3 scripts/validate_contracts.py --snapshot-dir path/to/delivery
 <td>WP3</td>
 <td>roadmap exporter (D3.1 catalogue + nodes/edges)</td>
 <td>D3.1 (M12), WP3/MS3.1 (M16)</td>
-<td>stable node IDs, prerequisite/edge closure, seven dataset attributes; a ~300-line emitter is the expected effort ceiling</td>
+<td>stable node IDs, prerequisite/edge closure, seven dataset attributes; producer-owned export with validated dependencies</td>
 </tr>
 <tr>
 <td>WP4</td>
@@ -778,7 +855,8 @@ python3 scripts/validate_contracts.py --snapshot-dir path/to/delivery
 <li>No central data lake; the active generation lives inside Pathfinder's boundary store.</li>
 <li>No multilingual contracts in v1 (English slugs + labels; <code>metadata</code> is reserved so locale maps can arrive without contract change).</li>
 <li>No cross-language checksum claim beyond the three published vectors.</li>
-<li>No producer authentication in the envelope (channel-level control; signing is a v2 discussion).</li>
+<li>No producer signature in either registered envelope; channel authorization and attested withdrawal intake do not turn a checksum into authentication. Signing would require a separate protocol decision.</li>
+<li>No activation or execution of the MS4.1 draft methodology by this protocol revision. Its <code>/v3/methodology/*</code> records are design-only and are not accepted as arbitrary <code>SnapshotEnvelope</code> payloads.</li>
 <li>WP5/WP6/WP7 interactions (pilot scenarios, validation data, lessons learnt) are delivered through T4.2/T4.3 validation reporting, not through contracts; they become boundary contracts only by RFC if a machine consumer emerges in Pathfinder.</li>
 </ul>
 </section><section id="13-grounding-in-part-b-traceability"><div class="sec-head"><span class="idx">13</span><h2>13. Grounding in Part B (traceability)</h2></div>
@@ -816,6 +894,7 @@ python3 scripts/validate_contracts.py --snapshot-dir path/to/delivery
 </section><section id="14-file-inventory"><div class="sec-head"><span class="idx">14</span><h2>14. File inventory</h2></div>
 <pre><code class="language-text">contracts/
   envelope.schema.json              manifest + closed contract enum + producer bindings
+  envelope.v2.schema.json           registered v2 payload and withdrawal bindings
   ids.md                            ID rules (Section 4, normative copy)
   checksum-vectors.json             Gate-2 conformance vectors
   wp2-taxonomy.schema.json          pf.taxonomy.v1
@@ -823,7 +902,13 @@ python3 scripts/validate_contracts.py --snapshot-dir path/to/delivery
   wp4-questionnaire.schema.json     pf.questionnaire.v1
   wp8-rulebundle.schema.json        pf.rulebundle.v1
   wp4-feedback.schema.json          pf.feedback.v1 (recipient-scoped)
-  samples/*.snapshot.json           7 golden samples = fixtures + documentation + CI input
+  wp4-questionnaire.v2.schema.json  pf.questionnaire.v2
+  wp8-rulebundle.v2.schema.json     pf.rulebundle.v2
+  withdrawal.schema.json           pf.withdrawal.v1 (separate control)
+  samples/*.snapshot.json           7 legacy snapshots (one validator set)
+  samples/v2/*.snapshot.json        4 evidence-v2 snapshots (separate validator set)
+  samples/v2/withdrawal.notice.json 1 synthetic attested control example
+pathfinder/core/contract_registry.py registered contracts and compatible runtime profiles
 pathfinder/core/boundary_validation.py   the four gates (single implementation)
 pathfinder/core/boundary_runtime.py      generation assembly from validated snapshots
 pathfinder/adapters/boundary.py          boundary → runtime question mapping
@@ -832,6 +917,10 @@ scripts/validate_contracts.py        thin CLI shim over the gates
 scripts/migrate_boundary_storage.py  idempotent production migration
 docs/15_wp_boundary_contracts.md     design rationale (why each rule exists)
 docs/reviews/16_…                    xiaolong review + P0 fix log (lineage)
+docs/18_pathfinder_openapi.{json,yaml} complete runtime + planned methodology design
+docs/18_pathfinder_swagger.html     read-only offline view of the same complete design
+docs/design/ms41-v03-openapi/        catalogue, overlay, constructed examples, source index
+docs/wp_boundary_contracts_rev4.html Chinese overview of this revision (rev3 preserved)
 </code></pre>
 </section><section id="15-faq-the-five-questions-we-expect"><div class="sec-head"><span class="idx">15</span><h2>15. FAQ (the five questions we expect)</h2></div>
 <p><strong>Q: We keep our roadmap in Notion/Excel. Compliant?</strong> A: Yes — export to <code>pf.roadmap.v1</code> via a small emitter. Only the snapshot is binding.</p>
@@ -840,7 +929,7 @@ docs/reviews/16_…                    xiaolong review + P0 fix log (lineage)
 <p><strong>Q: Our legal text lands after M12.</strong> A: Expected. Emit v0 with <code>provisional</code> status and <code>forthcoming</code> instruments; Pathfinder renders unverified honestly. Update via <code>supersedes</code> when in force.</p>
 <p><strong>Q: Why can't our feedback include "abandonment rate"?</strong> A: Rates over small cohorts are re-identification vectors. Publish the two counts and let each recipient compute ratios under its own review.</p>
 </section><section id="16-complete-json-samples"><div class="sec-head"><span class="idx">16</span><h2>16. Complete JSON samples</h2></div>
-<p>The HTML edition embeds the full JSON files from <code>contracts/samples/</code>, including each snapshot's <code>contract</code>, <code>manifest</code> and <code>payload</code>. These are the same golden samples used by the validator; they are illustrative fixtures, not approved partner deliveries or verified legal guidance.</p>
+<p>The HTML edition embeds all 12 JSON files from <code>contracts/samples/</code>: 7 legacy runtime/feedback snapshots, 4 evidence-v2 runtime snapshots and 1 separate withdrawal control example. Each retains its <code>contract</code>, <code>manifest</code> and <code>payload</code>. The two snapshot sets are validated separately; the control notice uses its own validator. These are illustrative fixtures, not approved partner deliveries, actual source-owner confirmation or verified legal guidance.</p>
 <p>Expand a sample to read its JSON, or copy or download the complete file. All sample contents are embedded in the HTML, so viewing, copying and downloading work offline. The source JSON files remain authoritative; running <code>python3 scripts/build_protocol_html.py</code> refreshes the embedded copies.</p>
 <h3>16.1 Source files</h3>
 <ul>
@@ -851,6 +940,11 @@ docs/reviews/16_…                    xiaolong review + P0 fix log (lineage)
 <li><a href="../contracts/samples/wp4-feedback-wp2.snapshot.json">WP4 feedback to WP2</a></li>
 <li><a href="../contracts/samples/wp4-feedback.snapshot.json">WP4 feedback to WP3</a></li>
 <li><a href="../contracts/samples/wp4-feedback-wp8.snapshot.json">WP4 feedback to WP8</a></li>
+<li><a href="../contracts/samples/v2/wp2-taxonomy.snapshot.json">Evidence-v2 taxonomy</a></li>
+<li><a href="../contracts/samples/v2/wp3-roadmap.snapshot.json">Evidence-v2 roadmap</a></li>
+<li><a href="../contracts/samples/v2/wp4-questionnaire.snapshot.json">Evidence questionnaire v2</a></li>
+<li><a href="../contracts/samples/v2/wp8-rulebundle.snapshot.json">Three-valued rule bundle v2</a></li>
+<li><a href="../contracts/samples/v2/withdrawal.notice.json">Withdrawal control example (separate intake)</a></li>
 </ul>
 <h3>16.2 Embedded JSON</h3>
 <ul class="sample-index"><li><a href="#sample-v2-wp2-taxonomy">v2/wp2-taxonomy.snapshot.json</a></li><li><a href="#sample-wp2-taxonomy">wp2-taxonomy.snapshot.json</a></li><li><a href="#sample-v2-wp3-roadmap">v2/wp3-roadmap.snapshot.json</a></li><li><a href="#sample-wp3-roadmap">wp3-roadmap.snapshot.json</a></li><li><a href="#sample-wp4-questionnaire">wp4-questionnaire.snapshot.json</a></li><li><a href="#sample-wp8-rulebundle">wp8-rulebundle.snapshot.json</a></li><li><a href="#sample-wp4-feedback-wp2">wp4-feedback-wp2.snapshot.json</a></li><li><a href="#sample-wp4-feedback">wp4-feedback.snapshot.json</a></li><li><a href="#sample-wp4-feedback-wp8">wp4-feedback-wp8.snapshot.json</a></li><li><a href="#sample-v2-wp4-questionnaire">v2/wp4-questionnaire.snapshot.json</a></li><li><a href="#sample-v2-wp8-rulebundle">v2/wp8-rulebundle.snapshot.json</a></li><li><a href="#sample-v2-withdrawal.notice.json">v2/withdrawal.notice.json</a></li></ul><div class="sample-controls" hidden><button type="button" class="sample-button" data-samples-expand="true">Expand all JSON</button><button type="button" class="sample-button" data-samples-expand="false">Collapse all JSON</button><span class="sample-count">12 complete JSON files (runtime snapshots and separate control examples)</span></div><article class="sample-card" id="sample-v2-wp2-taxonomy" data-filename="wp2-taxonomy.snapshot.json"><h3>Stakeholder taxonomy</h3><p class="sample-file"><code>v2/wp2-taxonomy.snapshot.json</code></p><p class="sample-meta"><strong>WP2</strong> · <code>pf.taxonomy.v1</code></p><p class="sample-meta">Snapshot: <code>136c7555-45e3-40dc-a9ac-6749cc516ef3</code></p><div class="sample-actions" hidden><button type="button" class="sample-button" data-copy-sample aria-label="Copy wp2-taxonomy.snapshot.json">Copy JSON</button><button type="button" class="sample-button" data-download-sample aria-label="Download wp2-taxonomy.snapshot.json">Download JSON</button><span class="sample-status" role="status" aria-live="polite"></span></div><details open><summary>Show complete JSON · 5,186 bytes</summary><pre tabindex="0" aria-label="wp2-taxonomy.snapshot.json JSON"><code class="language-json" data-sample-code>{
@@ -2511,10 +2605,7 @@ docs/reviews/16_…                    xiaolong review + P0 fix log (lineage)
   }
 }
 </code></pre></details></article>
-
-<hr />
-<p><em>End of protocol. Deviations, errata and extensions: RFC against <code>contracts/</code>, per Section 10.</em></p>
-</section><section id="17-proposed-semantic-v2-profile-and-withdrawal-control"><div class="sec-head"><span class="idx">17</span><h2>17. Proposed semantic v2 profile and withdrawal control</h2></div>
+</section><section id="17-implemented-semantic-profiles-and-withdrawal-control"><div class="sec-head"><span class="idx">17</span><h2>17. Implemented semantic profiles and withdrawal control</h2></div>
 <p>Status: internally implemented with synthetic examples; affected-WP approval and production cutover remain pending in <a href="rfcs/pathfinder-semantic-v2.md">the RFC</a>. The versioning obligations in section 10 still apply.</p>
 <div class="protocol-table" tabindex="0" role="region" aria-label="Protocol table; scroll horizontally if needed"><table>
 <thead>
@@ -2544,7 +2635,7 @@ docs/reviews/16_…                    xiaolong review + P0 fix log (lineage)
 </table></div>
 <p>A v2 capability question uses <code>capability_id</code>, <code>single_choice</code> and the options <code>yes</code>, <code>no</code>, <code>unknown</code>. Positive multichoice omission remains unknown; explicit negative answers alone create absent findings. Each finding retains its answer IDs, evidence references, source and verification status. Self-report remains unverified when completeness is 1.</p>
 <p>Rule AND/OR/NOT preserve unknown. A blocking unknown yields <code>degraded</code> plus <code>conditional_direction</code> and <code>missing_information</code>; known blockers take precedence. Missing information does not execute an action, and irrelevant unknown branches do not become required tasks. Paired import tests and live evaluation use the same profile.</p>
-<p>Runtime deliveries live under <code>contracts/samples/v2/*.snapshot.json</code>; <code>contracts/samples/v2/withdrawal.notice.json</code> is the separate synthetic control example. The embedded samples below retain their relative paths so old and new majors remain distinguishable. These examples do not constitute source-owner confirmation.</p>
+<p>Runtime examples live under <code>contracts/samples/v2/*.snapshot.json</code>; <code>contracts/samples/v2/withdrawal.notice.json</code> is the separate synthetic control example. The embedded samples in Section 16 retain their relative paths so old and new majors remain distinguishable. These examples do not constitute source-owner confirmation.</p>
 <p>The same complete runtime batch can be submitted to <code>/v2/admin/import</code>; the existing technical import endpoint also understands registered profiles. <code>POST /v2/admin/withdrawals</code> requires administrator authorization and an attestation that the source owner's confirmation material was checked. The notice records a material checksum/reference and a checksum of exact targets. Producer labels and checksums alone do not authenticate the source.</p>
 <p>Results bind <code>result_id</code>, <code>answer_revision</code>, original answers/findings, actual <code>input_set</code>, profile, semantics version and evaluation date. <code>content_hash</code> describes deterministic output; result identity and <code>current_validity.lifecycle_revision</code> are separate metadata. Changing answers invalidates the current result reference, while explicit historical reads keep original evidence. v2 report reads never implicitly recompute, including for legacy sessions. The v2 assessment response exposes <code>result_history</code> IDs. A migrated unbound result returns its original output with <code>readiness_snapshot: null</code> and unavailable original answer evidence, labelled as historical.</p>
 <div class="protocol-table" tabindex="0" role="region" aria-label="Protocol table; scroll horizontally if needed"><table>
@@ -2590,6 +2681,109 @@ docs/reviews/16_…                    xiaolong review + P0 fix log (lineage)
 </tbody>
 </table></div>
 <p>JSON, HTML, React and FHIR use one selected result and one validity observation. FHIR resources bind the result and answer revision; historical QuestionnaireResponse answers are not replaced by current answers. See the <a href="runbooks/pathfinder-semantic-cutover.md">runbook</a> for the exact R4 status policy, migration rehearsal, local acceptance evidence and release gates. The existing feedback contract must not count unknown as false; additional v2 aggregation semantics require a separate agreement.</p>
+</section><section id="18-ms41-draft-v03--planned-methodology-boundary"><div class="sec-head"><span class="idx">18</span><h2>18. MS4.1 draft v0.3 — planned methodology boundary</h2></div>
+<p>The complete offline OpenAPI design is <strong><code>0.3.0-design</code></strong> (OpenAPI 3.1.0), with <strong>66 paths, 89 operations and 168 reusable schemas</strong>. It combines 31 implemented runtime operations with <strong>35 planned <code>/v3/methodology/*</code> paths / 58 operations</strong>. Every methodology operation is marked <code>x-implementation-status: planned</code> and uses profile <code>ms41-v0.3-draft</code>. These operations are not registered or callable; online <code>/docs</code> and <code>/openapi.json</code> remain runtime-only. The offline Swagger is read-only and disables request execution.</p>
+<p>The frozen design sources are <a href="design/ms41-v03-openapi/catalogue.json">catalogue</a>, <a href="design/ms41-v03-openapi/overlay.json">overlay</a>, <a href="design/ms41-v03-openapi/examples.json">constructed examples</a> and <a href="design/ms41-v03-openapi/source-index.json">source index</a>. They describe a future interface, not a third implemented evaluation profile or an extension accepted by the current snapshot importer.</p>
+<h3>18.1 Candidate content and cross-WP confirmation</h3>
+<div class="protocol-table" tabindex="0" role="region" aria-label="Protocol table; scroll horizontally if needed"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Draft design</th>
+<th>Boundary / confirmation limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Catalogue</td>
+<td>10 candidate domains and 30 criteria (<code>M51-D01</code>–<code>M51-D10</code>, <code>M51-C001</code>–<code>M51-C030</code>)</td>
+<td>catalogue version <code>ms41-v0.3-draft</code>; review and actual rule adoption are separate records</td>
+</tr>
+<tr>
+<td>Profiles</td>
+<td>8 functional profiles, 7 activity profiles and their crosswalk</td>
+<td>WP2 confirmation pending; these labels select questions and handovers, not access rights; do not silently map them onto <code>pf:wp2:*</code> IDs</td>
+</tr>
+<tr>
+<td>Objectives / roadmap</td>
+<td>scoped case purpose, objects, stage and period; formal and candidate objective references remain distinct</td>
+<td>WP3 objective mapping (<code>M51-C002</code>) and formal targets remain pending; do not create a fictitious WP3 node or infer a target from a candidate value</td>
+</tr>
+<tr>
+<td>Regulatory / blueprint prerequisites</td>
+<td>exact source version and locator, confirmation/review status</td>
+<td>controlling blueprint (<code>M51-C013</code>), applicable scope permission (<code>M51-C008</code>) and affected-WP confirmations remain explicit prerequisites</td>
+</tr>
+<tr>
+<td>Maturity</td>
+<td>candidate domain links only</td>
+<td>adoption pending, <code>scale: null</code>, <code>aggregation: null</code>; existing runtime 1..5 fields do not adopt an MS4.1 scale or overall score</td>
+</tr>
+<tr>
+<td>Feedback / knowledge</td>
+<td>scoped feedback, disposition and reviewed reuse conditions</td>
+<td>current <code>pf.feedback.v1</code> remains recipient-scoped aggregate telemetry; no automatic conversion to methodology records or a new feedback contract</td>
+</tr>
+</tbody>
+</table></div>
+<p>The planned surface covers catalogue/profile-set versions, scoped cases and scope revisions, assignments, applicability, evidence, independent reviews, frozen assessments and reports, actions, indicators, observations, reassessments, comparisons, knowledge and feedback. A future record-to-snapshot mapping requires an explicit RFC and producer/consumer agreement; no <code>MethodologyV3*</code> schema is a registered <code>pf.*</code> payload merely because it appears in the offline OpenAPI.</p>
+<h3>18.2 Evidence, decisions, monitoring and access</h3>
+<ul>
+<li><strong>Keep evidence within scope.</strong> Record provenance, period, object/condition coverage, access and retention conditions, expiry, sufficiency, limitations and conflicts. Prefer permitted references or inspection records to copied raw health data. A plan or intended procedure does not establish operational execution.</li>
+<li><strong>Retain uncertainty.</strong> Candidate condition outcomes are <code>PASS</code>, <code>FAIL</code>, <code>UNKNOWN</code>, <code>NOT_REQUIRED</code>; criterion verdicts are <code>MET</code>, <code>NOT_MET</code>, <code>UNKNOWN</code>, <code>NOT_APPLICABLE</code>. A reviewed case-specific exclusion is required for non-applicability. Missing evidence does not establish success or failure; conflicting material is reviewed explicitly.</li>
+<li><strong>Separate actual decisions.</strong> The future evaluator derives candidate criterion verdicts from checked inputs, rather than accepting a client-supplied final verdict. Assessor interpretations retain contributors and sources. Software evaluation, independent review, rule adoption, action acceptance/completion and release decisions remain distinct attributed facts.</li>
+<li><strong>Preserve history.</strong> Reference exact scope, catalogue/profile versions and input revisions. A planned PUT appends a revision using <code>expected_revision</code>; reassessment creates a new linked result and an explained comparison. Existing v1/v2 results are unchanged, not assessed under this methodology and not inferred as comparable M51 baselines.</li>
+<li><strong>Interpret indicators carefully.</strong> <code>M05-I03</code> describes checked scope-matched evidence coverage; <code>M05-I08</code> describes checked completion evidence for actions due for verification. Neither is a maturity score. <code>M05-I12</code> definition, unit and denominator await WP3 confirmation. Separate definitions from observations and formal targets from candidate targets. Comparisons require compatible definitions, units, populations and periods or a documented conversion; observed change alone is not causal attribution.</li>
+<li><strong>Do not infer authority from a label or token.</strong> <code>x-access-requirements</code> identifies intended case/review functions with mapping status pending. A WP profile or current demo/admin Bearer token does not establish future case permission, review independence or legal authority. Permission to discover evidence does not imply permission to read, reuse or disclose it.</li>
+</ul>
+<h3>18.3 Source provenance and outstanding adoption</h3>
+<p>Source draft: <code>docs/design/MS4.1_Draft_Monitoring_Evaluation_Guidelines_v0.3.docx</code>, version 0.3, dated <strong>27 November 2026</strong>, approval pending. SHA-256: <code>4b16d041a134d975106581589a58b0070335af8d7c365971776a17283cbc3ca6</code>.</p>
+<p>The frozen source index preserves <strong>188 matched paragraph excerpts</strong>. Locators are 1-based document-order <code>w:p</code> elements in <code>word/document.xml</code>, including tables; they are not page or physical-line numbers. CI checks the frozen index, not the original DOCX. Original v1.3, full A1, the Operating Guide, affected-WP confirmations, formal targets and maturity adoption remain pending. Constructed examples do not demonstrate software execution, actual approval or source-owner confirmation.</p>
+</section><section id="19-rev4-editions-and-regeneration"><div class="sec-head"><span class="idx">19</span><h2>19. Rev4 editions and regeneration</h2></div>
+<div class="protocol-table" tabindex="0" role="region" aria-label="Protocol table; scroll horizontally if needed"><table>
+<thead>
+<tr>
+<th>Artifact</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="16_wp_boundary_data_protocol.md">16_wp_boundary_data_protocol.md</a></td>
+<td>human-readable protocol source; implemented profiles and planned methodology boundaries</td>
+</tr>
+<tr>
+<td><a href="16_wp_boundary_data_protocol.html">16_wp_boundary_data_protocol.html</a></td>
+<td>offline English edition, including the complete 12 JSON examples</td>
+</tr>
+<tr>
+<td><a href="wp_boundary_contracts_rev4.html">wp_boundary_contracts_rev4.html</a></td>
+<td>Chinese Rev4 overview; <code>wp_boundary_contracts_rev3.html</code> is retained unchanged as the historical edition</td>
+</tr>
+<tr>
+<td><a href="18_pathfinder_openapi.yaml">18_pathfinder_openapi.yaml</a> / <a href="18_pathfinder_openapi.json">JSON</a></td>
+<td>equivalent complete runtime-plus-design OpenAPI artifacts</td>
+</tr>
+<tr>
+<td><a href="18_pathfinder_swagger.html">18_pathfinder_swagger.html</a></td>
+<td>read-only offline Swagger of the same design</td>
+</tr>
+<tr>
+<td><a href="https://edmf.atlassian.net/wiki/spaces/S/pages/15433730">Public interface Confluence page</a></td>
+<td>published overview and pinned artifact links</td>
+</tr>
+</tbody>
+</table></div>
+<p>Regenerate the protocol HTML from this Markdown using the existing HTML shell; refresh the complete OpenAPI and Swagger when their source changes:</p>
+<pre><code class="language-sh">python3 scripts/build_protocol_html.py
+python3 scripts/build_openapi.py --check
+python3 scripts/build_swagger_ui.py --check
+python3 scripts/validate_contracts.py
+python3 scripts/validate_contracts.py --snapshot-dir contracts/samples/v2
+</code></pre>
+<p>The protocol revision does not change any JSON Schema, register a new runtime contract or approve production cutover. The registry, payload schemas, validator, runtime profile rules and the separate methodology sources retain their respective responsibilities.</p>
+<hr />
+<p><em>End of protocol, Rev4. Deviations, errata and extensions: RFC against the relevant runtime contract or methodology design, per Section 10.</em></p>
 </section>
 <footer><div class="k">EDMF · SCAILED WP4</div><div>Generated from: docs/16_wp_boundary_data_protocol.md · contracts/</div></footer>
 </div><script id="contract-samples-script">
